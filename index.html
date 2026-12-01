@@ -375,7 +375,7 @@
                   <div id="pillarSideWhyCol" class="md:col-span-5 text-xs space-y-1">
                     <span class="text-[#4338CA] font-bold text-xs flex items-center gap-1">
                       <svg class="w-3.5 h-3.5 text-[#4338CA]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
-                      <span>Why unique in LATAM:</span>
+                      <span id="pillarSideWhyLabel">Why unique in LATAM:</span>
                     </span>
                     <p id="pillarSideWhy" class="text-[#334155] leading-relaxed text-xs"></p>
                   </div>
@@ -451,7 +451,7 @@
             tabindex="0"
             onclick="handleDashboardCountryClick('mexico', event)"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleDashboardCountryClick('mexico', event);}"
-            class="group relative bg-white border border-[#E2E8F0] hover:border-[#00A09D] rounded-2xl p-3 sm:p-3.5 shadow-2xs hover:shadow-md transition-all duration-300 cursor-pointer select-none flex flex-col justify-between min-h-[210px] sm:min-h-[220px]"
+            class="group relative bg-white border border-[#E2E8F0] hover:border-[#00A09D] rounded-2xl p-3 sm:p-3.5 shadow-2xs hover:shadow-md transition-all duration-300 cursor-pointer select-none flex flex-col justify-between min-h-[210px] sm:min-h-[220px] min-w-0"
           >
             <!-- Top Row: Authority Badge & Details Toggle -->
             <div class="flex items-center justify-between">
@@ -498,9 +498,9 @@
             </div>
 
             <!-- Collapsible Drawer (Invoices Sent To + Key Characteristics + Enter Button) -->
-            <div id="dashboardDrawer-mexico" class="card-drawer">
-              <div class="card-drawer-inner">
-                <div class="pt-2.5 border-t border-[#F1F3F5] space-y-2.5">
+            <div id="dashboardDrawer-mexico" class="card-drawer min-w-0">
+              <div class="card-drawer-inner min-w-0">
+                <div class="pt-2.5 border-t border-[#F1F3F5] space-y-2.5 w-full min-w-0">
                   <!-- Invoices Sent To Highlight -->
                   <div class="px-2 py-2 rounded-xl bg-[#00A09D]/10 border border-[#00A09D]/25 text-center space-y-1">
                     <div class="text-[8.5px] font-bold uppercase tracking-wider text-[#008481] flex items-center justify-center gap-1">
@@ -514,32 +514,32 @@
                   </div>
 
                   <!-- Key Characteristics Badges -->
-                  <div class="space-y-1 text-left">
+                  <div class="space-y-1 text-left w-full min-w-0">
                     <span class="text-[8.5px] font-bold uppercase tracking-wider text-[#6C757D] block">Key Characteristics:</span>
-                    <div class="flex flex-col gap-1">
-                      <span class="w-full text-[8.5px] font-bold bg-[#00A09D]/15 text-[#008481] border border-[#00A09D]/35 px-2 py-0.5 rounded shadow-2xs flex items-center gap-1.5">
-                        <span>🏛️</span>
-                        <span class="truncate">CFDI / PAC</span>
+                    <div class="flex flex-col gap-1 w-full min-w-0">
+                      <span class="w-full min-w-0 text-[8.5px] font-bold bg-[#00A09D]/15 text-[#008481] border border-[#00A09D]/35 px-2 py-0.5 rounded shadow-2xs flex items-center gap-1.5">
+                        <span class="shrink-0">🏛️</span>
+                        <span class="truncate min-w-0">CFDI / PAC</span>
                       </span>
-                      <span class="w-full text-[8.5px] font-medium bg-[#F8F9FA] text-[#334155] border border-[#E2E8F0] px-2 py-0.5 rounded flex items-center gap-1.5">
-                        <span>💳</span>
-                        <span class="truncate">REP Complements</span>
+                      <span class="w-full min-w-0 text-[8.5px] font-medium bg-[#F8F9FA] text-[#334155] border border-[#E2E8F0] px-2 py-0.5 rounded flex items-center gap-1.5" title="Payment Complements">
+                        <span class="shrink-0">💳</span>
+                        <span class="truncate min-w-0">Payment Complements</span>
                       </span>
-                      <span class="w-full text-[8.5px] font-medium bg-[#F8F9FA] text-[#334155] border border-[#E2E8F0] px-2 py-0.5 rounded flex items-center gap-1.5">
-                        <span>⚖️</span>
-                        <span class="truncate">PUE vs PPD</span>
+                      <span class="w-full min-w-0 text-[8.5px] font-medium bg-[#F8F9FA] text-[#334155] border border-[#E2E8F0] px-2 py-0.5 rounded flex items-center gap-1.5">
+                        <span class="shrink-0">⚖️</span>
+                        <span class="truncate min-w-0">PUE vs PPD</span>
                       </span>
-                      <span class="w-full text-[8.5px] font-medium bg-[#F8F9FA] text-[#334155] border border-[#E2E8F0] px-2 py-0.5 rounded flex items-center gap-1.5">
-                        <span>🚫</span>
-                        <span class="truncate">Cancellation</span>
+                      <span class="w-full min-w-0 text-[8.5px] font-medium bg-[#F8F9FA] text-[#334155] border border-[#E2E8F0] px-2 py-0.5 rounded flex items-center gap-1.5">
+                        <span class="shrink-0">🚫</span>
+                        <span class="truncate min-w-0">Cancellation</span>
                       </span>
-                      <span class="w-full text-[8.5px] font-medium bg-[#F8F9FA] text-[#334155] border border-[#E2E8F0] px-2 py-0.5 rounded flex items-center gap-1.5">
-                        <span>👥</span>
-                        <span class="truncate">Nómina / Payslip</span>
+                      <span class="w-full min-w-0 text-[8.5px] font-medium bg-[#F8F9FA] text-[#334155] border border-[#E2E8F0] px-2 py-0.5 rounded flex items-center gap-1.5">
+                        <span class="shrink-0">👥</span>
+                        <span class="truncate min-w-0">Nómina / Payslip</span>
                       </span>
-                      <span class="w-full text-[8.5px] font-medium bg-[#F8F9FA] text-[#334155] border border-[#E2E8F0] px-2 py-0.5 rounded flex items-center gap-1.5">
-                        <span>🚛</span>
-                        <span class="truncate">Carta Porte</span>
+                      <span class="w-full min-w-0 text-[8.5px] font-medium bg-[#F8F9FA] text-[#334155] border border-[#E2E8F0] px-2 py-0.5 rounded flex items-center gap-1.5">
+                        <span class="shrink-0">🚛</span>
+                        <span class="truncate min-w-0">Carta Porte</span>
                       </span>
                     </div>
                   </div>
@@ -5329,193 +5329,239 @@
       },
       rep: {
         icon: "💳",
-        title: "Payment complements",
-        badge: "SAT Annex 20",
-        what: "A mandatory second stamped CFDI XML (REP 2.0 / <em>CFDI de Pago</em>) stamped whenever an invoice is paid after issuance or in installments.",
-        why: "Most LATAM countries only fiscalize the initial invoice. Mexico legally mandates issuing an entirely separate stamped XML for every payment, linked to the invoice UUID."
+        title: "Payment Complements",
+        badge: "SAT Payment Receipt",
+        what: "<span class=\"block\">A <strong>Stamped Payment Receipt</strong> (<em>CFDI de Pago</em>) issued after a customer pays a <strong>PPD</strong> invoice.</span><span class=\"block mt-1.5\">It confirms to the SAT that the money was actually received — whether paid later in full or in installments.</span>",
+        whyLabel: "How payment receipts work in Mexico:",
+        why: "<span class=\"block\">• Most countries only report the original invoice to the tax authority, not each individual payment.</span><span class=\"block mt-1.5\">• In Mexico, every payment on a PPD invoice needs its own stamped XML linked to the original invoice's UUID.</span>"
       },
       pue_ppd: {
         icon: "⚖️",
-        title: "PUE vs PPD Payment method",
+        title: "PUE vs PPD Payments",
         badge: "SAT Rules",
-        what: "Rigid binary fiscal classification for payment timing.",
-        why: "Mixing rules causes immediate SAT rejection. <strong>PUE</strong> (immediate payment; real payment form required; no complement allowed). <strong>PPD</strong> (credit/installments; requires <code>Forma: 99 - Por Definir</code>; mandatory subsequent stamped payment complement)."
+        what: "<span class=\"block\">Simple rule that tells the SAT <strong>when</strong> an invoice will be paid:</span><span class=\"block mt-1.5\"><strong>PUE:</strong> Paid in full right away (or within the same month).</span><span class=\"block mt-1.5\"><strong>PPD:</strong> Paid later on credit or in installments.</span>",
+        whyLabel: "How invoicing works in Mexico:",
+        why: "<span class=\"block\">• When creating an invoice in Mexico, choose <strong>PUE</strong> with the real payment method (e.g., card or transfer) if paid immediately.</span><span class=\"block mt-1\">• Choose <strong>PPD</strong> with <code>99 - Por Definir</code> if paid later, then issue a <strong>Stamped Payment Receipt</strong> once the customer pays.</span>"
       },
       cancel: {
         icon: "🚫",
-        title: "Cancellation Reasons 01-04",
+        title: "Cancellation Reasons (01-04)",
         badge: "SAT Buzón",
-        what: "Legally regulated cancellation codes with buyer approval workflows.",
-        why: "Invoices cannot simply be voided. Under <strong>Motivo 01</strong>, the replacement invoice must be stamped <em>first</em> and its UUID linked before canceling the original. Invoices above $1,000 MXN require active buyer confirmation via the SAT <em>Buzón Tributario</em> portal."
+        what: "<span class=\"block\">Official SAT codes required to explain <strong>why</strong> an invoice is being canceled:</span><span class=\"block mt-1.5\">• <strong>01:</strong> Error — linked to a replacement invoice.</span><span class=\"block mt-0.5\">• <strong>02:</strong> Error — no replacement linked.</span><span class=\"block mt-0.5\">• <strong>03:</strong> Transaction never took place.</span><span class=\"block mt-0.5\">• <strong>04:</strong> Included in a Global Invoice.</span>",
+        whyLabel: "How cancellation works in Mexico:",
+        why: "<span class=\"block\">• You cannot simply delete a stamped invoice — for <strong>01</strong>, stamp the replacement invoice <em>first</em> and link it before canceling the original.</span><span class=\"block mt-1.5\">• For invoices over $1,000 MXN (after 24 hours), the customer must approve the cancellation in their SAT portal.</span>"
       },
       cartaporte: {
         icon: "🚛",
-        title: "Carta porte 3.0/3.1",
+        title: "Carta Porte 3.0 / 3.1",
         badge: "Logistics EDI",
-        what: "Digital bill-of-lading supplement required when moving goods across Mexican federal roads.",
-        why: "Requires embedding hundreds of cataloged SAT transport keys directly into delivery pickings: SCT permits, vehicle civil liability policies, federal driver licenses, hazardous material codes, and warehouse GPS latitude/longitude coordinates."
+        what: "<span class=\"block\">A digital shipping document attached to a CFDI whenever goods travel on Mexican federal roads, rail, air, or sea.</span><span class=\"block mt-1.5\">It proves to authorities that the merchandise in transit is legal.</span>",
+        whyLabel: "How shipping works in Mexico:",
+        why: "<span class=\"block\">• Before dispatching goods, Odoo attaches key transport details (driver, vehicle, route, and items) to the delivery and stamps it with the SAT.</span><span class=\"block mt-1\">• Moving goods on federal routes without a stamped Carta Porte can lead to fines or cargo seizure.</span>"
       }
     };
 
     const PILLARS_DATA_CHILE = {
       sii: {
         icon: "🏛️",
-        title: "SII",
+        title: "SII (Tax Authority)",
         badge: "Direct Agency Filing",
-        what: "Invoices (DTEs) are transmitted directly from Odoo to the SII via SOAP Web Services without PAC intermediaries or per-stamp fees.",
-        why: "The SII validates signatures and CAF folio ranges in real time, returning immediate fiscal acknowledgment (Accepted, Reparo, or Rejected)."
+        what: "<span class=\"block\">Odoo sends electronic invoices (DTEs) <strong>directly to the SII</strong> — Chile's tax authority.</span><span class=\"block mt-1.5\">No third-party intermediary (PAC) or per-stamp fee is needed.</span>",
+        whyLabel: "How filing works in Chile:",
+        why: "<span class=\"block\">• The SII checks your digital signature and folio numbers in real time when you send an invoice.</span><span class=\"block mt-1.5\">• It immediately returns a status: <strong>Accepted</strong>, <strong>Accepted with Objections (Reparo)</strong>, or <strong>Rejected</strong>.</span>"
       },
       caf: {
         icon: "🔢",
         title: "CAF (Folio Authorization)",
         badge: "Pre-authorized XML",
-        what: "A cryptographic XML file downloaded from the SII granting an authorized sequence range for each DTE document type.",
-        why: "Folios must be pre-authorized before issuing invoices; without an active CAF loaded in Odoo, no electronic invoice can be confirmed."
+        what: "<span class=\"block\">An official XML file from the SII that gives you a <strong>pre-approved range of invoice numbers</strong> (folios).</span><span class=\"block mt-1.5\">Each document type (invoices, credit notes, etc.) needs its own CAF file.</span>",
+        whyLabel: "How folios work in Chile:",
+        why: "<span class=\"block\">• You must upload an active CAF into Odoo before issuing any electronic invoice.</span><span class=\"block mt-1.5\">• When your number range runs out, request a new CAF from the SII and upload it to continue invoicing.</span>"
       },
       dtes: {
         icon: "📄",
-        title: "DTE Legal Document Types",
-        badge: "Numerical Taxonomy",
-        what: "Strict numerical classification: DTE 33 (Factura), 34 (Exenta), 39 (Boleta), 52 (Guía), 56 (Débito), and 61 (Crédito).",
-        why: "Each commercial operation requires distinct legal XML schemas, including mandatory DTE 52 Guías before transporting goods."
+        title: "DTE Document Types",
+        badge: "Official Codes",
+        what: "<span class=\"block\">Every tax document in Chile uses an official <strong>number code</strong>:</span><span class=\"block mt-1.5\">• <strong>33 / 34:</strong> Standard &amp; Tax-Exempt Invoices (Factura)</span><span class=\"block mt-0.5\">• <strong>39:</strong> Retail Receipt (Boleta) &nbsp;|&nbsp; <strong>52:</strong> Delivery Guide (Guía)</span><span class=\"block mt-0.5\">• <strong>56 / 61:</strong> Debit Note &amp; Credit Note</span>",
+        whyLabel: "How document types work in Chile:",
+        why: "<span class=\"block\">• Picking the right DTE code ensures Odoo generates the exact XML format required by the SII.</span><span class=\"block mt-1.5\">• When shipping goods, you must issue a <strong>DTE 52 (Guía de Despacho)</strong> before the delivery leaves.</span>"
       },
       firma_ted: {
         icon: "🔏",
         title: "Digital Certificate & TED Barcode",
         badge: "PDF417 Barcode",
-        what: "Taxpayers sign DTEs using a digital certificate (<code>.pfx</code>), generating the printed <strong>TED</strong> 2D PDF417 barcode.",
-        why: "Contains the CAF cryptographic seal, allowing offline fiscal verification by authorities and police during roadside transit."
+        what: "<span class=\"block\">Companies sign every invoice using an official <strong>digital certificate</strong> (<code>.pfx</code> file) loaded in Odoo.</span><span class=\"block mt-1.5\">Signing automatically creates the <strong>TED</strong> — a 2D barcode printed on the PDF.</span>",
+        whyLabel: "How verification works in Chile:",
+        why: "<span class=\"block\">• The TED barcode stores your encrypted CAF seal right on the printed invoice or delivery guide.</span><span class=\"block mt-1.5\">• Tax inspectors and roadside authorities can scan it to verify the document is genuine, even offline.</span>"
       },
       intercambio: {
         icon: "📬",
         title: "Intercambio B2B & 8-Day Rule",
         badge: "Commercial Acceptance",
-        what: "Signed XML is automatically emailed to the buyer's official exchange address registered at the SII.",
-        why: "Buyers have 8 calendar days to claim; otherwise, legal <strong>Tacit Acceptance</strong> activates, creating an executive factoring title."
+        what: "<span class=\"block\">When you confirm a B2B invoice, Odoo automatically emails the signed XML to the buyer's official <strong>SII exchange email</strong>.</span><span class=\"block mt-1.5\">This lets both companies track commercial approval directly.</span>",
+        whyLabel: "How buyer approval works in Chile:",
+        why: "<span class=\"block\">• Buyers have <strong>8 calendar days</strong> to accept or dispute an invoice.</span><span class=\"block mt-1.5\">• If they don't respond in 8 days, it is automatically accepted by law (<strong>Tacit Acceptance</strong>) and becomes legally payable.</span>"
       },
       cruzados: {
         icon: "🔗",
-        title: "Cross References (Referencias de Documentos Cruzados)",
-        badge: "Legal Predecessor Links",
-        what: "Legally links invoices to prior documents like credit/debit notes, dispatch guides, or purchase orders. If adding to a credit note, it must reference the <span class=\"underline decoration-dotted decoration-[#0039A6] text-[#0039A6] font-semibold cursor-help hover:text-blue-800 transition-colors inline\" onmouseenter=\"showChileCreditNoteDateScreenshot(this)\" onmouseleave=\"hideChileCreditNoteDateScreenshot()\" onclick=\"openChileCreditNoteDateLightbox(); event.stopPropagation();\" title=\"Hover to preview Credit Note Document Date screenshot · Click to enlarge\">date of the original invoice (<code class=\"font-mono text-[10px] bg-blue-50 text-[#0039A6] px-1 py-0.5 rounded font-bold\">Document Date</code>) 📸</span>.",
-        why: "The SII requires predecessor references, document dates, and reason codes (Anula, Corrige) to validate legal and commercial traceability."
+        title: "Cross References (Documentos Cruzados)",
+        badge: "Document Links",
+        what: "<span class=\"block\">Links a new document to an earlier one — such as connecting a credit note, debit note, or invoice to a prior order or delivery guide.</span><span class=\"block mt-1.5\">For credit notes, always reference the <span class=\"underline decoration-dotted decoration-[#0039A6] text-[#0039A6] font-semibold cursor-help hover:text-blue-800 transition-colors inline\" onmouseenter=\"showChileCreditNoteDateScreenshot(this)\" onmouseleave=\"hideChileCreditNoteDateScreenshot()\" onclick=\"openChileCreditNoteDateLightbox(); event.stopPropagation();\" title=\"Hover to preview Credit Note Document Date screenshot · Click to enlarge\">original invoice's date (<code class=\"font-mono text-[10px] bg-blue-50 text-[#0039A6] px-1 py-0.5 rounded font-bold\">Document Date</code>) 📸</span>.</span>",
+        whyLabel: "How cross references work in Chile:",
+        why: "<span class=\"block\">• The SII requires the original document's number, date, and reason code (e.g., <em>Cancels</em> or <em>Corrects</em>) to approve credit or debit notes.</span><span class=\"block mt-1.5\">• Missing or mismatched dates will cause the SII to reject the document.</span>"
       }
     };
 
     const PILLARS_DATA_ECUADOR = {
       sri_direct: {
         icon: "🏛️",
-        title: "SRI Direct Web Services",
+        title: "SRI Direct Connection",
         badge: "Direct Agency Filing",
-        what: "Invoices (comprobantes electrónicos) are transmitted directly from Odoo to the SRI via SOAP web services without private PAC intermediaries or per-stamp fees."
+        what: "<span class=\"block\">Odoo sends electronic invoices <strong>directly to the SRI</strong> — Ecuador's tax authority.</span><span class=\"block mt-1.5\">No third-party intermediary (PAC) or per-stamp fee is needed.</span>",
+        whyLabel: "How filing works in Ecuador:",
+        why: "<span class=\"block\">• When you confirm an invoice, Odoo signs the XML and sends it straight to the SRI for approval.</span><span class=\"block mt-1.5\">• The SRI validates and returns an official authorization automatically inside Odoo.</span>"
       },
       clave_acceso: {
         icon: "🔑",
         title: "49-Digit Clave de Acceso",
-        badge: "Statutory Folio & Auth",
-        what: "A unique 49-digit numerical key assembled automatically by Odoo (Modulo 11) encoding date, document type, RUC, mode, establishment, and sequence."
+        badge: "Unique Access Key",
+        what: "<span class=\"block\">A unique <strong>49-digit ID number</strong> generated automatically by Odoo for every electronic document.</span><span class=\"block mt-1.5\">It combines the date, document type, RUC, mode, establishment, and sequence into one code.</span>",
+        whyLabel: "How access keys work in Ecuador:",
+        why: "<span class=\"block\">• Every invoice, credit note, and withholding needs its own Clave de Acceso to be recognized by the SRI.</span><span class=\"block mt-1.5\">• Odoo builds and validates it automatically, so you never have to calculate it manually.</span>"
       },
       modes_env: {
         icon: "🧪",
         title: "Two E-Invoicing Modes (Test & Prod)",
         badge: "Dual Environments",
-        what: 'Dual official SRI web service environments: <a href="https://www.youtube.com/watch?v=Pi-Z-BQd6OE&list=PLeN77BoOeEOZE8Iy4MsJlczOioIO1RDAI&index=3&t=373s" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-700 hover:text-emerald-900 underline decoration-emerald-400 hover:decoration-emerald-700 transition-colors inline-flex items-center gap-1" title="Watch Test Mode in official tutorial at minute 6:13">Test Mode (Pruebas)<svg class="w-3.5 h-3.5 shrink-0 inline-block align-middle ml-0.5" viewBox="0 0 24 24" aria-hidden="true"><path fill="#DC2626" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><path fill="#FFFFFF" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><svg class="w-3 h-3 text-emerald-600 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a> for trial validation without tax liability, and <strong>Production Mode (Producción)</strong> for legal binding issuance.'
+        what: '<span class="block">Ecuador\'s SRI provides two separate environments to keep testing safe from live billing:</span><span class="block mt-1.5">• <a href="https://www.youtube.com/watch?v=Pi-Z-BQd6OE&list=PLeN77BoOeEOZE8Iy4MsJlczOioIO1RDAI&index=3&t=373s" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-700 hover:text-emerald-900 underline decoration-emerald-400 hover:decoration-emerald-700 transition-colors inline-flex items-center gap-1" title="Watch Test Mode in official tutorial at minute 6:13">Test Mode (Pruebas)<svg class="w-3.5 h-3.5 shrink-0 inline-block align-middle ml-0.5" viewBox="0 0 24 24" aria-hidden="true"><path fill="#DC2626" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><path fill="#FFFFFF" d="M9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><svg class="w-3 h-3 text-emerald-600 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg></a> — practice with no tax liability.</span><span class="block mt-0.5">• <strong>Production Mode (Producción)</strong> — live legal invoicing.</span>',
+        whyLabel: "How environments work in Ecuador:",
+        why: "<span class=\"block\">• Always test your setup, POS payment methods, and certificates in <strong>Test Mode</strong> first.</span><span class=\"block mt-1.5\">• Once verified, switch to <strong>Production Mode</strong> in Odoo Accounting settings to issue real legal invoices.</span>"
       },
       firma_p12: {
         icon: "🔏",
-        title: "Digital Certificate (.p12 / PKCS#12)",
-        badge: "Cryptographic Signature",
-        what: "Taxpayers must upload an official cryptographic signature file (<code>.p12</code> or <code>.pfx</code>) and password directly into Odoo company settings."
+        title: "Digital Certificate (.p12)",
+        badge: "Electronic Signature",
+        what: "<span class=\"block\">An official electronic signature file (<code>.p12</code> or <code>.pfx</code>) that proves your company's identity to the SRI.</span><span class=\"block mt-1.5\">Upload the file and its password directly in Odoo's company settings.</span>",
+        whyLabel: "How signing works in Ecuador:",
+        why: "<span class=\"block\">• Without a valid, unexpired certificate loaded in Odoo, the SRI will not accept any electronic documents.</span><span class=\"block mt-1.5\">• Keep track of the expiration date and upload a renewed file before it expires.</span>"
       },
       ride_pdf: {
         icon: "📄",
-        title: "RIDE Printable Representation",
-        badge: "Code 128 & RIDE Layout",
-        what: "The statutory printable PDF format (<em>Representación Impresa del Documento Electrónico</em>) required by the SRI for customers and physical transport."
+        title: "RIDE Printable PDF",
+        badge: "Official PDF Layout",
+        what: "<span class=\"block\">The official printable PDF version of an electronic invoice (<em>Representación Impresa del Documento Electrónico</em>).</span><span class=\"block mt-1.5\">Includes the SRI authorization number and 49-digit Clave de Acceso barcode.</span>",
+        whyLabel: "How PDFs work in Ecuador:",
+        why: "<span class=\"block\">• While the XML is the legal tax file, customers and delivery drivers use the <strong>RIDE PDF</strong> as the readable receipt.</span><span class=\"block mt-1.5\">• Odoo automatically generates and attaches both the XML and RIDE PDF when emailing invoices.</span>"
       },
       retenciones: {
         icon: "💼",
         title: "Electronic Withholdings (Retenciones)",
-        badge: "Mandatory Vouchers",
-        what: "Buyers act as designated withholding agents and must issue separate electronically stamped retention vouchers (<em>Comprobantes de Retención</em>)."
+        badge: "Tax Vouchers",
+        what: "<span class=\"block\">Separate electronic tax vouchers (<em>Comprobantes de Retención</em>) issued when a buyer withholds part of the VAT or income tax on a purchase.</span><span class=\"block mt-1.5\">They must be signed and authorized by the SRI just like invoices.</span>",
+        whyLabel: "How withholdings work in Ecuador:",
+        why: "<span class=\"block\">• Designated withholding agents must issue a stamped retention voucher to their vendor within 5 business days of the invoice.</span><span class=\"block mt-1.5\">• Odoo calculates retention lines on vendor bills and sends the voucher directly to the SRI.</span>"
       }
     };
 
     const PILLARS_DATA_ARGENTINA = {
       afip_wsfe: {
         icon: "🏛️",
-        title: "AFIP / ARCA Direct Web Services (WSFE)",
+        title: "AFIP / ARCA Direct Connection",
         badge: "Direct Agency Filing",
-        what: "Invoices and credit notes connect directly to AFIP (now ARCA) Web Services (WSFEv1 / WSMTXCA) via SOAP without intermediaries or third-party PAC fees."
+        what: "<span class=\"block\">Odoo connects <strong>directly to AFIP (now ARCA)</strong> web services to validate invoices and credit notes.</span><span class=\"block mt-1.5\">No private third-party intermediary (PAC) or per-stamp fee is needed.</span>",
+        whyLabel: "How filing works in Argentina:",
+        why: "<span class=\"block\">• Every invoice is validated in real time with AFIP/ARCA before it is finalized.</span><span class=\"block mt-1.5\">• Odoo natively supports both standard (WSFEv1) and itemized (WSMTXCA) web services.</span>"
       },
       cae_caea: {
         icon: "🔑",
-        title: "CAE & CAEA Electronic Authorization",
-        badge: "Statutory Clearance Code",
-        what: "Every electronic invoice must obtain an electronic authorization code (<em>Código de Autorización Electrónico</em>) from AFIP with its expiration date before being legally valid."
+        title: "CAE & CAEA Authorization Codes",
+        badge: "Clearance Codes",
+        what: "<span class=\"block\">Official clearance codes from AFIP/ARCA that make an invoice legally valid:</span><span class=\"block mt-1.5\">• <strong>CAE:</strong> Issued in real time for each invoice.</span><span class=\"block mt-0.5\">• <strong>CAEA:</strong> Pre-requested backup code for offline invoicing.</span>",
+        whyLabel: "How authorization works in Argentina:",
+        why: "<span class=\"block\">• An invoice is not legally valid in Argentina until AFIP/ARCA returns a <strong>CAE</strong> and expiration date.</span><span class=\"block mt-1.5\">• Odoo automatically requests the CAE on confirmation and prints it at the bottom of the PDF.</span>"
       },
       doc_letters: {
         icon: "📄",
         title: "Fiscal Document Letters (A, B, C, E, M)",
-        badge: "Tax Responsibility Taxonomy",
-        what: "Document classification is determined by the fiscal responsibility of both issuer and receiver: <strong>Letter A</strong> (RI to RI), <strong>Letter B</strong> (RI to Monotributo/Final Consumer), <strong>Letter C</strong> (Monotributo), <strong>Letter E</strong> (Exportation), and <strong>Letter M</strong> (New RI with withholding)."
+        badge: "Invoice Letters",
+        what: "<span class=\"block\">Every invoice uses a letter based on the seller's and buyer's tax status:</span><span class=\"block mt-1.5\">• <strong>A / M:</strong> RI to RI (M = new RI with withholdings)</span><span class=\"block mt-0.5\">• <strong>B:</strong> RI to Monotributo or Final Consumer</span><span class=\"block mt-0.5\">• <strong>C:</strong> Monotributo seller &nbsp;|&nbsp; <strong>E:</strong> Export</span>",
+        whyLabel: "How document letters work in Argentina:",
+        why: "<span class=\"block\">• Odoo automatically picks the right letter from the company's and customer's AFIP Responsibility Type.</span><span class=\"block mt-1.5\">• Setting the wrong responsibility type on a contact will cause AFIP/ARCA to reject the invoice.</span>"
       },
       cert_alias: {
         icon: "🔏",
-        title: "Digital Certificate (.crt) & Private Key (.key)",
-        badge: "AFIP Delegation & Alias",
-        what: "Requires generating a CSR and private key in Odoo, uploading to AFIP with an authorized Alias (delegated fiscal service), and downloading the production certificate (<code>.crt</code>)."
+        title: "Digital Certificate (.crt) & Private Key",
+        badge: "AFIP Alias Setup",
+        what: "<span class=\"block\">A digital certificate (<code>.crt</code>) and private key (<code>.key</code>) that authenticate your Odoo database with AFIP/ARCA.</span><span class=\"block mt-1.5\">Linked on the AFIP portal to an authorized service <strong>Alias</strong>.</span>",
+        whyLabel: "How certificates work in Argentina:",
+        why: "<span class=\"block\">• Generate the CSR and private key in Odoo, upload the CSR to AFIP/ARCA, and load the signed <code>.crt</code> back into Odoo.</span><span class=\"block mt-1.5\">• Make sure to delegate the electronic invoicing web service to that Alias on AFIP's portal.</span>"
       },
       punto_venta: {
         icon: "🏪",
-        title: "Punto de Venta (POS) & Sequence Management",
-        badge: "AFIP Authorized POS",
-        what: "Each issuing location/system must be registered on AFIP's portal as an authorized electronic Point of Sale number (5 digits, e.g. <code>00001</code>) linked to an Odoo sales journal."
+        title: "Punto de Venta (POS Number)",
+        badge: "AFIP POS Code",
+        what: "<span class=\"block\">A 5-digit Point of Sale code (e.g., <code>00001</code>) registered on AFIP/ARCA's portal for each invoicing channel or branch.</span><span class=\"block mt-1.5\">Each registered POS code links to its own Odoo Sales Journal.</span>",
+        whyLabel: "How sequences work in Argentina:",
+        why: "<span class=\"block\">• Invoice numbering is strictly sequential per Punto de Venta and document letter (no gaps allowed).</span><span class=\"block mt-1.5\">• Register the POS as a web-service electronic POS in AFIP/ARCA before issuing invoices from Odoo.</span>"
       },
       qr_afip: {
         icon: "📱",
-        title: "AFIP QR Fiscal Barcode",
-        badge: "Verification QR Code",
-        what: "Mandatory statutory 2D QR code encoded on printed invoice representation containing JSON fiscal data and direct validation link to AFIP verification server."
+        title: "AFIP QR Verification Code",
+        badge: "Verification QR",
+        what: "<span class=\"block\">A mandatory <strong>2D QR code</strong> printed on every electronic invoice PDF.</span><span class=\"block mt-1.5\">Encodes the invoice's fiscal details and links directly to AFIP/ARCA's verification page.</span>",
+        whyLabel: "How verification works in Argentina:",
+        why: "<span class=\"block\">• Customers and auditors can scan the QR code with any phone to confirm the invoice is genuine.</span><span class=\"block mt-1.5\">• Odoo generates and embeds the AFIP QR code automatically once the CAE is granted.</span>"
       }
     };
 
     const PILLARS_DATA_COLOMBIA = {
       dian_direct: {
         icon: "🏛️",
-        title: "DIAN Direct Web Services (UBL 2.1)",
-        badge: "Direct Agency Clearance",
-        what: "Invoices, credit notes, and debit notes are generated in statutory UBL 2.1 XML and transmitted directly to DIAN via SOAP web services without private PAC intermediaries."
+        title: "DIAN Direct Connection (UBL 2.1)",
+        badge: "Direct Agency Filing",
+        what: "<span class=\"block\">Odoo creates invoices, credit notes, and debit notes in <strong>UBL 2.1 XML</strong> and sends them directly to <strong>DIAN</strong>.</span><span class=\"block mt-1.5\">No private third-party intermediary (PAC) is required.</span>",
+        whyLabel: "How filing works in Colombia:",
+        why: "<span class=\"block\">• DIAN validates every document in real time before it can be delivered to your customer.</span><span class=\"block mt-1.5\">• Once accepted, DIAN returns an official approval response directly into Odoo.</span>"
       },
       cufe_cude: {
         icon: "🔑",
-        title: "CUFE & CUDE Statutory Clearance Codes",
-        badge: "Fiscal Unique Identifier",
-        what: "Mandatory statutory hash codes: <strong>CUFE</strong> (<em>Código Único de Factura Electrónica</em>) for invoices and <strong>CUDE</strong> (<em>Código Único de Documento Electrónico</em>) for credit/debit notes and support documents, computed cryptographically using SHA-384."
+        title: "CUFE & CUDE Clearance Codes",
+        badge: "Unique Fiscal IDs",
+        what: "<span class=\"block\">Unique encrypted ID codes that prove a document is legally registered with DIAN:</span><span class=\"block mt-1.5\">• <strong>CUFE:</strong> For electronic sales invoices.</span><span class=\"block mt-0.5\">• <strong>CUDE:</strong> For credit notes, debit notes, and support documents.</span>",
+        whyLabel: "How clearance codes work in Colombia:",
+        why: "<span class=\"block\">• Odoo automatically calculates the code from the invoice's tax details, dates, and DIAN technical key.</span><span class=\"block mt-1.5\">• Every printed invoice and XML must carry its CUFE or CUDE to be legally valid.</span>"
       },
       resolucion_dian: {
         icon: "🔢",
-        title: "DIAN Invoice Resolution & Sequence Ranges",
-        badge: "Official Authorization Range",
-        what: "Each sales journal must be linked to an official DIAN Resolution authorizing a specific prefix, sequence number range (e.g. from 1 to 5000), technical key (<em>Clave Técnica</em>), and validity date window."
+        title: "DIAN Resolution & Number Ranges",
+        badge: "Authorized Sequence",
+        what: "<span class=\"block\">An official authorization from DIAN granting a specific <strong>prefix, number range</strong> (e.g., 1 to 5000), <strong>validity dates</strong>, and <strong>Technical Key</strong>.</span><span class=\"block mt-1.5\">Configured directly on your Odoo Sales Journal.</span>",
+        whyLabel: "How sequences work in Colombia:",
+        why: "<span class=\"block\">• You can only issue invoices within an active, non-expired DIAN resolution range.</span><span class=\"block mt-1.5\">• Before the range runs out or expires, request a new resolution in DIAN and update the journal in Odoo.</span>"
       },
       firma_digital: {
         icon: "🔏",
-        title: "Digital Certificate (.p12 / PKCS#12)",
-        badge: "Cryptographic X.509 Signature",
-        what: "Taxpayers must upload an official digital signature certificate (<code>.p12</code> / <code>.pfx</code>) issued by an ONAC-accredited certification entity into Odoo company settings to cryptographically sign all outgoing XMLs."
+        title: "Digital Certificate (.p12)",
+        badge: "ONAC Signature",
+        what: "<span class=\"block\">An official digital signature file (<code>.p12</code> / <code>.pfx</code>) issued by an <strong>ONAC-accredited</strong> provider in Colombia.</span><span class=\"block mt-1.5\">Uploaded in Odoo company settings to sign all outgoing XMLs.</span>",
+        whyLabel: "How signing works in Colombia:",
+        why: "<span class=\"block\">• DIAN requires every XML document to be digitally signed with a valid ONAC-certified signature.</span><span class=\"block mt-1.5\">• Expired or non-accredited certificates will cause immediate DIAN rejection.</span>"
       },
       attached_document: {
         icon: "📦",
-        title: "Attached Document Container (Contenedor Electrónico)",
-        badge: "UBL 2.1 Delivery Package",
-        what: "Official electronic delivery format combining the signed invoice XML, DIAN's statutory ApplicationResponse approval XML, and the graphic PDF representation into a single compliant zip/xml container."
+        title: "Attached Document Container",
+        badge: "B2B Delivery Package",
+        what: "<span class=\"block\">The official delivery package (<em>Contenedor Electrónico</em>) sent to customers after DIAN approval.</span><span class=\"block mt-1.5\">Bundles the signed invoice XML, DIAN's approval XML, and the printable PDF together.</span>",
+        whyLabel: "How B2B delivery works in Colombia:",
+        why: "<span class=\"block\">• Sending only a PDF is not legally enough — customers need the full Attached Document XML + PDF package.</span><span class=\"block mt-1.5\">• Odoo automatically assembles and emails this compliant zip package once DIAN approves the invoice.</span>"
       },
       qr_grafica: {
         icon: "📱",
-        title: "DIAN QR Code & Graphic Representation",
-        badge: "Statutory PDF & QR Verification",
-        what: "Statutory PDF invoice layout containing the DIAN QR code with CUFE verification URL, resolution details, signature timestamp, and fiscal breakdown."
+        title: "DIAN QR Code & Printable PDF",
+        badge: "Official PDF & QR",
+        what: "<span class=\"block\">The official printable invoice layout featuring the <strong>DIAN QR code</strong> and CUFE verification link.</span><span class=\"block mt-1.5\">Shows resolution details, signing timestamp, and full tax breakdown.</span>",
+        whyLabel: "How verification works in Colombia:",
+        why: "<span class=\"block\">• Scanning the QR code opens DIAN's portal to confirm the invoice is authentic and accepted.</span><span class=\"block mt-1.5\">• Odoo automatically builds the QR code and compliant PDF layout after DIAN validation.</span>"
       }
     };
 
@@ -5559,6 +5605,7 @@
       const badgeEl = document.getElementById("pillarSideBadge");
       const whatEl = document.getElementById("pillarSideWhat");
       const whyEl = document.getElementById("pillarSideWhy");
+      const whyLabelEl = document.getElementById("pillarSideWhyLabel");
       const whatCol = document.getElementById("pillarSideWhatCol");
       const whyCol = document.getElementById("pillarSideWhyCol");
 
@@ -5566,6 +5613,7 @@
       if (titleEl) titleEl.textContent = data.title;
       if (badgeEl) badgeEl.textContent = data.badge;
       if (whatEl) whatEl.innerHTML = data.what;
+      if (whyLabelEl) whyLabelEl.textContent = data.whyLabel || "Why unique in LATAM:";
       if (whyEl) whyEl.innerHTML = data.why || "";
 
       if (whyCol && whatCol) {
