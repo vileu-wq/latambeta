@@ -98,6 +98,20 @@
       box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05) !important;
       overflow: visible !important;
     }
+    /* Distinct Avalara Orange styling for Brazil Avalara Ticket Creation block */
+    .config-panel-avalara.config-panel-collapsed {
+      border: 2px solid rgba(234, 88, 12, 0.5) !important;
+      box-shadow: 0 2px 10px -2px rgba(234, 88, 12, 0.18), 0 1px 4px -1px rgba(234, 88, 12, 0.09) !important;
+    }
+    .config-panel-avalara.config-panel-collapsed:hover {
+      border-color: rgba(234, 88, 12, 0.9) !important;
+      box-shadow: 0 4px 16px -2px rgba(234, 88, 12, 0.26), 0 2px 8px -1px rgba(234, 88, 12, 0.13) !important;
+    }
+    .config-panel-avalara.config-panel-expanded {
+      border: 2px solid rgba(234, 88, 12, 0.4) !important;
+      box-shadow: 0 4px 14px -2px rgba(234, 88, 12, 0.12) !important;
+      overflow: visible !important;
+    }
     /* Unique Characteristics (Royal Indigo Knowledge Theme) */
     #pillarSideCard code {
       background-color: #E0E7FF;
@@ -254,6 +268,23 @@
               <rect y="15" width="30" height="5" fill="#CE1126"/>
             </svg>
             <span>Colombia</span>
+          </button>
+
+          <!-- Brazil Tab -->
+          <button
+            id="country-tab-brazil"
+            type="button"
+            onclick="setCountry('brazil')"
+            class="px-2.5 py-1 rounded-md text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all flex items-center gap-1.5 cursor-pointer"
+            title="Switch to Brazil (SEFAZ, Avalara & NF-e / NFS-e)"
+          >
+            <svg class="w-3.5 h-2.5 rounded-[1px] shadow-2xs shrink-0 overflow-hidden" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Brazil">
+              <rect width="30" height="20" fill="#009739"/>
+              <polygon points="15,2.5 27.5,10 15,17.5 2.5,10" fill="#FEDD00"/>
+              <circle cx="15" cy="10" r="4.3" fill="#012169"/>
+              <path d="M11.2 10.4 c2.4 -1.4 5.2 -1.2 7.6 0.8" stroke="#FFFFFF" stroke-width="0.8" fill="none"/>
+            </svg>
+            <span>Brazil</span>
           </button>
 
         </div>
@@ -418,7 +449,7 @@
           <div class="flex items-center gap-3 font-semibold">
             <div class="flex items-center gap-1.5 text-emerald-700">
               <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              <span>5 Active Hubs</span>
+              <span>6 Active Hubs</span>
             </div>
             <span class="text-gray-300">·</span>
             <div class="flex items-center gap-1.5 text-amber-700">
@@ -429,20 +460,20 @@
         </div>
       </div>
 
-      <!-- ── SECTION 1: Active Localizations (Mexico, Chile, Ecuador, Argentina & Colombia) ── -->
+      <!-- ── SECTION 1: Active Localizations (Mexico, Chile, Ecuador, Argentina, Colombia & Brazil) ── -->
       <div class="space-y-3">
         <div class="flex items-center justify-between px-1">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <h2 class="text-xs font-bold uppercase tracking-wider text-[#714B67]">
-              Active Knowledge Hubs (5)
+              Active Knowledge Hubs (6)
             </h2>
           </div>
           <span class="text-[11px] text-[#6C757D]">Interactive Hub &amp; Flows</span>
         </div>
 
         <!-- Active Country Cards Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 max-w-5xl mx-auto items-start">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 max-w-5xl mx-auto items-start">
 
           <!-- 🇲🇽 Mexico Card -->
           <div
@@ -451,7 +482,7 @@
             tabindex="0"
             onclick="handleDashboardCountryClick('mexico', event)"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleDashboardCountryClick('mexico', event);}"
-            class="group relative bg-white border border-[#E2E8F0] hover:border-[#00A09D] rounded-2xl p-3 sm:p-3.5 shadow-2xs hover:shadow-md transition-all duration-300 cursor-pointer select-none flex flex-col justify-between min-h-[210px] sm:min-h-[220px] min-w-0"
+            class="group relative bg-white border border-[#E2E8F0] hover:border-[#00A09D] rounded-2xl p-2.5 sm:p-3 shadow-2xs hover:shadow-md transition-all duration-300 cursor-pointer select-none flex flex-col justify-between min-h-[195px] sm:min-h-[205px] min-w-0"
           >
             <!-- Top Row: Authority Badge & Details Toggle -->
             <div class="flex items-center justify-between">
@@ -565,7 +596,7 @@
             tabindex="0"
             onclick="handleDashboardCountryClick('chile', event)"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleDashboardCountryClick('chile', event);}"
-            class="group relative bg-white border border-[#E2E8F0] hover:border-[#0039A6] rounded-2xl p-3 sm:p-3.5 shadow-2xs hover:shadow-md transition-all duration-300 cursor-pointer select-none flex flex-col justify-between min-h-[210px] sm:min-h-[220px]"
+            class="group relative bg-white border border-[#E2E8F0] hover:border-[#0039A6] rounded-2xl p-2.5 sm:p-3 shadow-2xs hover:shadow-md transition-all duration-300 cursor-pointer select-none flex flex-col justify-between min-h-[195px] sm:min-h-[205px] min-w-0"
           >
             <!-- Top Row: Authority Badge & Details Toggle -->
             <div class="flex items-center justify-between">
@@ -677,7 +708,7 @@
             tabindex="0"
             onclick="handleDashboardCountryClick('ecuador', event)"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleDashboardCountryClick('ecuador', event);}"
-            class="group relative bg-white border border-[#E2E8F0] hover:border-amber-500 rounded-2xl p-3 sm:p-3.5 shadow-2xs hover:shadow-md transition-all duration-300 cursor-pointer select-none flex flex-col justify-between min-h-[210px] sm:min-h-[220px]"
+            class="group relative bg-white border border-[#E2E8F0] hover:border-amber-500 rounded-2xl p-2.5 sm:p-3 shadow-2xs hover:shadow-md transition-all duration-300 cursor-pointer select-none flex flex-col justify-between min-h-[195px] sm:min-h-[205px] min-w-0"
           >
             <!-- Top Row: Authority Badge & Details Toggle -->
             <div class="flex items-center justify-between">
@@ -792,7 +823,7 @@
             tabindex="0"
             onclick="handleDashboardCountryClick('argentina', event)"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleDashboardCountryClick('argentina', event);}"
-            class="group relative bg-white border border-[#E2E8F0] hover:border-sky-500 rounded-2xl p-3 sm:p-3.5 shadow-2xs hover:shadow-md transition-all duration-300 cursor-pointer select-none flex flex-col justify-between min-h-[210px] sm:min-h-[220px]"
+            class="group relative bg-white border border-[#E2E8F0] hover:border-sky-500 rounded-2xl p-2.5 sm:p-3 shadow-2xs hover:shadow-md transition-all duration-300 cursor-pointer select-none flex flex-col justify-between min-h-[195px] sm:min-h-[205px] min-w-0"
           >
             <!-- Top Row: Authority Badge & Details Toggle -->
             <div class="flex items-center justify-between">
@@ -905,7 +936,7 @@
             tabindex="0"
             onclick="handleDashboardCountryClick('colombia', event)"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleDashboardCountryClick('colombia', event);}"
-            class="group relative bg-white border border-[#E2E8F0] hover:border-emerald-500 rounded-2xl p-3 sm:p-3.5 shadow-2xs hover:shadow-md transition-all duration-300 cursor-pointer select-none flex flex-col justify-between min-h-[210px] sm:min-h-[220px]"
+            class="group relative bg-white border border-[#E2E8F0] hover:border-emerald-500 rounded-2xl p-2.5 sm:p-3 shadow-2xs hover:shadow-md transition-all duration-300 cursor-pointer select-none flex flex-col justify-between min-h-[195px] sm:min-h-[205px] min-w-0"
           >
             <!-- Top Row: Authority Badge & Details Toggle -->
             <div class="flex items-center justify-between">
@@ -1009,6 +1040,110 @@
             </div>
           </div>
 
+          <!-- 🇧🇷 Brazil Card (Active Dashboard Block) -->
+          <div
+            id="dashboardCard-brazil"
+            role="button"
+            tabindex="0"
+            onclick="handleDashboardCountryClick('brazil', event)"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleDashboardCountryClick('brazil', event);}"
+            class="group relative bg-white border border-[#E2E8F0] hover:border-green-600 rounded-2xl p-2.5 sm:p-3 shadow-2xs hover:shadow-md transition-all duration-300 cursor-pointer select-none flex flex-col justify-between min-h-[195px] sm:min-h-[205px] min-w-0"
+          >
+            <!-- Top Row: Authority Badge & Details Toggle -->
+            <div class="flex items-center justify-between">
+              <span class="text-[8.5px] font-bold uppercase tracking-wider bg-green-50 text-green-700 px-2 py-0.5 rounded-full border border-green-200">
+                SEFAZ · AVALARA
+              </span>
+              <button
+                id="dashboardChevron-brazil"
+                type="button"
+                onclick="toggleDashboardCountryCollapse('brazil', event)"
+                class="p-1 rounded-md text-[#6C757D] hover:text-green-700 hover:bg-gray-100 transition-all cursor-pointer"
+                title="Toggle details"
+              >
+                <svg class="w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Centered Hero: Flag + Country Name + Subtitle -->
+            <div class="flex flex-col items-center text-center py-2 sm:py-2.5 space-y-2">
+              <div class="w-14 h-9.5 sm:w-16 sm:h-10.5 rounded-lg overflow-hidden border border-black/10 shadow-2xs shrink-0 flex items-center justify-center bg-white transition-transform duration-300 group-hover:scale-105">
+                <svg class="w-full h-full object-cover" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Brazil">
+                  <rect width="30" height="20" fill="#009739"/>
+                  <polygon points="15,2.5 27.5,10 15,17.5 2.5,10" fill="#FEDD00"/>
+                  <circle cx="15" cy="10" r="4.3" fill="#012169"/>
+                  <path d="M11.2 10.4 c2.4 -1.4 5.2 -1.2 7.6 0.8" stroke="#FFFFFF" stroke-width="0.8" fill="none"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-lg sm:text-xl font-bold text-[#212529] group-hover:text-green-700 transition-colors leading-tight">
+                  Brazil
+                </h2>
+                <span class="text-[11px] text-[#6C757D] font-medium block mt-0.5">l10n_br · NF-e / NFS-e / Avalara</span>
+              </div>
+            </div>
+
+            <!-- Collapsed State Prompt: View Invoices & Characteristics -->
+            <div id="dashboardPrompt-brazil" class="pt-2 border-t border-[#F1F3F5] flex items-center justify-center gap-1 text-[11px] text-green-700 font-semibold transition-colors">
+              <span>View Invoices &amp; Characteristics</span>
+              <svg class="w-3 h-3 text-green-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+
+            <!-- Collapsible Drawer (Invoices Sent To + Key Characteristics + Open Hub Button) -->
+            <div id="dashboardDrawer-brazil" class="card-drawer min-w-0">
+              <div class="card-drawer-inner min-w-0">
+                <div class="pt-2.5 border-t border-[#F1F3F5] space-y-2.5 w-full min-w-0">
+                  <!-- Invoices Sent To Highlight -->
+                  <div class="px-2 py-2 rounded-xl bg-green-50 border border-green-200/90 text-center space-y-1">
+                    <div class="text-[8.5px] font-bold uppercase tracking-wider text-green-800 flex items-center justify-center gap-1">
+                      <span>📨</span>
+                      <span>Invoices Sent To</span>
+                    </div>
+                    <div class="inline-flex flex-wrap items-center justify-center gap-1 text-[10.5px] font-bold text-green-900 bg-white px-2 py-0.5 rounded-md border border-green-300 shadow-2xs w-full text-center leading-tight">
+                      <span>SEFAZ / Prefeitura</span>
+                      <span class="text-[8.5px] text-green-700/80 font-semibold">(via Avalara)</span>
+                    </div>
+                  </div>
+
+                  <!-- Key Characteristics Badges -->
+                  <div class="space-y-1 text-left w-full min-w-0">
+                    <span class="text-[8.5px] font-bold uppercase tracking-wider text-[#6C757D] block">Key Characteristics:</span>
+                    <div class="flex flex-col gap-1 w-full min-w-0">
+                      <span class="w-full min-w-0 text-[8.5px] font-bold bg-green-600/15 text-green-800 border border-green-600/35 px-2 py-0.5 rounded shadow-2xs flex items-center gap-1.5">
+                        <span class="shrink-0">🏛️</span>
+                        <span class="truncate min-w-0">Avalara &amp; SEFAZ</span>
+                      </span>
+                      <span class="w-full min-w-0 text-[8.5px] font-medium bg-[#F8F9FA] text-[#334155] border border-[#E2E8F0] px-2 py-0.5 rounded flex items-center gap-1.5">
+                        <span class="shrink-0">📄</span>
+                        <span class="truncate min-w-0">NF-e / NFC-e / NFS-e</span>
+                      </span>
+                      <span class="w-full min-w-0 text-[8.5px] font-medium bg-[#F8F9FA] text-[#334155] border border-[#E2E8F0] px-2 py-0.5 rounded flex items-center gap-1.5">
+                        <span class="shrink-0">🎫</span>
+                        <span class="truncate min-w-0">Avalara Ticket Guide</span>
+                      </span>
+                      <span class="w-full min-w-0 text-[8.5px] font-medium bg-[#F8F9FA] text-[#334155] border border-[#E2E8F0] px-2 py-0.5 rounded flex items-center gap-1.5">
+                        <span class="shrink-0">🔢</span>
+                        <span class="truncate min-w-0">CNPJ &amp; ID da API</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Action Button -->
+                  <div class="pt-2 border-t border-[#F1F3F5]">
+                    <span
+                      class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-green-600 group-hover:bg-green-700 text-white text-[11px] font-bold shadow-2xs group-hover:shadow transition-all"
+                    >
+                      <span>Open Hub</span>
+                      <svg class="w-2.5 h-2.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
 
@@ -1026,85 +1161,8 @@
           </span>
         </div>
 
-        <!-- 5 Coming Soon Cards in Responsive Grid -->
         <!-- 5 Coming Soon Cards in Responsive Grid (Form-Fitted & Perfectly Contained) -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 max-w-5xl mx-auto items-stretch">
-
-          <!-- 🇧🇷 Brazil Card -->
-          <div
-            id="dashboardCard-brazil"
-            role="button"
-            tabindex="0"
-            onclick="handleComingSoonClick('Brazil', 'SEFAZ', 'brazil', event)"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleComingSoonClick('Brazil', 'SEFAZ', 'brazil', event);}"
-            class="group relative bg-white border border-[#E2E8F0] hover:border-amber-400 rounded-2xl p-3 sm:p-3.5 shadow-2xs hover:shadow-md transition-all duration-300 cursor-pointer select-none flex flex-col justify-between min-h-[210px] sm:min-h-[220px] w-full min-w-0"
-            title="Brazil Localization - Coming Soon"
-          >
-            <!-- Top Row: Authority Badge & Coming Soon Pill & Toggle -->
-            <div class="flex items-center justify-between">
-              <span class="text-[9px] font-bold uppercase tracking-wider bg-slate-100 text-[#475569] px-2 py-0.5 rounded-full border border-slate-200">
-                SEFAZ
-              </span>
-              <div class="flex items-center gap-1">
-                <span class="text-[9px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full border border-amber-200/80 flex items-center gap-1">
-                  <span>⏳</span>
-                  <span>Coming Soon</span>
-                </span>
-                <button
-                  id="dashboardChevron-brazil"
-                  type="button"
-                  onclick="toggleDashboardCountryCollapse('brazil', event)"
-                  class="p-1 rounded-md text-[#6C757D] hover:text-amber-700 hover:bg-amber-50 transition-all cursor-pointer"
-                  title="Toggle details"
-                >
-                  <svg class="w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <!-- Centered Hero: Flag + Country Name + Subtitle -->
-            <div class="flex flex-col items-center text-center py-2 sm:py-2.5 space-y-1.5">
-              <div class="w-14 h-9.5 sm:w-16 sm:h-10.5 rounded-lg overflow-hidden border border-black/10 shadow-2xs shrink-0 flex items-center justify-center bg-white transition-transform duration-300 group-hover:scale-105">
-                <svg class="w-full h-full object-cover" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Brazil">
-                  <rect width="30" height="20" fill="#009739"/>
-                  <polygon points="15,2.5 27.5,10 15,17.5 2.5,10" fill="#FEDD00"/>
-                  <circle cx="15" cy="10" r="4.3" fill="#012169"/>
-                  <path d="M11.2 10.4 c2.4 -1.4 5.2 -1.2 7.6 0.8" stroke="#FFFFFF" stroke-width="0.8" fill="none"/>
-                </svg>
-              </div>
-              <div class="w-full">
-                <h3 class="text-base sm:text-lg font-bold text-[#212529] group-hover:text-amber-800 transition-colors leading-tight min-h-[44px] flex items-center justify-center">
-                  Brazil
-                </h3>
-                <span class="text-[10px] sm:text-[11px] text-[#6C757D] font-medium block mt-0.5 truncate">l10n_br · NF-e / NFS-e</span>
-              </div>
-            </div>
-
-            <!-- Collapsed State Prompt -->
-            <div id="dashboardPrompt-brazil" class="pt-2 border-t border-[#F1F3F5] flex items-center justify-center gap-1 text-[10px] sm:text-[11px] text-[#6C757D] group-hover:text-amber-700 font-semibold transition-colors">
-              <span>View Invoices</span>
-              <svg class="w-3 h-3 text-[#6C757D] group-hover:text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
-            </div>
-
-            <!-- Collapsible Drawer (Invoices Sent To Highlight) -->
-            <div id="dashboardDrawer-brazil" class="card-drawer">
-              <div class="card-drawer-inner">
-                <div class="pt-2.5 border-t border-[#F1F3F5]">
-                  <div class="px-2 py-2 rounded-xl bg-amber-500/10 border border-amber-500/25 text-center space-y-1 w-full max-w-full box-border">
-                    <div class="text-[8.5px] font-bold uppercase tracking-wider text-amber-800 flex items-center justify-center gap-1">
-                      <span>📨</span>
-                      <span>Invoices Sent To</span>
-                    </div>
-                    <div class="inline-flex flex-wrap items-center justify-center gap-1 text-[10.5px] font-bold text-amber-950 bg-white px-2 py-0.5 rounded-md border border-amber-300 shadow-2xs w-full text-center leading-tight">
-                      <span>SEFAZ</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
 
           <!-- 🇵🇪 Peru Card -->
           <div
@@ -1419,6 +1477,85 @@
             </div>
           </div>
 
+          <!-- 🇵🇦 Panama Card -->
+          <div
+            id="dashboardCard-panama"
+            role="button"
+            tabindex="0"
+            onclick="handleComingSoonClick('Panama', 'DGI (via PAC)', 'panama', event)"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleComingSoonClick('Panama', 'DGI (via PAC)', 'panama', event);}"
+            class="group relative bg-white border border-[#E2E8F0] hover:border-amber-400 rounded-2xl p-3 sm:p-3.5 shadow-2xs hover:shadow-md transition-all duration-300 cursor-pointer select-none flex flex-col justify-between min-h-[210px] sm:min-h-[220px] w-full min-w-0"
+            title="Panama Localization - Coming Soon"
+          >
+            <!-- Top Row: Authority Badge & Coming Soon Pill & Toggle -->
+            <div class="flex items-center justify-between">
+              <span class="text-[9px] font-bold uppercase tracking-wider bg-slate-100 text-[#475569] px-2 py-0.5 rounded-full border border-slate-200">
+                DGI
+              </span>
+              <div class="flex items-center gap-1">
+                <span class="text-[9px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full border border-amber-200/80 flex items-center gap-1">
+                  <span>⏳</span>
+                  <span>Coming Soon</span>
+                </span>
+                <button
+                  id="dashboardChevron-panama"
+                  type="button"
+                  onclick="toggleDashboardCountryCollapse('panama', event)"
+                  class="p-1 rounded-md text-[#6C757D] hover:text-amber-700 hover:bg-amber-50 transition-all cursor-pointer"
+                  title="Toggle details"
+                >
+                  <svg class="w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Centered Hero: Flag + Country Name + Subtitle -->
+            <div class="flex flex-col items-center text-center py-2 sm:py-2.5 space-y-1.5">
+              <div class="w-14 h-9.5 sm:w-16 sm:h-10.5 rounded-lg overflow-hidden border border-black/10 shadow-2xs shrink-0 flex items-center justify-center bg-white transition-transform duration-300 group-hover:scale-105">
+                <svg class="w-full h-full object-cover" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Panama">
+                  <rect width="15" height="10" fill="#FFFFFF"/>
+                  <rect x="15" width="15" height="10" fill="#DA121A"/>
+                  <rect y="10" width="15" height="10" fill="#072357"/>
+                  <rect x="15" y="10" width="15" height="10" fill="#FFFFFF"/>
+                  <polygon points="7.5,2.2 8.2,4.3 10.4,4.3 8.6,5.6 9.3,7.7 7.5,6.4 5.7,7.7 6.4,5.6 4.6,4.3 6.8,4.3" fill="#072357"/>
+                  <polygon points="22.5,12.2 23.2,14.3 25.4,14.3 23.6,15.6 24.3,17.7 22.5,16.4 20.7,17.7 21.4,15.6 19.6,14.3 21.8,14.3" fill="#DA121A"/>
+                </svg>
+              </div>
+              <div class="w-full">
+                <h3 class="text-base sm:text-lg font-bold text-[#212529] group-hover:text-amber-800 transition-colors leading-tight min-h-[44px] flex items-center justify-center">
+                  Panama
+                </h3>
+                <span class="text-[10px] sm:text-[11px] text-[#6C757D] font-medium block mt-0.5 truncate">l10n_pa · SFEP / CUFE</span>
+              </div>
+            </div>
+
+            <!-- Collapsed State Prompt -->
+            <div id="dashboardPrompt-panama" class="pt-2 border-t border-[#F1F3F5] flex items-center justify-center gap-1 text-[10px] sm:text-[11px] text-[#6C757D] group-hover:text-amber-700 font-semibold transition-colors">
+              <span>View Invoices</span>
+              <svg class="w-3 h-3 text-[#6C757D] group-hover:text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+
+            <!-- Collapsible Drawer (Invoices Sent To Highlight) -->
+            <div id="dashboardDrawer-panama" class="card-drawer">
+              <div class="card-drawer-inner">
+                <div class="pt-2.5 border-t border-[#F1F3F5]">
+                  <div class="px-2 py-2 rounded-xl bg-amber-500/10 border border-amber-500/25 text-center space-y-1 w-full max-w-full box-border">
+                    <div class="text-[8.5px] font-bold uppercase tracking-wider text-amber-800 flex items-center justify-center gap-1">
+                      <span>📨</span>
+                      <span>Invoices Sent To</span>
+                    </div>
+                    <div class="inline-flex flex-wrap items-center justify-center gap-1 text-[10.5px] font-bold text-amber-950 bg-white px-2 py-0.5 rounded-md border border-amber-300 shadow-2xs w-full text-center leading-tight">
+                      <span>DGI</span>
+                      <span class="text-[8.5px] text-amber-800/80 font-semibold">(PAC ➔ DGI · SFEP)</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
 
@@ -1438,14 +1575,14 @@
         title="Click to expand configuration"
       >
         <div class="flex items-center gap-2.5">
-          <div class="p-2 rounded-xl bg-[#00A09D]/10 text-[#008481] group-hover:bg-[#00A09D]/20 transition-colors shrink-0">
+          <div id="configPanelIconBox" class="p-2 rounded-xl bg-[#00A09D]/10 text-[#008481] group-hover:bg-[#00A09D]/20 transition-colors shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
             </svg>
           </div>
           <div>
-            <h2 class="text-sm sm:text-base font-bold text-[#212529] group-hover:text-[#008481] transition-colors flex items-center gap-2 flex-wrap">
+            <h2 id="configPanelTitleHeading" class="text-sm sm:text-base font-bold text-[#212529] group-hover:text-[#008481] transition-colors flex items-center gap-2 flex-wrap">
               <span id="configTitleText">Basic Configuration: Invoicing & Payroll</span>
               <span id="configCountryBadge" class="text-[10px] font-bold uppercase tracking-wider bg-[#714B67]/10 text-[#714B67] px-2 py-0.5 rounded-full">Mexico (SAT)</span>
             </h2>
@@ -1464,11 +1601,11 @@
             class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#008481] bg-[#00A09D]/10 hover:bg-[#00A09D]/20 px-2.5 py-1 rounded-lg transition-colors border border-[#00A09D]/25"
             title="Open official Odoo 19.0 Mexico Fiscal Localization documentation"
           >
-            <svg class="w-3.5 h-3.5 text-[#008481]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            <svg id="configDocsIcon" class="w-3.5 h-3.5 text-[#008481]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
             <span>Odoo Docs ↗</span>
           </a>
 
-          <div class="flex items-center gap-1.5 text-[11px] font-semibold text-[#714B67] bg-[#F4EFF2] group-hover:bg-[#EAE1E7] px-2.5 py-1 rounded-lg transition-colors border border-[#E9ECEF] shadow-2xs">
+          <div id="configTogglePill" class="flex items-center gap-1.5 text-[11px] font-semibold text-[#714B67] bg-[#F4EFF2] group-hover:bg-[#EAE1E7] px-2.5 py-1 rounded-lg transition-colors border border-[#E9ECEF] shadow-2xs">
             <span id="configToggleText">Expand</span>
             <svg id="configChevron" class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
@@ -2233,6 +2370,293 @@
                   </div>
                 </div>
               </div>
+
+            </div>
+
+            <!-- Brazil Configuration Content (Avalara Ticket Creation — Inline Editable) -->
+            <div id="configContentBrazil" class="pt-3 hidden space-y-3">
+
+                      <!-- Top Note: Why BR Experts Open Avalara Tickets + Portuguese Rule -->
+                      <div class="p-2.5 rounded-lg bg-orange-50/80 border border-orange-200 text-[11.5px] text-orange-950 flex items-start justify-between gap-2.5 flex-wrap sm:flex-nowrap leading-snug">
+                        <div class="flex items-start gap-2">
+                          <span class="text-sm shrink-0 mt-0.5">📌</span>
+                          <p>
+                            <strong>Note:</strong> Fill out this template for our <strong>BR experts</strong> so they can open tickets for us. Only they can open tickets with Avalara because they have completed the training and hold the certification required to submit Avalara tickets.
+                          </p>
+                        </div>
+                        <span class="text-[10px] font-bold bg-[#FDE68A] text-[#78350F] border border-[#D98324] px-2 py-0.5 rounded-full shrink-0 whitespace-nowrap self-start">🇧🇷 Fill out in Portuguese</span>
+                      </div>
+
+                      <!-- Compact Subject Line Bar (supports inline edit mode) -->
+                      <div class="flex items-center justify-between gap-2 flex-wrap bg-slate-50 border border-orange-200/80 rounded-lg px-3 py-2 text-[11px]">
+                        <div class="flex items-center gap-1.5 flex-wrap min-w-0 flex-1">
+                          <span class="font-bold text-orange-900 shrink-0">Subject:</span>
+                          <div id="brSubjectDisplay" class="flex items-center gap-1.5 flex-wrap">
+                            <code class="font-mono text-[10.5px] text-slate-800 break-all">TEMPLATE Chamado Avalara - <span id="brDispSummary">[Resumo]</span> - <strong id="brDispCompany" class="text-orange-700">[NOME_EMPRESA]</strong> <strong id="brDispGram" class="text-[#008481]">[Tetra_BSA]</strong></code>
+                            <span class="text-[10px] text-[#008481] bg-[#E6F6F5] border border-[#00A09D]/30 px-1.5 py-0.5 rounded font-medium">Tetra_BSA = your gram (e.g. <strong>vileu</strong>)</span>
+                          </div>
+                          <div id="brSubjectInputs" class="hidden flex items-center gap-1.5 flex-wrap flex-1">
+                            <span class="font-mono text-[10.5px] text-slate-600 shrink-0">TEMPLATE Chamado Avalara -</span>
+                            <input id="brFieldSummary" type="text" placeholder="Resumo do problema" oninput="syncBrazilDisplayValues()" class="text-[11px] bg-white border border-orange-300 focus:border-orange-500 focus:outline-none rounded px-2 py-0.5 w-44" />
+                            <input id="brFieldCompany" type="text" placeholder="NOME_EMPRESA" oninput="syncBrazilDisplayValues()" class="text-[11px] bg-white border border-orange-300 focus:border-orange-500 focus:outline-none rounded px-2 py-0.5 w-32 font-semibold text-orange-800" />
+                            <input id="brFieldGram" type="text" placeholder="vileu" oninput="syncBrazilDisplayValues()" class="text-[11px] bg-white border border-[#00A09D] focus:border-[#008481] focus:outline-none rounded px-2 py-0.5 w-20 font-mono font-bold text-[#008481]" />
+                          </div>
+                        </div>
+                        <button
+                          type="button"
+                          onclick="copyBrazilSubject(this)"
+                          class="text-[10px] font-semibold text-orange-700 bg-white hover:bg-orange-50 border border-orange-300 px-2 py-0.5 rounded-md transition-colors cursor-pointer shrink-0"
+                        >
+                          <span>Copy Subject</span>
+                        </button>
+                      </div>
+
+                      <!-- Clean 2-Column Scannable & Inline-Editable Checklist -->
+                      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+
+                        <!-- Column 1: Account & Fiscal Info -->
+                        <div class="rounded-xl border border-orange-200/80 bg-orange-50/25 p-3 space-y-2">
+                          <div class="text-[11px] font-bold uppercase tracking-wider text-orange-800 border-b border-orange-200/70 pb-1.5">
+                            1. Account &amp; Fiscal Info
+                          </div>
+
+                          <div class="space-y-2 text-xs text-slate-700">
+                            <!-- Consultor Odoo -->
+                            <div class="flex items-center justify-between gap-2">
+                              <span class="font-semibold text-slate-800 shrink-0">Consultor Odoo</span>
+                              <span class="br-view-val text-[11px] text-slate-500 text-right truncate" data-for="brFieldConsultant" data-placeholder="Your name">Your name</span>
+                              <input id="brFieldConsultant" type="text" placeholder="Your name" oninput="syncBrazilDisplayValues()" class="br-edit-input hidden flex-1 max-w-[200px] text-[11px] bg-white border border-orange-300 focus:border-orange-500 focus:outline-none rounded px-2 py-0.5 text-right" />
+                            </div>
+
+                            <!-- Highlighted CNPJ (Hover-only Definition + Odoo Screenshot Bubble) -->
+                            <div class="flex items-center justify-between gap-2">
+                              <span
+                                id="brCnpjHighlight"
+                                onmouseenter="showBrazilCnpjScreenshot(this)"
+                                onmouseleave="hideBrazilCnpjScreenshot()"
+                                class="inline-flex items-center gap-1 font-bold text-[#005957] bg-[#E6F6F5] border border-[#008481] px-2 py-0.5 rounded-md text-[11px] underline decoration-dotted decoration-[#008481] underline-offset-2 cursor-help shrink-0"
+                                title="Hover to view CNPJ definition and where to find it in Odoo"
+                              >
+                                <span>CNPJ da Empresa</span>
+                                <span>📸</span>
+                              </span>
+                              <span class="br-view-val text-[11px] text-[#008481] font-medium text-right truncate" data-for="brFieldCnpj" data-placeholder="Hover for info &amp; screenshot">Hover for info &amp; screenshot</span>
+                              <input id="brFieldCnpj" type="text" placeholder="00.000.000/0001-00" oninput="syncBrazilDisplayValues()" class="br-edit-input hidden flex-1 max-w-[200px] text-[11px] font-mono bg-white border border-[#00A09D] focus:border-[#008481] focus:outline-none rounded px-2 py-0.5 text-right" />
+                            </div>
+
+                            <!-- Highlighted ID da API (Hover-only Dev Mode Note + Odoo Screenshot Bubble) -->
+                            <div class="flex items-center justify-between gap-2">
+                              <span
+                                id="brApiIdHighlight"
+                                onmouseenter="showBrazilApiIdScreenshot(this)"
+                                onmouseleave="hideBrazilApiIdScreenshot()"
+                                class="inline-flex items-center gap-1 font-bold text-[#005957] bg-[#E6F6F5] border border-[#008481] px-2 py-0.5 rounded-md text-[11px] underline decoration-dotted decoration-[#008481] underline-offset-2 cursor-help shrink-0"
+                                title="Hover to view where to find API ID in Odoo (Developer Mode required)"
+                              >
+                                <span>ID da API</span>
+                                <span>📸</span>
+                              </span>
+                              <span class="br-view-val text-[11px] text-[#008481] font-medium text-right truncate" data-for="brFieldApiId" data-placeholder="Hover for screenshot (Dev Mode only)">Hover for screenshot (Dev Mode only)</span>
+                              <input id="brFieldApiId" type="text" placeholder="ID API (Dev Mode only)" oninput="syncBrazilDisplayValues()" class="br-edit-input hidden flex-1 max-w-[200px] text-[11px] font-mono bg-white border border-[#00A09D] focus:border-[#008481] focus:outline-none rounded px-2 py-0.5 text-right" />
+                            </div>
+
+                            <!-- Interactive Ambiente Checkboxes (unticked by default) -->
+                            <div class="flex items-center justify-between gap-2 flex-wrap pt-0.5">
+                              <span class="font-semibold text-slate-800">Ambiente</span>
+                              <div class="flex items-center gap-2">
+                                <label class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-white border border-slate-300 hover:border-orange-500 cursor-pointer text-[11px] font-medium text-slate-800 select-none">
+                                  <input id="brEnvProd" type="checkbox" onchange="selectBrazilEnv('Produção')" class="accent-orange-600 rounded cursor-pointer" />
+                                  <span>Produção</span>
+                                </label>
+                                <label class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-white border border-slate-300 hover:border-orange-500 cursor-pointer text-[11px] font-medium text-slate-800 select-none">
+                                  <input id="brEnvSandbox" type="checkbox" onchange="selectBrazilEnv('Sandbox')" class="accent-orange-600 rounded cursor-pointer" />
+                                  <span>Sandbox</span>
+                                </label>
+                              </div>
+                            </div>
+
+                            <!-- Usuário do portal -->
+                            <div class="flex items-center justify-between gap-2">
+                              <span class="font-semibold text-slate-800 shrink-0">Usuário do portal</span>
+                              <code class="br-view-val font-mono text-[10.5px] text-slate-600 bg-white border border-slate-200 px-1.5 py-0.5 rounded truncate" data-for="brFieldPortalUser" data-placeholder="user@portal">user@portal</code>
+                              <input id="brFieldPortalUser" type="text" placeholder="user@portal" oninput="syncBrazilDisplayValues()" class="br-edit-input hidden flex-1 max-w-[200px] text-[11px] font-mono bg-white border border-orange-300 focus:border-orange-500 focus:outline-none rounded px-2 py-0.5 text-right" />
+                            </div>
+
+                            <!-- Interactive Tipo de Nota Checkboxes (with mini hover tooltips) -->
+                            <div class="flex items-center justify-between gap-2 flex-wrap pt-0.5">
+                              <span class="font-semibold text-slate-800">Tipo de nota</span>
+                              <div class="flex items-center gap-1.5">
+                                <label class="relative group/nfe inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-white border border-slate-300 hover:border-orange-500 cursor-pointer text-[11px] font-medium text-slate-800 select-none">
+                                  <input id="brNoteNfe" type="checkbox" class="accent-orange-600 rounded cursor-pointer" />
+                                  <span>NF-e</span>
+                                  <span class="pointer-events-none opacity-0 group-hover/nfe:opacity-100 transition-opacity duration-150 absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 z-50 whitespace-nowrap bg-slate-800 text-white text-[9.5px] font-normal px-2 py-0.5 rounded shadow-md">
+                                    <strong>NF-e:</strong> Products / B2B goods (SEFAZ)
+                                  </span>
+                                </label>
+                                <label class="relative group/nfce inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-white border border-slate-300 hover:border-orange-500 cursor-pointer text-[11px] font-medium text-slate-800 select-none">
+                                  <input id="brNoteNfce" type="checkbox" class="accent-orange-600 rounded cursor-pointer" />
+                                  <span>NFC-e</span>
+                                  <span class="pointer-events-none opacity-0 group-hover/nfce:opacity-100 transition-opacity duration-150 absolute bottom-full left-1/2 -translate-x-1/2 mb-1.5 z-50 whitespace-nowrap bg-slate-800 text-white text-[9.5px] font-normal px-2 py-0.5 rounded shadow-md">
+                                    <strong>NFC-e:</strong> Retail / POS consumer sales (SEFAZ)
+                                  </span>
+                                </label>
+                                <label class="relative group/nfse inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md bg-white border border-slate-300 hover:border-orange-500 cursor-pointer text-[11px] font-medium text-slate-800 select-none">
+                                  <input id="brNoteNfse" type="checkbox" class="accent-orange-600 rounded cursor-pointer" />
+                                  <span>NFS-e</span>
+                                  <span class="pointer-events-none opacity-0 group-hover/nfse:opacity-100 transition-opacity duration-150 absolute bottom-full right-0 mb-1.5 z-50 whitespace-nowrap bg-slate-800 text-white text-[9.5px] font-normal px-2 py-0.5 rounded shadow-md">
+                                    <strong>NFS-e:</strong> Services (Prefeitura / City)
+                                  </span>
+                                </label>
+                              </div>
+                            </div>
+
+                            <!-- SEFAZ / Prefeitura -->
+                            <div class="space-y-1.5">
+                              <div class="flex items-center justify-between gap-2">
+                                <span class="font-semibold text-slate-800 shrink-0">SEFAZ / Prefeitura</span>
+                                <span class="br-view-val text-[11px] text-slate-500 text-right truncate" data-for="brFieldCityState" data-placeholder="City or State + Portal Link/Login/Senha">City or State + Portal Link/Login/Senha</span>
+                                <input id="brFieldCityState" type="text" placeholder="Cidade ou Estado" oninput="syncBrazilDisplayValues()" class="br-edit-input hidden flex-1 max-w-[200px] text-[11px] bg-white border border-orange-300 focus:border-orange-500 focus:outline-none rounded px-2 py-0.5 text-right" />
+                              </div>
+                              <div class="br-edit-input hidden grid grid-cols-3 gap-1.5 pl-2">
+                                <input id="brFieldPrefLink" type="text" placeholder="Link prefeitura" class="text-[10.5px] bg-white border border-slate-300 focus:border-orange-500 focus:outline-none rounded px-1.5 py-0.5" />
+                                <input id="brFieldPrefLogin" type="text" placeholder="Login" class="text-[10.5px] bg-white border border-slate-300 focus:border-orange-500 focus:outline-none rounded px-1.5 py-0.5" />
+                                <input id="brFieldPrefPass" type="text" placeholder="Senha" class="text-[10.5px] bg-white border border-slate-300 focus:border-orange-500 focus:outline-none rounded px-1.5 py-0.5" />
+                              </div>
+                            </div>
+
+                            <!-- Embasamento legal -->
+                            <div class="flex items-center justify-between gap-2">
+                              <span class="font-semibold text-slate-800 shrink-0">Embasamento legal</span>
+                              <span class="br-view-val text-[11px] text-slate-500 text-right truncate" data-for="brFieldLegal" data-placeholder="Only for tax / rate changes">Only for tax / rate changes</span>
+                              <input id="brFieldLegal" type="text" placeholder="Base legal (se aplicável)" oninput="syncBrazilDisplayValues()" class="br-edit-input hidden flex-1 max-w-[200px] text-[11px] bg-white border border-orange-300 focus:border-orange-500 focus:outline-none rounded px-2 py-0.5 text-right" />
+                            </div>
+                          </div>
+                        </div>
+
+                        <!-- Column 2: Issue & Evidence -->
+                        <div class="rounded-xl border border-orange-200/80 bg-orange-50/25 p-3 space-y-2">
+                          <div class="text-[11px] font-bold uppercase tracking-wider text-orange-800 border-b border-orange-200/70 pb-1.5">
+                            2. Issue &amp; Evidence
+                          </div>
+
+                          <div class="space-y-2 text-xs text-slate-700">
+                            <!-- Descrição -->
+                            <div class="flex items-start justify-between gap-3">
+                              <span class="font-semibold text-slate-800 shrink-0 pt-0.5">Descrição</span>
+                              <span class="br-view-val text-[11px] text-slate-500 text-right line-clamp-2" data-for="brFieldDesc" data-placeholder="What happens + error messages">What happens + error messages</span>
+                              <textarea id="brFieldDesc" rows="2" placeholder="Explique o problema + mensagens de erro..." oninput="syncBrazilDisplayValues()" class="br-edit-input hidden flex-1 text-[11px] bg-white border border-orange-300 focus:border-orange-500 focus:outline-none rounded px-2 py-1 resize-y"></textarea>
+                            </div>
+
+                            <!-- Resultado esperado -->
+                            <div class="flex items-start justify-between gap-3">
+                              <span class="font-semibold text-slate-800 shrink-0 pt-0.5">Resultado esperado</span>
+                              <span class="br-view-val text-[11px] text-slate-500 text-right line-clamp-2" data-for="brFieldExpected" data-placeholder="What should happen instead">What should happen instead</span>
+                              <input id="brFieldExpected" type="text" placeholder="O que deveria acontecer..." oninput="syncBrazilDisplayValues()" class="br-edit-input hidden flex-1 text-[11px] bg-white border border-orange-300 focus:border-orange-500 focus:outline-none rounded px-2 py-0.5" />
+                            </div>
+
+                            <!-- Passos para reproduzir (1 big textarea + small 4-item reminder note) -->
+                            <div class="space-y-1">
+                              <div class="flex items-start justify-between gap-3">
+                                <span class="font-semibold text-slate-800 shrink-0 pt-0.5">Passos p/ reproduzir</span>
+                                <span class="br-view-val text-[11px] text-slate-500 text-right line-clamp-2" data-for="brFieldSteps" data-placeholder="Acesse → Faça → Resultado → Esperado">Acesse → Faça → Resultado → Esperado</span>
+                                <textarea id="brFieldSteps" rows="4" placeholder="Acesse: [link ou sistema]&#10;Faça: [ação que leva ao erro]&#10;Resultado: [o que foi observado]&#10;Esperado: [o que deveria ter acontecido]" oninput="syncBrazilDisplayValues()" class="br-edit-input hidden flex-1 text-[11px] bg-white border border-orange-300 focus:border-orange-500 focus:outline-none rounded px-2 py-1 resize-y leading-snug"></textarea>
+                              </div>
+                              <div class="br-edit-input hidden text-[9.5px] text-slate-500 bg-white/80 border border-orange-200/70 rounded px-2 py-1 leading-snug">
+                                <strong class="text-orange-800">Include:</strong>
+                                <span><strong>Acesse:</strong> [link ou sistema] &bull; <strong>Faça:</strong> [ação que leva ao erro] &bull; <strong>Resultado:</strong> [o que foi observado] &bull; <strong>Esperado:</strong> [o que deveria ter acontecido]</span>
+                              </div>
+                            </div>
+
+                            <!-- Data/Hora & Logs -->
+                            <div class="flex items-start justify-between gap-3">
+                              <span class="font-semibold text-slate-800 shrink-0 pt-0.5">Data/Hora &amp; Logs</span>
+                              <span class="br-view-val text-[11px] text-slate-500 text-right truncate" data-for="brFieldDateLogs" data-placeholder="Timestamp (UTC) + error logs / prints">Timestamp (UTC) + error logs / prints</span>
+                              <input id="brFieldDateLogs" type="text" placeholder="10/04/2025 – 14h35 UTC + logs/prints" oninput="syncBrazilDisplayValues()" class="br-edit-input hidden flex-1 text-[11px] bg-white border border-orange-300 focus:border-orange-500 focus:outline-none rounded px-2 py-0.5" />
+                            </div>
+
+                            <!-- Impacto ao cliente -->
+                            <div class="flex items-start justify-between gap-3">
+                              <span class="font-semibold text-slate-800 shrink-0 pt-0.5">Impacto ao cliente</span>
+                              <span class="br-view-val text-[11px] text-slate-500 text-right truncate" data-for="brFieldImpact" data-placeholder="e.g. Bloqueante, faturamento parado">e.g. Bloqueante, faturamento parado</span>
+                              <input id="brFieldImpact" type="text" placeholder="Bloqueante, faturamento parado..." oninput="syncBrazilDisplayValues()" class="br-edit-input hidden flex-1 text-[11px] bg-white border border-orange-300 focus:border-orange-500 focus:outline-none rounded px-2 py-0.5" />
+                            </div>
+
+                            <!-- Ações tentadas -->
+                            <div class="flex items-start justify-between gap-3">
+                              <span class="font-semibold text-slate-800 shrink-0 pt-0.5">Ações tentadas</span>
+                              <span class="br-view-val text-[11px] text-slate-500 text-right truncate" data-for="brFieldActions" data-placeholder="Fixes already tried before escalating">Fixes already tried before escalating</span>
+                              <input id="brFieldActions" type="text" placeholder="Ex: limpar cache, outro navegador..." oninput="syncBrazilDisplayValues()" class="br-edit-input hidden flex-1 text-[11px] bg-white border border-orange-300 focus:border-orange-500 focus:outline-none rounded px-2 py-0.5" />
+                            </div>
+
+                            <!-- Anexos (with Screenshot Paste & Preview Support) -->
+                            <div class="space-y-1.5">
+                              <div class="flex items-start justify-between gap-3">
+                                <span class="font-semibold text-slate-800 shrink-0 pt-0.5">Anexos</span>
+                                <span class="br-view-val text-[11px] text-slate-500 text-right truncate" data-for="brFieldAttachments" data-placeholder="Images, short videos, JSON / XML">Images, short videos, JSON / XML</span>
+                                <input id="brFieldAttachments" type="text" placeholder="Notes or filenames (or press Ctrl+V to paste image)..." oninput="syncBrazilDisplayValues()" onpaste="handleBrazilAnexoPaste(event)" class="br-edit-input hidden flex-1 text-[11px] bg-white border border-orange-300 focus:border-orange-500 focus:outline-none rounded px-2 py-0.5" />
+                              </div>
+
+                              <!-- Paste / Drop Screenshot Box -->
+                              <div
+                                id="brAnexoPasteZone"
+                                tabindex="0"
+                                onpaste="handleBrazilAnexoPaste(event)"
+                                ondragover="event.preventDefault(); this.classList.add('border-orange-500', 'bg-orange-50');"
+                                ondragleave="this.classList.remove('border-orange-500', 'bg-orange-50');"
+                                ondrop="handleBrazilAnexoDrop(event, this)"
+                                class="rounded-lg border border-dashed border-orange-300 hover:border-orange-500 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 focus:outline-none bg-white/90 px-2.5 py-1.5 text-[10.5px] text-slate-600 flex items-center justify-between gap-2 transition-colors cursor-text"
+                                title="Click here and press Ctrl+V (Cmd+V on Mac) to paste screenshots from clipboard"
+                              >
+                                <span class="flex items-center gap-1.5 truncate">
+                                  <span>📸</span>
+                                  <span>Click here &amp; press <kbd class="font-mono text-[9.5px] bg-slate-100 border border-slate-300 px-1 rounded font-semibold">Ctrl+V</kbd> to paste screenshots</span>
+                                </span>
+                                <label class="text-[10px] font-semibold text-orange-700 hover:text-orange-900 underline cursor-pointer shrink-0">
+                                  <span>or browse</span>
+                                  <input id="brAnexoFileInput" type="file" accept="image/*" multiple onchange="handleBrazilAnexoFiles(this.files); this.value='';" class="hidden" />
+                                </label>
+                              </div>
+
+                              <!-- Pasted Screenshot Thumbnails -->
+                              <div id="brAnexoThumbs" class="hidden flex flex-wrap gap-2 pt-0.5"></div>
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+
+                      <!-- Sleek Single-Line Action Bar (Make Editable + Clear + Copy as Template) -->
+                      <div class="flex items-center justify-between gap-2 flex-wrap pt-1">
+                        <div class="flex items-center gap-2">
+                          <button
+                            id="brEditToggleBtn"
+                            type="button"
+                            onclick="toggleBrazilEditMode()"
+                            class="px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 text-orange-900 border border-orange-300 text-[11px] font-semibold transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs"
+                          >
+                            <span>✏️</span>
+                            <span id="brEditToggleText">Make Editable</span>
+                          </button>
+                          <button
+                            id="brClearFieldsBtn"
+                            type="button"
+                            onclick="clearBrazilFields()"
+                            class="hidden px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-600 border border-slate-300 text-[11px] font-semibold transition-colors cursor-pointer"
+                            title="Clear all filled fields and untick boxes"
+                          >
+                            ↺ Clear
+                          </button>
+                        </div>
+
+                        <button
+                          type="button"
+                          onclick="copyBrazilAvalaraTemplate(this)"
+                          class="px-3.5 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-[11px] font-bold shadow-2xs transition-colors flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <span>📋</span>
+                          <span>Copy in Template Form</span>
+                        </button>
+                      </div>
 
             </div>
           </div>
@@ -3452,6 +3876,86 @@
         <span>Click to open high-res lightbox</span>
         <span>↗</span>
       </span>
+    </div>
+  </div>
+
+  <!-- 📸 Brazil Avalara CNPJ Definition & Odoo Location Hover Popover (Hover-Only, Zero-Clipping) 📸 -->
+  <div
+    id="brazilCnpjScreenshotPopover"
+    data-popover-width="640"
+    class="fixed z-[95] pointer-events-none transition-all duration-200 opacity-0 scale-95 shadow-2xl rounded-2xl border-2 border-[#008481] bg-white p-3 hidden max-w-[660px]"
+    style="filter: drop-shadow(0 20px 25px rgba(0, 132, 129, 0.25));"
+  >
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-teal-100">
+      <div class="flex items-center gap-2">
+        <span class="text-base">📸</span>
+        <div>
+          <span class="font-bold text-xs text-[#004D4B] block leading-tight">Brazil — CNPJ da Empresa (Where to Find in Odoo)</span>
+          <span class="text-[10px] text-[#008481] block">Settings ‣ Users &amp; Companies ‣ Companies ‣ General Information ‣ CNPJ</span>
+        </div>
+      </div>
+      <span class="bg-teal-50 text-[#008481] text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-teal-200 shrink-0 whitespace-nowrap">14-Digit Tax ID ✓</span>
+    </div>
+
+    <!-- Short Definition Bubble (Hover-Only) -->
+    <div class="mb-2 px-2.5 py-2 rounded-lg bg-[#E6F6F5] border border-[#00A09D]/40 text-[11px] text-[#004D4B] leading-snug">
+      <strong class="text-[#008481]">What is CNPJ?</strong> <em>Cadastro Nacional da Pessoa Jurídica</em> — Brazil's official 14-digit company tax ID used by SEFAZ and Avalara to uniquely identify the business.
+    </div>
+
+    <div class="relative rounded-xl overflow-hidden border border-teal-100 bg-slate-900 shadow-inner">
+      <img
+        src="assets/odoo_br_avalara_cnpj_field.jpg"
+        alt="Odoo Brazil Company CNPJ Field Highlighted"
+        class="w-full h-auto max-h-[360px] object-contain rounded-lg block"
+      />
+    </div>
+
+    <div class="mt-2 pt-2 border-t border-teal-100 flex items-center justify-between text-[10px] text-[#004D4B]">
+      <span class="flex items-center gap-1 font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#008481] animate-ping"></span>
+        <span>Highlighted: <strong>1. Users &amp; Companies</strong> &bull; <strong>2. CNPJ Field (Copy Here)</strong></span>
+      </span>
+      <span class="font-semibold text-[#008481]">Hover preview</span>
+    </div>
+  </div>
+
+  <!-- 📸 Brazil Avalara API ID Hover Popover (Developer Mode Only, Zero-Clipping) 📸 -->
+  <div
+    id="brazilApiIdScreenshotPopover"
+    data-popover-width="640"
+    class="fixed z-[95] pointer-events-none transition-all duration-200 opacity-0 scale-95 shadow-2xl rounded-2xl border-2 border-[#008481] bg-white p-3 hidden max-w-[660px]"
+    style="filter: drop-shadow(0 20px 25px rgba(0, 132, 129, 0.25));"
+  >
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-teal-100">
+      <div class="flex items-center gap-2">
+        <span class="text-base">📸</span>
+        <div>
+          <span class="font-bold text-xs text-[#004D4B] block leading-tight">Brazil — ID da API (Where to Find in Odoo)</span>
+          <span class="text-[10px] text-[#008481] block">Accounting ‣ Configuration ‣ Settings ‣ AvaTax Brazil ‣ AvaTax Credentials ‣ API ID</span>
+        </div>
+      </div>
+      <span class="bg-[#FDE68A] text-[#78350F] text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-[#D98324] shrink-0 whitespace-nowrap">Developer Mode Only</span>
+    </div>
+
+    <!-- Mandatory Developer Mode Warning Note -->
+    <div class="mb-2 px-2.5 py-2 rounded-lg bg-[#FDE68A] border border-[#D98324] text-[11px] text-[#78350F] leading-snug">
+      <strong>⚠️ Note:</strong> This field (<strong>API ID</strong> under <em>Transfer Avalara API credentials</em>) is <strong>ONLY visible when you have Developer Mode turned on</strong> in Odoo.
+    </div>
+
+    <div class="relative rounded-xl overflow-hidden border border-teal-100 bg-slate-900 shadow-inner">
+      <img
+        src="assets/odoo_br_avalara_api_id.jpg"
+        alt="Odoo Brazil AvaTax API ID Field Highlighted (Developer Mode)"
+        class="w-full h-auto max-h-[360px] object-contain rounded-lg block"
+      />
+    </div>
+
+    <div class="mt-2 pt-2 border-t border-teal-100 flex items-center justify-between text-[10px] text-[#004D4B]">
+      <span class="flex items-center gap-1 font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#008481] animate-ping"></span>
+        <span>Highlighted: <strong>1. AvaTax Credentials</strong> &bull; <strong>2. API ID (Dev Mode Only)</strong></span>
+      </span>
+      <span class="font-semibold text-[#008481]">Hover preview</span>
     </div>
   </div>
 
@@ -5227,6 +5731,19 @@
     </div>
   </div>
 
+  <!-- ── Brazil Anexo Pasted Screenshot Lightbox Modal ── -->
+  <div id="brAnexoPreviewModal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-[80] hidden flex items-center justify-center p-3" onclick="closeBrazilAnexoPreview()">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-hidden shadow-2xl flex flex-col border border-white/20" onclick="event.stopPropagation()">
+      <div class="px-4 py-2.5 bg-orange-600 text-white flex items-center justify-between">
+        <span id="brAnexoPreviewTitle" class="font-bold text-xs">Pasted Screenshot</span>
+        <button type="button" onclick="closeBrazilAnexoPreview()" class="w-7 h-7 rounded-lg bg-white/20 hover:bg-white/30 text-white flex items-center justify-center cursor-pointer text-sm font-bold">✕</button>
+      </div>
+      <div class="p-4 bg-slate-100 overflow-auto flex items-center justify-center max-h-[80vh]">
+        <img id="brAnexoPreviewImg" src="" alt="Pasted Anexo Screenshot" class="max-w-full max-h-[75vh] object-contain rounded-lg shadow-sm" />
+      </div>
+    </div>
+  </div>
+
   <!-- ── Detail / Flow Walkthrough Modal ── -->
   <div id="detailModal" class="fixed inset-0 bg-black/65 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white border border-[#E2E8F0] rounded-2xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl flex flex-col">
@@ -5565,6 +6082,41 @@
       }
     };
 
+    const PILLARS_DATA_BRAZIL = {
+      avalara_sefaz: {
+        icon: "🏛️",
+        title: "Avalara & SEFAZ Integration",
+        badge: "Tax Engine & EDI",
+        what: "<span class=\"block\">Odoo integrates with <strong>Avalara</strong> to calculate complex Brazilian taxes and send electronic invoices to <strong>SEFAZ</strong> (state) and <strong>Prefeituras</strong> (municipalities).</span><span class=\"block mt-1.5\">Handles real-time tax calculation, XML signing, and clearance.</span>",
+        whyLabel: "How invoicing works in Brazil:",
+        why: "<span class=\"block\">• Brazil has federal, state, and municipal taxes that vary by product, origin, and destination.</span><span class=\"block mt-1.5\">• Avalara acts as the fiscal bridge between Odoo and Brazilian tax authorities.</span>"
+      },
+      br_doc_types: {
+        icon: "📄",
+        title: "NF-e, NFC-e & NFS-e",
+        badge: "Document Types",
+        what: "<span class=\"block\">Brazil separates electronic invoices into three main document types:</span><span class=\"block mt-1.5\">• <strong>NF-e:</strong> Products &amp; B2B goods (SEFAZ)</span><span class=\"block mt-0.5\">• <strong>NFC-e:</strong> Retail / POS consumer sales (SEFAZ)</span><span class=\"block mt-0.5\">• <strong>NFS-e:</strong> Services (Local Municipality / Prefeitura)</span>",
+        whyLabel: "Why document type matters:",
+        why: "<span class=\"block\">• Products (NF-e / NFC-e) are validated by the State SEFAZ, while Services (NFS-e) go through the city's Prefeitura.</span><span class=\"block mt-1.5\">• Always specify which note type is affected when escalating to Avalara.</span>"
+      },
+      avalara_tickets: {
+        icon: "🎫",
+        title: "Avalara Escalation Tickets",
+        badge: "Portuguese Required",
+        what: "<span class=\"block\">When fiscal calculation or transmission issues require Avalara support, consultants fill out the <strong>Avalara Ticket Template</strong> in <strong>Portuguese</strong>.</span><span class=\"block mt-1.5\">Use the <strong>Basic Configuration</strong> block below to copy the template and check every required field.</span>",
+        whyLabel: "How escalation works:",
+        why: "<span class=\"block\">• Include the company name and your Odoo gram (<code class=\"font-mono text-[10px] bg-slate-100 px-1 rounded\">[Tetra_BSA]</code>, e.g. <strong>vileu</strong>) in the title.</span><span class=\"block mt-1.5\">• Complete Portuguese context lets our Brazil experts open the ticket in Avalara immediately.</span>"
+      },
+      cnpj_api_id: {
+        icon: "🔢",
+        title: "CNPJ & ID da API",
+        badge: "Mandatory IDs",
+        what: "<span class=\"block\">Two essential Odoo identifiers needed on every Avalara support ticket:</span><span class=\"block mt-1.5\">• <strong>CNPJ da Empresa:</strong> The company's official Brazilian tax ID.</span><span class=\"block mt-0.5\">• <strong>ID da API:</strong> The Avalara API account ID configured in Odoo.</span>",
+        whyLabel: "Where to find them:",
+        why: "<span class=\"block\">• Avalara support cannot locate the customer's fiscal environment or logs without both IDs.</span><span class=\"block mt-1.5\">• Check the highlighted <strong>CNPJ</strong> and <strong>ID da API</strong> boxes in the Basic Configuration guide below.</span>"
+      }
+    };
+
     let activePillarId = null;
 
     function togglePillarBanner(id) {
@@ -5589,7 +6141,9 @@
           ? "bg-white hover:bg-sky-50 text-[#334155] hover:text-sky-800 border-[#D1D5DB] hover:border-sky-300 shadow-2xs"
           : (state.country === 'colombia'
             ? "bg-white hover:bg-emerald-50 text-[#334155] hover:text-emerald-800 border-[#D1D5DB] hover:border-emerald-300 shadow-2xs"
-            : "bg-white hover:bg-[#EEF2FF] text-[#334155] hover:text-[#4338CA] border-[#D1D5DB] hover:border-[#4338CA]/40 shadow-2xs"));
+            : (state.country === 'brazil'
+              ? "bg-white hover:bg-green-50 text-[#334155] hover:text-green-800 border-[#D1D5DB] hover:border-green-300 shadow-2xs"
+              : "bg-white hover:bg-[#EEF2FF] text-[#334155] hover:text-[#4338CA] border-[#D1D5DB] hover:border-[#4338CA]/40 shadow-2xs")));
       document.querySelectorAll(".pillar-banner-btn").forEach(btn => {
         btn.className = `pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${defaultClass}`;
       });
@@ -5597,7 +6151,7 @@
 
     function selectPillar(id, openDrawer = true) {
       activePillarId = openDrawer ? id : null;
-      const data = PILLARS_DATA[id] || PILLARS_DATA_CHILE[id] || PILLARS_DATA_ECUADOR[id] || PILLARS_DATA_ARGENTINA[id] || PILLARS_DATA_COLOMBIA[id];
+      const data = PILLARS_DATA[id] || PILLARS_DATA_CHILE[id] || PILLARS_DATA_ECUADOR[id] || PILLARS_DATA_ARGENTINA[id] || PILLARS_DATA_COLOMBIA[id] || PILLARS_DATA_BRAZIL[id];
       if (!data) return;
 
       const iconEl = document.getElementById("pillarSideIcon");
@@ -5641,14 +6195,18 @@
               ? "bg-sky-600 text-white border-sky-600 shadow-xs"
               : (state.country === 'colombia'
                 ? "bg-emerald-600 text-white border-emerald-600 shadow-xs"
-                : "bg-[#4338CA] text-white border-[#4338CA] shadow-xs")));
+                : (state.country === 'brazil'
+                  ? "bg-green-700 text-white border-green-700 shadow-xs"
+                  : "bg-[#4338CA] text-white border-[#4338CA] shadow-xs"))));
         const defaultClass = state.country === 'ecuador'
           ? "bg-white hover:bg-amber-50 text-[#334155] hover:text-amber-800 border-[#D1D5DB] hover:border-amber-300 shadow-2xs"
           : (state.country === 'argentina'
             ? "bg-white hover:bg-sky-50 text-[#334155] hover:text-sky-800 border-[#D1D5DB] hover:border-sky-300 shadow-2xs"
             : (state.country === 'colombia'
               ? "bg-white hover:bg-emerald-50 text-[#334155] hover:text-emerald-800 border-[#D1D5DB] hover:border-emerald-300 shadow-2xs"
-              : "bg-white hover:bg-[#EEF2FF] text-[#334155] hover:text-[#4338CA] border-[#D1D5DB] hover:border-[#4338CA]/40 shadow-2xs"));
+              : (state.country === 'brazil'
+                ? "bg-white hover:bg-green-50 text-[#334155] hover:text-green-800 border-[#D1D5DB] hover:border-green-300 shadow-2xs"
+                : "bg-white hover:bg-[#EEF2FF] text-[#334155] hover:text-[#4338CA] border-[#D1D5DB] hover:border-[#4338CA]/40 shadow-2xs")));
         btn.className = "pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer " + (isSelected
           ? activeClass
           : defaultClass
@@ -5766,6 +6324,25 @@
           <button id="pillar-btn-qr_grafica" type="button" onclick="togglePillarBanner('qr_grafica')" class="pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer bg-white hover:bg-emerald-50 text-[#334155] hover:text-emerald-800 border-[#D1D5DB] hover:border-emerald-300 shadow-2xs">
             <span>📱</span>
             <span>QR &amp; PDF Graphic</span>
+          </button>
+        `;
+      } else if (state.country === "brazil") {
+        container.innerHTML = `
+          <button id="pillar-btn-avalara_sefaz" type="button" onclick="togglePillarBanner('avalara_sefaz')" class="pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer bg-white hover:bg-green-50 text-[#334155] hover:text-green-800 border-[#D1D5DB] hover:border-green-300 shadow-2xs">
+            <span>🏛️</span>
+            <span>Avalara &amp; SEFAZ</span>
+          </button>
+          <button id="pillar-btn-br_doc_types" type="button" onclick="togglePillarBanner('br_doc_types')" class="pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer bg-white hover:bg-green-50 text-[#334155] hover:text-green-800 border-[#D1D5DB] hover:border-green-300 shadow-2xs">
+            <span>📄</span>
+            <span>NF-e / NFC-e / NFS-e</span>
+          </button>
+          <button id="pillar-btn-avalara_tickets" type="button" onclick="togglePillarBanner('avalara_tickets')" class="pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer bg-white hover:bg-green-50 text-[#334155] hover:text-green-800 border-[#D1D5DB] hover:border-green-300 shadow-2xs">
+            <span>🎫</span>
+            <span>Avalara Tickets</span>
+          </button>
+          <button id="pillar-btn-cnpj_api_id" type="button" onclick="togglePillarBanner('cnpj_api_id')" class="pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer bg-white hover:bg-green-50 text-[#334155] hover:text-green-800 border-[#D1D5DB] hover:border-green-300 shadow-2xs">
+            <span>🔢</span>
+            <span>CNPJ &amp; ID da API</span>
           </button>
         `;
       } else {
@@ -6192,7 +6769,7 @@
           e.preventDefault();
           searchInput.focus();
         }
-        if (e.key === "Escape") { closeModal(); closeAddModal(); closeScreenshotLightbox(); closeEcuadorPosSriPaymentLightbox(); closeMexicoProductUnspscLightbox(); closeMexicoInfonavitFonacotLightbox(); closeMexicoSalaryStructureLightbox(); closeMexicoNominaStep3Lightbox(); closeMexicoNominaStep4Lightbox(); closeMexicoNominaStep5Lightbox(); }
+        if (e.key === "Escape") { closeBrazilAnexoPreview(); closeModal(); closeAddModal(); closeScreenshotLightbox(); closeEcuadorPosSriPaymentLightbox(); closeMexicoProductUnspscLightbox(); closeMexicoInfonavitFonacotLightbox(); closeMexicoSalaryStructureLightbox(); closeMexicoNominaStep3Lightbox(); closeMexicoNominaStep4Lightbox(); closeMexicoNominaStep5Lightbox(); }
       });
     }
 
@@ -6220,6 +6797,7 @@
         collapseDashboardCountry('uruguay');
         collapseDashboardCountry('guatemala');
         collapseDashboardCountry('dominican');
+        collapseDashboardCountry('panama');
       } else {
         renderFilters();
         renderCards();
@@ -6265,7 +6843,9 @@
           card.classList.add("ring-sky-500/30", "border-sky-500");
         } else if (country === 'colombia') {
           card.classList.add("ring-emerald-500/30", "border-emerald-500");
-        } else if (['brazil', 'peru', 'uruguay', 'guatemala', 'dominican'].includes(country)) {
+        } else if (country === 'brazil') {
+          card.classList.add("ring-green-600/30", "border-green-600");
+        } else if (['peru', 'uruguay', 'guatemala', 'dominican', 'panama'].includes(country)) {
           card.classList.add("ring-amber-400/30", "border-amber-400");
         }
       }
@@ -6285,7 +6865,7 @@
         if (svg) svg.classList.remove("rotate-180");
       }
       if (card) {
-        card.classList.remove("ring-2", "ring-[#00A09D]/30", "ring-[#0039A6]/30", "ring-amber-500/30", "ring-sky-500/30", "ring-emerald-500/30", "ring-amber-400/30", "border-[#00A09D]", "border-[#0039A6]", "border-amber-500", "border-sky-500", "border-emerald-500", "border-amber-400");
+        card.classList.remove("ring-2", "ring-[#00A09D]/30", "ring-[#0039A6]/30", "ring-amber-500/30", "ring-sky-500/30", "ring-emerald-500/30", "ring-green-600/30", "ring-amber-400/30", "border-[#00A09D]", "border-[#0039A6]", "border-amber-500", "border-sky-500", "border-emerald-500", "border-green-600", "border-amber-400");
       }
     }
 
@@ -6378,6 +6958,7 @@
       const tabEc = document.getElementById("country-tab-ecuador");
       const tabAr = document.getElementById("country-tab-argentina");
       const tabCo = document.getElementById("country-tab-colombia");
+      const tabBr = document.getElementById("country-tab-brazil");
       const navSubtitle = document.getElementById("navSubtitle");
       const dashboardView = document.getElementById("dashboardView");
       const countryWorkspace = document.getElementById("countryWorkspaceView");
@@ -6413,6 +6994,11 @@
           ? "px-2.5 py-1 rounded-md text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer bg-white text-emerald-700 shadow-xs"
           : "px-2.5 py-1 rounded-md text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all flex items-center gap-1.5 cursor-pointer";
       }
+      if (tabBr) {
+        tabBr.className = c === 'brazil'
+          ? "px-2.5 py-1 rounded-md text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer bg-white text-green-700 shadow-xs"
+          : "px-2.5 py-1 rounded-md text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all flex items-center gap-1.5 cursor-pointer";
+      }
 
       if (c === 'dashboard') {
         if (dashboardView) dashboardView.classList.remove("hidden");
@@ -6432,7 +7018,8 @@
         else if (c === 'ecuador') navSubtitle.textContent = "SRI Direct Web Services · Clave de Acceso (49 Digits) · Test & Production Modes";
         else if (c === 'argentina') navSubtitle.textContent = "AFIP / ARCA Direct Web Services · WSFEv1 · Electronic Invoicing";
         else if (c === 'colombia') navSubtitle.textContent = "DIAN Direct Web Services · UBL 2.1 · Electronic Invoicing & CUFE";
-        else navSubtitle.textContent = "LATAM Fiscal Localizations · Mexico, Chile, Ecuador, Argentina & Colombia";
+        else if (c === 'brazil') navSubtitle.textContent = "SEFAZ & Avalara · NF-e / NFC-e / NFS-e · Avalara Support Escalation";
+        else navSubtitle.textContent = "LATAM Fiscal Localizations · Mexico, Chile, Ecuador, Argentina, Colombia & Brazil";
       }
 
       // 2. Hub Title Banner (Subheader Row 1)
@@ -6516,6 +7103,21 @@
             <span class="text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded-full border border-emerald-200">DIAN &amp; UBL 2.1</span>
             <a href="https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/colombia.html" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 hover:underline bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">Official Docs ↗</a>
           `;
+        } else if (c === 'brazil') {
+          hubTitleBanner.innerHTML = `
+            <span class="flex h-2.5 w-2.5 rounded-full bg-green-600"></span>
+            <span class="inline-flex items-center justify-center shadow-xs rounded-[3px] overflow-hidden border border-black/10 shrink-0">
+              <svg class="w-5 h-3.5" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Brazil">
+                <rect width="30" height="20" fill="#009739"/>
+                <polygon points="15,2.5 27.5,10 15,17.5 2.5,10" fill="#FEDD00"/>
+                <circle cx="15" cy="10" r="4.3" fill="#012169"/>
+                <path d="M11.2 10.4 c2.4 -1.4 5.2 -1.2 7.6 0.8" stroke="#FFFFFF" stroke-width="0.8" fill="none"/>
+              </svg>
+            </span>
+            <span class="font-bold text-sm text-[#212529]">Brazil Knowledge Hub</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-green-50 text-green-700 px-2 py-0.5 rounded-full border border-green-200">SEFAZ &amp; Avalara</span>
+            <a href="https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/brazil.html" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold text-green-700 hover:underline bg-green-50 px-2 py-0.5 rounded-md border border-green-200">Official Docs ↗</a>
+          `;
         } else {
           hubTitleBanner.innerHTML = `
             <span class="flex h-2.5 w-2.5 rounded-full bg-[#714B67]"></span>
@@ -6554,6 +7156,11 @@
             <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span class="text-emerald-800">Unique Characteristics of Colombia E-Invoicing:</span>
           `;
+        } else if (c === 'brazil') {
+          pillarTitle.innerHTML = `
+            <svg class="w-3.5 h-3.5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span class="text-green-800">Unique Characteristics of Brazil E-Invoicing:</span>
+          `;
         } else {
           pillarTitle.innerHTML = `
             <svg class="w-3.5 h-3.5 text-[#714B67]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -6573,24 +7180,73 @@
         closePillarBanner();
       }
 
-      // 4. Basic Configuration Visibility & Text (Suppressed for Argentina & Colombia; Ecuador has POS & SRI config card)
+      // 4. Basic Configuration Visibility & Text (Mexico, Chile, Ecuador & Brazil Avalara Ticket Guide)
       const configPanelContainer = document.getElementById("configPanelContainer");
+      const configPanelHeader = document.getElementById("configPanelHeader");
+      const configPanelIconBox = document.getElementById("configPanelIconBox");
+      const configPanelTitleHeading = document.getElementById("configPanelTitleHeading");
+      const configDocsIcon = document.getElementById("configDocsIcon");
       const configMx = document.getElementById("configContentMexico");
       const configCl = document.getElementById("configContentChile");
       const configEc = document.getElementById("configContentEcuador");
+      const configBr = document.getElementById("configContentBrazil");
       const configTitle = document.getElementById("configTitleText");
       const configBadge = document.getElementById("configCountryBadge");
       const configDesc = document.getElementById("configDescText");
       const configLink = document.getElementById("configDocsLink");
 
       if (c === 'argentina' || c === 'colombia') {
-        if (configPanelContainer) configPanelContainer.classList.add("hidden");
+        if (configPanelContainer) {
+          configPanelContainer.classList.add("hidden");
+          configPanelContainer.classList.remove("config-panel-avalara");
+        }
       } else {
-        if (configPanelContainer) configPanelContainer.classList.remove("hidden");
+        if (configPanelContainer) {
+          configPanelContainer.classList.remove("hidden");
+          if (c === 'brazil') {
+            configPanelContainer.classList.add("config-panel-avalara");
+          } else {
+            configPanelContainer.classList.remove("config-panel-avalara");
+          }
+        }
+        if (configPanelHeader) {
+          configPanelHeader.className = c === 'brazil'
+            ? "p-4 sm:p-5 flex items-start sm:items-center justify-between gap-3 cursor-pointer bg-orange-50/70 hover:bg-orange-50 transition-colors select-none group"
+            : "p-4 sm:p-5 flex items-start sm:items-center justify-between gap-3 cursor-pointer hover:bg-[#F0FDFB]/40 transition-colors select-none group";
+        }
+        if (configPanelIconBox) {
+          if (c === 'brazil') {
+            configPanelIconBox.className = "p-2 rounded-xl bg-orange-600 text-white group-hover:bg-orange-700 transition-colors shrink-0 shadow-2xs";
+            configPanelIconBox.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>`;
+          } else {
+            configPanelIconBox.className = "p-2 rounded-xl bg-[#00A09D]/10 text-[#008481] group-hover:bg-[#00A09D]/20 transition-colors shrink-0";
+            configPanelIconBox.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`;
+          }
+        }
+        if (configPanelTitleHeading) {
+          configPanelTitleHeading.className = c === 'brazil'
+            ? "text-sm sm:text-base font-bold text-orange-950 group-hover:text-orange-700 transition-colors flex items-center gap-2 flex-wrap"
+            : "text-sm sm:text-base font-bold text-[#212529] group-hover:text-[#008481] transition-colors flex items-center gap-2 flex-wrap";
+        }
+        if (configLink) {
+          configLink.className = c === 'brazil'
+            ? "hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold text-orange-700 bg-white hover:bg-orange-100/70 px-2.5 py-1 rounded-lg transition-colors border border-orange-300"
+            : "hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#008481] bg-[#00A09D]/10 hover:bg-[#00A09D]/20 px-2.5 py-1 rounded-lg transition-colors border border-[#00A09D]/25";
+        }
+        if (configDocsIcon) {
+          configDocsIcon.setAttribute("class", c === 'brazil' ? "w-3.5 h-3.5 text-orange-600" : "w-3.5 h-3.5 text-[#008481]");
+        }
+        const configTogglePill = document.getElementById("configTogglePill");
+        if (configTogglePill) {
+          configTogglePill.className = c === 'brazil'
+            ? "flex items-center gap-1.5 text-[11px] font-semibold text-white bg-orange-600 group-hover:bg-orange-700 px-2.5 py-1 rounded-lg transition-colors border border-orange-600 shadow-2xs"
+            : "flex items-center gap-1.5 text-[11px] font-semibold text-[#714B67] bg-[#F4EFF2] group-hover:bg-[#EAE1E7] px-2.5 py-1 rounded-lg transition-colors border border-[#E9ECEF] shadow-2xs";
+        }
         if (c === 'chile') {
           if (configMx) configMx.classList.add("hidden");
           if (configCl) configCl.classList.remove("hidden");
           if (configEc) configEc.classList.add("hidden");
+          if (configBr) configBr.classList.add("hidden");
           if (configTitle) configTitle.textContent = "Basic Configuration: Electronic Invoicing";
           if (configBadge) {
             configBadge.textContent = "Chile (SII)";
@@ -6605,6 +7261,7 @@
           if (configMx) configMx.classList.add("hidden");
           if (configCl) configCl.classList.add("hidden");
           if (configEc) configEc.classList.remove("hidden");
+          if (configBr) configBr.classList.add("hidden");
           if (configTitle) configTitle.textContent = "Basic Configuration: Point of Sale (POS) & SRI";
           if (configBadge) {
             configBadge.textContent = "Ecuador (SRI)";
@@ -6615,10 +7272,26 @@
             configLink.href = "https://www.odoo.com/documentation/17.0/applications/finance/fiscal_localizations/ecuador.html";
             configLink.title = "Open official Odoo Ecuador Fiscal Localization documentation";
           }
+        } else if (c === 'brazil') {
+          if (configMx) configMx.classList.add("hidden");
+          if (configCl) configCl.classList.add("hidden");
+          if (configEc) configEc.classList.add("hidden");
+          if (configBr) configBr.classList.remove("hidden");
+          if (configTitle) configTitle.textContent = "Avalara Ticket Creation";
+          if (configBadge) {
+            configBadge.textContent = "Brazil (Avalara / SEFAZ)";
+            configBadge.className = "text-[10px] font-bold uppercase tracking-wider bg-orange-100 text-orange-800 border border-orange-200 px-2 py-0.5 rounded-full";
+          }
+          if (configDesc) configDesc.textContent = "Portuguese ticket template for BR experts (who hold Avalara certification) to open support tickets on our behalf.";
+          if (configLink) {
+            configLink.href = "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/brazil.html";
+            configLink.title = "Open official Odoo Brazil Fiscal Localization documentation";
+          }
         } else {
           if (configMx) configMx.classList.remove("hidden");
           if (configCl) configCl.classList.add("hidden");
           if (configEc) configEc.classList.add("hidden");
+          if (configBr) configBr.classList.add("hidden");
           if (configTitle) configTitle.textContent = "Basic Configuration: Invoicing & Payroll";
           if (configBadge) {
             configBadge.textContent = "Mexico (SAT)";
@@ -6645,8 +7318,10 @@
           sInput.placeholder = "Argentina Knowledge Hub active (Inspect characteristics banner above)...";
         } else if (c === 'colombia') {
           sInput.placeholder = "Colombia Knowledge Hub active (Inspect characteristics banner above)...";
+        } else if (c === 'brazil') {
+          sInput.placeholder = "Brazil Knowledge Hub active (Open Avalara Ticket Guide above or inspect traits)...";
         } else {
-          sInput.placeholder = "Search LATAM flows across Mexico, Chile, Ecuador, Argentina & Colombia...";
+          sInput.placeholder = "Search LATAM flows across Mexico, Chile, Ecuador, Argentina, Colombia & Brazil...";
         }
       }
 
@@ -6741,6 +7416,24 @@
             </button>
             <button type="button" onclick="togglePillarBanner('qr_grafica')" class="px-2 py-0.5 rounded-lg bg-[#F8F9FA] hover:bg-emerald-50 text-slate-700 border border-[#D8DADD] text-[11px] transition-colors cursor-pointer">
               📱 QR &amp; PDF Graphic
+            </button>
+          `;
+        } else if (c === 'brazil') {
+          suggestedContainer.innerHTML = `
+            <span class="text-[11px] text-[#6C757D] font-medium flex items-center gap-1">
+              <span>Quick Access:</span>
+            </span>
+            <button type="button" onclick="openBrazilConfigGuide()" class="px-2.5 py-1 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-300 font-semibold text-[11px] transition-colors flex items-center gap-1 shadow-2xs cursor-pointer">
+              <span>🎫 Avalara Ticket Creation</span>
+            </button>
+            <button type="button" onclick="togglePillarBanner('avalara_sefaz')" class="px-2 py-0.5 rounded-lg bg-[#F8F9FA] hover:bg-green-50 text-slate-700 border border-[#D8DADD] text-[11px] transition-colors cursor-pointer">
+              🏛️ Avalara &amp; SEFAZ
+            </button>
+            <button type="button" onclick="togglePillarBanner('br_doc_types')" class="px-2 py-0.5 rounded-lg bg-[#F8F9FA] hover:bg-green-50 text-slate-700 border border-[#D8DADD] text-[11px] transition-colors cursor-pointer">
+              📄 NF-e / NFC-e / NFS-e
+            </button>
+            <button type="button" onclick="togglePillarBanner('cnpj_api_id')" class="px-2 py-0.5 rounded-lg bg-[#F8F9FA] hover:bg-green-50 text-slate-700 border border-[#D8DADD] text-[11px] transition-colors cursor-pointer">
+              🔢 CNPJ &amp; ID da API
             </button>
           `;
         } else {
@@ -6888,6 +7581,38 @@
                 type="button"
                 onclick="setCountry('dashboard')"
                 class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                <span>Return to Main Dashboard</span>
+              </button>
+            </div>
+          `;
+        } else if (c === 'brazil') {
+          searchPrompt.innerHTML = `
+            <div class="w-12 h-12 mx-auto rounded-xl bg-green-50 text-green-700 flex items-center justify-center border border-green-200">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-[#212529]">Brazil Knowledge Hub — Avalara Ticket Creation</h3>
+              <p class="text-xs text-[#6C757D] mt-1 max-w-md mx-auto">
+                Open the <strong>Avalara Ticket Creation</strong> block above to fill out the Portuguese template for our certified BR experts.
+              </p>
+            </div>
+            <div class="flex items-center justify-center gap-2 pt-2 flex-wrap">
+              <button
+                type="button"
+                onclick="openBrazilConfigGuide()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
+              >
+                <span>🎫</span>
+                <span>Open Avalara Ticket Creation</span>
+              </button>
+              <button
+                type="button"
+                onclick="setCountry('dashboard')"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-slate-700 text-xs font-semibold shadow-xs transition-all cursor-pointer"
               >
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                 <span>Return to Main Dashboard</span>
@@ -7987,20 +8712,20 @@
             </div>
 
             <!-- 5 Connected Pipeline Stages with Directional Arrows (Constrained, zero-overflow) -->
-            <div class="grid grid-cols-1 sm:grid-cols-[1fr,auto,1fr,auto,1fr,auto,1fr,auto,1fr] items-stretch sm:items-center gap-1.5 sm:gap-2 w-full min-w-0">
+            <div class="grid grid-cols-1 sm:grid-cols-[1fr,auto,1fr,auto,1fr,auto,1fr,auto,1fr] items-stretch gap-1.5 sm:gap-2 w-full min-w-0">
 
               <!-- Stage 1: Setup & Factoring Partner RFC -->
               <div onmouseenter="hideAllStepScreenshots()" class="bg-white border border-[#D8DADD] hover:border-[#008481] hover:bg-[#F0FDFB]/50 rounded-xl p-2.5 sm:p-3 flex flex-col justify-between shadow-2xs hover:shadow-md h-full transition-all duration-200 group/fct1 min-w-0">
                 <div>
                   <div class="flex items-center justify-between mb-1.5 gap-1">
                     <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-gray-100 text-[#6C757D] group-hover/fct1:bg-teal-50 group-hover/fct1:text-[#008481] transition-colors shrink-0">01</span>
-                    <span class="text-[8.5px] font-mono font-bold px-1.5 py-0.5 rounded bg-gray-50 text-gray-500 border border-gray-200 group-hover/fct1:bg-[#E6F6F5] group-hover/fct1:text-[#008481] group-hover/fct1:border-teal-200 transition-colors shrink-0 whitespace-nowrap">⚙️ Setup &amp; RFC</span>
+                    <span class="text-[8.5px] font-mono font-bold px-1.5 py-0.5 rounded bg-gray-50 text-gray-500 border border-gray-200 group-hover/fct1:bg-[#E6F6F5] group-hover/fct1:text-[#008481] group-hover/fct1:border-teal-200 transition-colors shrink-0 whitespace-nowrap">⚙️ Setup</span>
                   </div>
                   <h4 class="text-xs font-bold text-[#212529] group-hover/fct1:text-[#008481] transition-colors leading-snug">
                     Factoring Setup
                   </h4>
-                  <p class="text-[11px] text-[#6C757D] mt-1 leading-snug line-clamp-3">
-                    Register factoring company as Contact with RFC. Configure Bank Journal methods.
+                  <p class="text-[11px] text-[#6C757D] mt-1 leading-snug">
+                    Create the factoring company contact with its RFC and set up Bank Journal payment methods.
                   </p>
                 </div>
                 <div class="mt-2 pt-2 border-t border-gray-100 group-hover/fct1:border-teal-100 flex items-center justify-between text-[10px] text-gray-400 group-hover/fct1:text-[#008481] font-semibold transition-colors">
@@ -8026,14 +8751,14 @@
                 <div>
                   <div class="flex items-center justify-between mb-1.5 gap-1">
                     <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-gray-100 text-[#6C757D] group-hover/fct2:bg-[#008481] group-hover/fct2:text-white transition-colors shrink-0">02</span>
-                    <span class="text-[8.5px] font-mono font-bold px-1.5 py-0.5 rounded bg-gray-50 text-gray-500 border border-gray-200 group-hover/fct2:bg-[#E6F6F5] group-hover/fct2:text-[#008481] group-hover/fct2:border-teal-200 transition-colors shrink-0 whitespace-nowrap">📸 Stamped PPD</span>
+                    <span class="text-[8.5px] font-mono font-bold px-1.5 py-0.5 rounded bg-gray-50 text-gray-500 border border-gray-200 group-hover/fct2:bg-[#E6F6F5] group-hover/fct2:text-[#008481] group-hover/fct2:border-teal-200 transition-colors shrink-0 whitespace-nowrap">📸 PPD</span>
                   </div>
                   <h4 class="text-xs font-bold text-[#212529] group-hover/fct2:text-[#008481] flex items-center justify-between transition-colors leading-snug">
                     <span>Issue PPD Invoice</span>
                     <span class="text-[11px] opacity-0 group-hover/fct2:opacity-100 transition-opacity">🔍</span>
                   </h4>
-                  <p class="text-[11px] text-[#6C757D] mt-1 leading-snug line-clamp-3">
-                    Emit invoices on credit (PPD / 99). Confirm &amp; stamp with SAT to obtain UUID &amp; QR.
+                  <p class="text-[11px] text-[#6C757D] mt-1 leading-snug">
+                    Issue and stamp credit invoices with SAT using PPD and payment method 99.
                   </p>
                 </div>
                 <div class="mt-2 pt-2 border-t border-gray-100 group-hover/fct2:border-teal-100 flex items-center justify-between gap-1 text-[10px] text-gray-400 group-hover/fct2:text-[#008481] transition-colors">
@@ -8059,14 +8784,14 @@
                 <div>
                   <div class="flex items-center justify-between mb-1.5 gap-1">
                     <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-gray-100 text-[#6C757D] group-hover/fct3:bg-[#008481] group-hover/fct3:text-white transition-colors shrink-0">03</span>
-                    <span class="text-[8.5px] font-mono font-bold px-1.5 py-0.5 rounded bg-gray-50 text-gray-500 border border-gray-200 group-hover/fct3:bg-[#E6F6F5] group-hover/fct3:text-[#008481] group-hover/fct3:border-teal-200 transition-colors shrink-0 whitespace-nowrap">📸 Bank Matching</span>
+                    <span class="text-[8.5px] font-mono font-bold px-1.5 py-0.5 rounded bg-gray-50 text-gray-500 border border-gray-200 group-hover/fct3:bg-[#E6F6F5] group-hover/fct3:text-[#008481] group-hover/fct3:border-teal-200 transition-colors shrink-0 whitespace-nowrap">📸 Match</span>
                   </div>
                   <h4 class="text-xs font-bold text-[#212529] group-hover/fct3:text-[#008481] flex items-center justify-between transition-colors leading-snug">
                     <span>Bank Matching</span>
                     <span class="text-[11px] opacity-0 group-hover/fct3:opacity-100 transition-opacity">🔍</span>
                   </h4>
-                  <p class="text-[11px] text-[#6C757D] mt-1 leading-snug line-clamp-3">
-                    Record net bank deposit. Assign line to factor partner (BBVA) and trigger 'Reconcile'.
+                  <p class="text-[11px] text-[#6C757D] mt-1 leading-snug">
+                    Log the net bank deposit, assign it to the factoring partner, and click Reconcile.
                   </p>
                 </div>
                 <div class="mt-2 pt-2 border-t border-gray-100 group-hover/fct3:border-teal-100 flex items-center justify-between gap-1 text-[10px] text-gray-400 group-hover/fct3:text-[#008481] transition-colors">
@@ -8098,8 +8823,8 @@
                     <span>Distribute &amp; Zero</span>
                     <span class="text-[11px] opacity-0 group-hover/fct4:opacity-100 transition-opacity">🔍</span>
                   </h4>
-                  <p class="text-[11px] text-[#6C757D] mt-1 leading-snug line-clamp-3">
-                    Match client invoices, distribute net amount, and log factoring fee to expense.
+                  <p class="text-[11px] text-[#6C757D] mt-1 leading-snug">
+                    Select the customer invoices, distribute the net deposit, and post the fee to reach $0.
                   </p>
                 </div>
                 <div class="mt-2 pt-2 border-t border-gray-100 group-hover/fct4:border-teal-100 flex items-center justify-between gap-1 text-[10px] text-gray-400 group-hover/fct4:text-[#008481] transition-colors">
@@ -8114,18 +8839,18 @@
                 <svg class="w-4 h-4 sm:hidden stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 13l-5 5m0 0l-5-5m5 5V6"/></svg>
               </div>
 
-              <!-- Stage 5: Issue Stamped Payment Receipt (REP) -->
+              <!-- Stage 5: Issue Stamped Payment Receipt -->
               <div onmouseenter="hideAllStepScreenshots()" class="bg-white border border-[#D8DADD] hover:border-[#008481] hover:bg-[#F0FDFB]/50 rounded-xl p-2.5 sm:p-3 flex flex-col justify-between shadow-2xs hover:shadow-md h-full transition-all duration-200 group/fct5 min-w-0">
                 <div>
                   <div class="flex items-center justify-between mb-1.5 gap-1">
                     <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-gray-100 text-[#6C757D] group-hover/fct5:bg-teal-50 group-hover/fct5:text-[#008481] transition-colors shrink-0">05</span>
-                    <span class="text-[8.5px] font-mono font-bold px-1.5 py-0.5 rounded bg-teal-50 text-[#008481] border border-teal-200 transition-colors shrink-0 whitespace-nowrap">📜 Stamped REP</span>
+                    <span class="text-[8.5px] font-mono font-bold px-1.5 py-0.5 rounded bg-teal-50 text-[#008481] border border-teal-200 transition-colors shrink-0 whitespace-nowrap">📜 Receipt</span>
                   </div>
                   <h4 class="text-xs font-bold text-[#212529] group-hover/fct5:text-[#008481] transition-colors leading-snug">
-                    Stamp Payment REP
+                    Stamp Payment
                   </h4>
-                  <p class="text-[11px] text-[#6C757D] mt-1 leading-snug line-clamp-3">
-                    Stamp official Payment Complement (CFDI de Pago) associated with factoring settlement.
+                  <p class="text-[11px] text-[#6C757D] mt-1 leading-snug">
+                    Stamp the Payment Receipt with SAT and verify the Signed status and QR code.
                   </p>
                 </div>
                 <div class="mt-2 pt-2 border-t border-gray-100 group-hover/fct5:border-teal-100 flex items-center justify-between text-[10px] text-gray-400 group-hover/fct5:text-[#008481] font-semibold transition-colors">
@@ -9512,6 +10237,8 @@
       hidePopover(document.getElementById("mexicoFactoringStep2ScreenshotPopover"));
       hidePopover(document.getElementById("mexicoFactoringStep3ScreenshotPopover"));
       hidePopover(document.getElementById("mexicoFactoringStep4ScreenshotPopover"));
+      hidePopover(document.getElementById("brazilCnpjScreenshotPopover"));
+      hidePopover(document.getElementById("brazilApiIdScreenshotPopover"));
       [1, 2, 3, 4, 5].forEach(num => hidePopover(document.getElementById(`chileStep${num}ScreenshotPopover`)));
     }
 
@@ -10834,6 +11561,372 @@
       }
     }
 
+    // ── Brazil Avalara Ticket Guide Helper Functions ──
+    function toggleBrazilAvalaraConfig() {
+      const drawer = document.getElementById("brazilAvalaraDrawer");
+      const chevron = document.getElementById("brazilAvalaraChevron");
+      const text = document.getElementById("brazilAvalaraToggleText");
+      if (!drawer) return;
+      const isOpen = drawer.classList.contains("open");
+      if (isOpen) {
+        drawer.classList.remove("open");
+        if (chevron) chevron.classList.remove("open");
+        if (text) text.textContent = "Expand";
+      } else {
+        drawer.classList.add("open");
+        if (chevron) chevron.classList.add("open");
+        if (text) text.textContent = "Collapse";
+      }
+    }
+
+    function openBrazilConfigGuide() {
+      const configDrawer = document.getElementById("configDrawer");
+      if (configDrawer && !configDrawer.classList.contains("open")) {
+        toggleConfigDrawer();
+      }
+      const brDrawer = document.getElementById("brazilAvalaraDrawer");
+      if (brDrawer && !brDrawer.classList.contains("open")) {
+        toggleBrazilAvalaraConfig();
+      }
+      const panel = document.getElementById("configPanelContainer");
+      if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    let brazilEditMode = false;
+
+    function toggleBrazilEditMode() {
+      brazilEditMode = !brazilEditMode;
+      const subjDisp = document.getElementById("brSubjectDisplay");
+      const subjInputs = document.getElementById("brSubjectInputs");
+      const btn = document.getElementById("brEditToggleBtn");
+      const btnText = document.getElementById("brEditToggleText");
+      const clearBtn = document.getElementById("brClearFieldsBtn");
+
+      if (subjDisp) subjDisp.classList.toggle("hidden", brazilEditMode);
+      if (subjInputs) subjInputs.classList.toggle("hidden", !brazilEditMode);
+
+      document.querySelectorAll("#configContentBrazil .br-view-val").forEach(el => {
+        el.classList.toggle("hidden", brazilEditMode);
+      });
+      document.querySelectorAll("#configContentBrazil .br-edit-input").forEach(el => {
+        el.classList.toggle("hidden", !brazilEditMode);
+      });
+
+      if (clearBtn) clearBtn.classList.toggle("hidden", !brazilEditMode);
+
+      if (btn && btnText) {
+        if (brazilEditMode) {
+          btnText.textContent = "Done Editing";
+          btn.className = "px-3 py-1.5 rounded-lg bg-orange-100 hover:bg-orange-200/80 text-orange-950 border border-orange-400 text-[11px] font-bold transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs";
+        } else {
+          syncBrazilDisplayValues();
+          btnText.textContent = "Make Editable";
+          btn.className = "px-3 py-1.5 rounded-lg bg-white hover:bg-orange-50 text-orange-900 border border-orange-300 text-[11px] font-semibold transition-colors flex items-center gap-1.5 cursor-pointer shadow-2xs";
+        }
+      }
+    }
+
+    function syncBrazilDisplayValues() {
+      const val = (id) => (document.getElementById(id)?.value || "").trim();
+
+      const sumEl = document.getElementById("brDispSummary");
+      const compEl = document.getElementById("brDispCompany");
+      const gramEl = document.getElementById("brDispGram");
+      if (sumEl) sumEl.textContent = val("brFieldSummary") || "[Resumo]";
+      if (compEl) compEl.textContent = val("brFieldCompany") ? `[${val("brFieldCompany")}]` : "[NOME_EMPRESA]";
+      if (gramEl) gramEl.textContent = val("brFieldGram") ? `[${val("brFieldGram")}]` : "[Tetra_BSA]";
+
+      document.querySelectorAll("#configContentBrazil .br-view-val[data-for]").forEach(span => {
+        const inputId = span.getAttribute("data-for");
+        const v = val(inputId);
+        const placeholder = span.getAttribute("data-placeholder") || "";
+        if (v) {
+          span.textContent = v;
+          span.classList.remove("text-slate-500");
+          span.classList.add("text-slate-900", "font-medium");
+        } else {
+          span.textContent = placeholder;
+          span.classList.remove("text-slate-900", "font-medium");
+          if (inputId !== "brFieldCnpj" && inputId !== "brFieldApiId") span.classList.add("text-slate-500");
+        }
+      });
+
+    }
+
+    function clearBrazilFields() {
+      const ids = [
+        "brFieldSummary", "brFieldCompany", "brFieldGram",
+        "brFieldConsultant", "brFieldCnpj", "brFieldApiId", "brFieldPortalUser",
+        "brFieldCityState", "brFieldPrefLink", "brFieldPrefLogin", "brFieldPrefPass", "brFieldLegal",
+        "brFieldDesc", "brFieldExpected",
+        "brFieldSteps",
+        "brFieldDateLogs", "brFieldImpact", "brFieldActions", "brFieldAttachments"
+      ];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      ["brEnvProd", "brEnvSandbox", "brNoteNfe", "brNoteNfce", "brNoteNfse"].forEach(id => {
+        const cb = document.getElementById(id);
+        if (cb) cb.checked = false;
+      });
+      brazilAnexoScreenshots = [];
+      renderBrazilAnexoThumbs();
+      syncBrazilDisplayValues();
+    }
+
+    let brazilAnexoScreenshots = [];
+
+    function handleBrazilAnexoPaste(event) {
+      const items = event.clipboardData?.items;
+      if (!items) return;
+      let handledImage = false;
+      for (const item of items) {
+        if (item.type && item.type.startsWith("image/")) {
+          const file = item.getAsFile();
+          if (file) {
+            addBrazilAnexoImageFile(file);
+            handledImage = true;
+          }
+        }
+      }
+      if (handledImage) {
+        event.preventDefault();
+      }
+    }
+
+    function handleBrazilAnexoDrop(event, zoneEl) {
+      event.preventDefault();
+      if (zoneEl) zoneEl.classList.remove("border-orange-500", "bg-orange-50");
+      if (event.dataTransfer?.files?.length) {
+        handleBrazilAnexoFiles(event.dataTransfer.files);
+      }
+    }
+
+    function handleBrazilAnexoFiles(fileList) {
+      if (!fileList) return;
+      Array.from(fileList).forEach(file => {
+        if (file.type && file.type.startsWith("image/")) {
+          addBrazilAnexoImageFile(file);
+        }
+      });
+    }
+
+    function addBrazilAnexoImageFile(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const idx = brazilAnexoScreenshots.length + 1;
+        const ext = (file.type && file.type.split("/")[1]) || "png";
+        const name = (file.name && file.name !== "image.png") ? file.name : `screenshot_${idx}.${ext}`;
+        brazilAnexoScreenshots.push({ name, dataUrl: e.target.result });
+        renderBrazilAnexoThumbs();
+        syncBrazilDisplayValues();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeBrazilAnexoImage(index) {
+      brazilAnexoScreenshots.splice(index, 1);
+      renderBrazilAnexoThumbs();
+      syncBrazilDisplayValues();
+    }
+
+    function openBrazilAnexoPreview(index) {
+      const item = brazilAnexoScreenshots[index];
+      if (!item) return;
+      const modal = document.getElementById("brAnexoPreviewModal");
+      const img = document.getElementById("brAnexoPreviewImg");
+      const title = document.getElementById("brAnexoPreviewTitle");
+      if (img) img.src = item.dataUrl;
+      if (title) title.textContent = item.name;
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeBrazilAnexoPreview() {
+      const modal = document.getElementById("brAnexoPreviewModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function renderBrazilAnexoThumbs() {
+      const container = document.getElementById("brAnexoThumbs");
+      if (!container) return;
+      if (!brazilAnexoScreenshots.length) {
+        container.classList.add("hidden");
+        container.innerHTML = "";
+        return;
+      }
+      container.classList.remove("hidden");
+      container.innerHTML = brazilAnexoScreenshots.map((img, i) => `
+        <div class="relative group/thumb w-16 h-12 rounded-lg overflow-hidden border border-orange-300 bg-white shadow-2xs shrink-0">
+          <img
+            src="${img.dataUrl}"
+            alt="${img.name}"
+            onclick="openBrazilAnexoPreview(${i})"
+            class="w-full h-full object-cover cursor-pointer hover:opacity-90 transition-opacity"
+            title="Click to enlarge ${img.name}"
+          />
+          <button
+            type="button"
+            onclick="removeBrazilAnexoImage(${i})"
+            class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-black/75 hover:bg-red-600 text-white text-[9px] font-bold flex items-center justify-center cursor-pointer leading-none"
+            title="Remove screenshot"
+          >✕</button>
+        </div>
+      `).join("");
+    }
+
+    function selectBrazilEnv(env) {
+      const prod = document.getElementById("brEnvProd");
+      const sb = document.getElementById("brEnvSandbox");
+      if (env === "Produção" && prod && sb) {
+        if (prod.checked) sb.checked = false;
+      } else if (env === "Sandbox" && prod && sb) {
+        if (sb.checked) prod.checked = false;
+      }
+    }
+
+    function getBrazilSelectedAmbiente() {
+      const prod = document.getElementById("brEnvProd")?.checked;
+      const sb = document.getElementById("brEnvSandbox")?.checked;
+      if (prod && sb) return "Produção / Sandbox";
+      if (prod) return "Produção";
+      if (sb) return "Sandbox";
+      return "";
+    }
+
+    function getBrazilSelectedNoteTypes() {
+      const notes = [];
+      if (document.getElementById("brNoteNfe")?.checked) notes.push("NF-e");
+      if (document.getElementById("brNoteNfce")?.checked) notes.push("NFC-e");
+      if (document.getElementById("brNoteNfse")?.checked) notes.push("NFS-e");
+      return notes.length ? notes.join(", ") : "NF-...";
+    }
+
+    function getBrazilSubjectLine() {
+      const val = (id) => (document.getElementById(id)?.value || "").trim();
+      const summary = val("brFieldSummary") || "Titulo resumindo o problema";
+      const company = val("brFieldCompany") || "NOME_EMPRESA";
+      const gram = val("brFieldGram") || "Tetra_BSA";
+      return `TEMPLATE Chamado Avalara - ${summary} - [${company}] [${gram}]`;
+    }
+
+    function copyBrazilSubject(btn) {
+      copyText(btn, getBrazilSubjectLine());
+    }
+
+    function getBrazilAvalaraTemplateText() {
+      const val = (id, fallback = "") => {
+        const v = (document.getElementById(id)?.value || "").trim();
+        return v || fallback;
+      };
+
+      const subject = getBrazilSubjectLine();
+      const consultant = val("brFieldConsultant");
+      const cnpj = val("brFieldCnpj");
+      const apiId = val("brFieldApiId", "ID API");
+      const ambiente = getBrazilSelectedAmbiente();
+      const portalUser = val("brFieldPortalUser", "user@portal");
+      const tipoNota = getBrazilSelectedNoteTypes();
+      const cityState = val("brFieldCityState", "Cidade_ou_Estado");
+      const prefLink = val("brFieldPrefLink", "xxxxx");
+      const prefLogin = val("brFieldPrefLogin", "xxxxx");
+      const prefPass = val("brFieldPrefPass", "xxxxx");
+      const legal = val("brFieldLegal", "Para casos como alteração de impostos, alíquotas, benefícios, informar a base legal aqui");
+      const desc = val("brFieldDesc", "Explique claramente o que está acontecendo. Inclua mensagens de erro, comportamento inesperado ou qualquer observação técnica relevante.");
+      const expected = val("brFieldExpected", "Descreva o que o sistema deveria fazer ou apresentar nesse cenário.");
+      const stepsBlock = val(
+        "brFieldSteps",
+        "Acesse: [link ou sistema]\nFaça: [ação que leva ao erro]\nResultado: [o que foi observado]\nEsperado: [o que deveria ter acontecido]"
+      );
+      const dateLogs = val("brFieldDateLogs");
+      const impact = val("brFieldImpact", "Ex: Bloqueante, impede entrega de obrigação, faturamento parado, impacto financeiro etc.");
+      const actions = val("brFieldActions", "Liste tentativas de solução ou contorno aplicadas antes da escalada (ex: limpar cache, tentar em outro navegador, etc.).");
+      const typedAttachments = val("brFieldAttachments");
+      const pastedList = brazilAnexoScreenshots.length
+        ? `[${brazilAnexoScreenshots.length} screenshot(s) attached: ${brazilAnexoScreenshots.map(s => s.name).join(", ")}]`
+        : "";
+      const attachments = [typedAttachments, pastedList].filter(Boolean).join(" | ") || "[Adicionar imagens, vídeos curtos, arquivos JSON, etc.]";
+
+      const contextBlock = dateLogs
+        ? dateLogs
+        : "Data/Hora da Ocorrência: [ex: 10/04/2025 – 14h35 UTC]\nLogs / Erros / Prints: [anexar imagens, mensagens ou links para logs se houver]";
+
+      return `${subject}
+
+Nome do consultor Odoo (que está atendendo seu chamado): ${consultant}
+CNPJ da Empresa: ${cnpj}
+ID da API: ${apiId}
+Ambiente: ${ambiente}
+Usuário do portal: ${portalUser}
+Qual o tipo de nota? (NF-e, NFC-e ou NFS-e): ${tipoNota}
+Qual prefeitura ou estado da SEFAZ ?
+	${cityState}
+Login e Senha Prefeitura: 
+Link da prefeitura: ${prefLink}
+Login: ${prefLogin}
+Senha: ${prefPass}
+Se aplicável, é possível fornecer o embasamento legal que suporta o resultado esperado e/ou a solicitação?
+${legal}
+Descrição do Problema:
+${desc}
+
+Resultado Esperado:
+${expected}
+
+Passos para reproduzir o problema:
+${stepsBlock}
+
+Informações Relevantes / Contexto:
+${contextBlock}
+
+Impacto para o Cliente:
+${impact}
+
+Ações Tentadas Antes da Escalada:
+${actions}
+
+Anexos:
+${attachments}`;
+    }
+
+    function copyBrazilAvalaraTemplate(btn) {
+      const textToCopy = getBrazilAvalaraTemplateText();
+      const showCopiedFeedback = () => {
+        const spans = btn.querySelectorAll("span");
+        const labelSpan = spans.length > 1 ? spans[1] : btn;
+        const prev = labelSpan.textContent;
+        labelSpan.textContent = brazilAnexoScreenshots.length ? "✓ Copied (+ Images)!" : "✓ Copied!";
+        btn.classList.remove("bg-orange-600", "hover:bg-orange-700");
+        btn.classList.add("bg-[#00A09D]");
+        setTimeout(() => {
+          labelSpan.textContent = prev;
+          btn.classList.remove("bg-[#00A09D]");
+          btn.classList.add("bg-orange-600", "hover:bg-orange-700");
+        }, 2000);
+      };
+
+      if (brazilAnexoScreenshots.length && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+        const escapedHtml = textToCopy
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/\n/g, "<br>");
+        const imgsHtml = brazilAnexoScreenshots
+          .map(s => `<div style="margin-top:8px;"><img src="${s.dataUrl}" alt="${s.name}" style="max-width:720px;border:1px solid #cbd5e1;border-radius:6px;" /></div>`)
+          .join("");
+        const htmlPayload = `<div style="font-family:sans-serif;font-size:13px;line-height:1.5;">${escapedHtml}${imgsHtml}</div>`;
+        const item = new ClipboardItem({
+          "text/plain": new Blob([textToCopy], { type: "text/plain" }),
+          "text/html": new Blob([htmlPayload], { type: "text/html" })
+        });
+        navigator.clipboard.write([item]).then(showCopiedFeedback).catch(() => {
+          navigator.clipboard.writeText(textToCopy).then(showCopiedFeedback);
+        });
+      } else {
+        navigator.clipboard.writeText(textToCopy).then(showCopiedFeedback);
+      }
+    }
+
     function showEcuadorPosSriPaymentScreenshot(targetEl) {
       if (stepHoverTimeout) {
         clearTimeout(stepHoverTimeout);
@@ -12098,6 +13191,55 @@
         img.classList.add("max-w-none", "max-h-none", "cursor-zoom-out");
         if (txt) txt.textContent = "Fit to Screen";
       }
+    }
+
+    // 📸 Brazil Avalara CNPJ Hover-Only Popover Functions 📸
+    function showBrazilCnpjScreenshot(targetEl) {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf = null; }
+      hideAllChileStepScreenshots();
+      hideAllStepScreenshots("brazilCnpjScreenshotPopover");
+      const popover = document.getElementById("brazilCnpjScreenshotPopover");
+      if (!popover || !targetEl) return;
+      currentHoverStep = "brazilCnpj";
+      positionMxPosPopover(popover, targetEl);
+    }
+
+    function hideBrazilCnpjScreenshot() {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      stepHoverTimeout = setTimeout(() => {
+        const popover = document.getElementById("brazilCnpjScreenshotPopover");
+        if (popover) {
+          popover.style.display = "none";
+          popover.classList.remove("opacity-100", "scale-100");
+          popover.classList.add("opacity-0", "scale-95", "hidden");
+        }
+        if (currentHoverStep === "brazilCnpj") currentHoverStep = null;
+      }, 70);
+    }
+
+    function showBrazilApiIdScreenshot(targetEl) {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf = null; }
+      hideAllChileStepScreenshots();
+      hideAllStepScreenshots("brazilApiIdScreenshotPopover");
+      const popover = document.getElementById("brazilApiIdScreenshotPopover");
+      if (!popover || !targetEl) return;
+      currentHoverStep = "brazilApiId";
+      positionMxPosPopover(popover, targetEl);
+    }
+
+    function hideBrazilApiIdScreenshot() {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      stepHoverTimeout = setTimeout(() => {
+        const popover = document.getElementById("brazilApiIdScreenshotPopover");
+        if (popover) {
+          popover.style.display = "none";
+          popover.classList.remove("opacity-100", "scale-100");
+          popover.classList.add("opacity-0", "scale-95", "hidden");
+        }
+        if (currentHoverStep === "brazilApiId") currentHoverStep = null;
+      }, 70);
     }
 
     // 📸 Mexico Factoring Step 4 Screenshot Popover & Lightbox Functions 📸
