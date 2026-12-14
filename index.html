@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mexico Knowledge Hub — Odoo</title>
+  <title>LATAM hub</title>
 
   <!-- Inter Font (Official Odoo Typography) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -110,6 +110,20 @@
     .config-panel-avalara.config-panel-expanded {
       border: 2px solid rgba(234, 88, 12, 0.4) !important;
       box-shadow: 0 4px 14px -2px rgba(234, 88, 12, 0.12) !important;
+      overflow: visible !important;
+    }
+    /* Soft Warm Amber styling for Mexico Common SAT Errors block */
+    .config-panel-errors.config-panel-collapsed {
+      border: 2px solid rgba(217, 131, 36, 0.45) !important;
+      box-shadow: 0 2px 10px -2px rgba(217, 131, 36, 0.14), 0 1px 4px -1px rgba(217, 131, 36, 0.07) !important;
+    }
+    .config-panel-errors.config-panel-collapsed:hover {
+      border-color: rgba(217, 131, 36, 0.85) !important;
+      box-shadow: 0 4px 16px -2px rgba(217, 131, 36, 0.22), 0 2px 8px -1px rgba(217, 131, 36, 0.11) !important;
+    }
+    .config-panel-errors.config-panel-expanded {
+      border: 2px solid rgba(217, 131, 36, 0.35) !important;
+      box-shadow: 0 4px 14px -2px rgba(217, 131, 36, 0.09) !important;
       overflow: visible !important;
     }
     /* Unique Characteristics (Royal Indigo Knowledge Theme) */
@@ -1564,8 +1578,11 @@
     <!-- ── Country Workspace (Mexico & Chile) ── -->
     <div id="countryWorkspaceView" class="space-y-4 hidden">
 
+      <!-- ── Top Panels Grid (Side-by-Side 2-Col for Mexico, Full-Width for other countries) ── -->
+      <div id="topPanelsGrid" class="grid grid-cols-1 gap-2.5 items-stretch">
+
       <!-- ── Mexico Basic Configuration (Invoicing & Payroll) ── -->
-      <div id="configPanelContainer" class="bg-white rounded-2xl transition-all duration-300 overflow-hidden config-panel-collapsed">
+      <div id="configPanelContainer" class="bg-white rounded-2xl transition-all duration-300 overflow-hidden config-panel-collapsed flex flex-col justify-center">
       
       <!-- Panel Header (Clickable Accordion Toggle) -->
       <div
@@ -1619,8 +1636,12 @@
         <div class="card-drawer-inner">
           <div class="px-5 pb-5 pt-1 border-t border-[#E9ECEF]">
             <!-- Mexico Configuration Content -->
-            <div id="configContentMexico" class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start pt-3">
-              
+            <div id="configContentMexico" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-start pt-3">
+              <!-- Prompt shown before selecting Invoicing or Payroll -->
+              <div id="mxConfigChooserPrompt" class="lg:col-span-2 flex items-center justify-between gap-2 text-xs text-[#6C757D] px-0.5">
+                <span>Select which configuration steps you want to view:</span>
+              </div>
+
               <!-- Left Half: Invoicing Configuration (Distinct Plum Theme) -->
               <div id="invoicingConfigCard" class="border-2 border-[#714B67]/30 rounded-xl bg-[#FAF7F9] overflow-hidden flex flex-col transition-all shadow-2xs">
                 <!-- Header (Clickable Toggle) -->
@@ -1628,7 +1649,7 @@
                   id="invoicingConfigHeader"
                   onclick="toggleInvoicingConfig()"
                   class="p-3.5 flex items-center justify-between gap-2 cursor-pointer bg-[#F4EFF2] hover:bg-[#EAE1E7] transition-colors select-none group/inv border-b border-[#714B67]/15"
-                  title="Click to expand/collapse Invoicing Configuration"
+                  title="Click to view Invoicing Configuration steps"
                 >
                   <div class="flex items-center gap-2.5">
                     <span class="p-2 rounded-xl bg-[#714B67] text-white shadow-2xs shrink-0">
@@ -1636,16 +1657,22 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                       </svg>
                     </span>
-                    <div class="flex items-center gap-1.5">
+                    <div>
                       <h3 class="text-xs sm:text-sm font-bold text-[#714B67]">Invoicing Configuration</h3>
+                      <p class="text-[11px] text-[#6C757D]">CFDI 4.0 modules, RFC, Solución Factible &amp; test CSD</p>
                     </div>
                   </div>
 
-                  <div class="flex items-center gap-1.5 text-[11px] font-semibold text-white bg-[#714B67] hover:bg-[#5C3C54] px-2.5 py-1 rounded-lg transition-colors shadow-2xs shrink-0">
-                    <span id="invoicingToggleText">Expand</span>
-                    <svg id="invoicingChevron" class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-                    </svg>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span id="invoicingBackBtn" class="hidden items-center gap-1 text-[11px] font-semibold text-[#714B67] bg-white hover:bg-[#FAF7F9] border border-[#714B67]/30 px-2.5 py-1 rounded-lg transition-colors">
+                      <span>← Change</span>
+                    </span>
+                    <div class="flex items-center gap-1.5 text-[11px] font-semibold text-white bg-[#714B67] hover:bg-[#5C3C54] px-2.5 py-1 rounded-lg transition-colors shadow-2xs">
+                      <span id="invoicingToggleText">Select</span>
+                      <svg id="invoicingChevron" class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </div>
                   </div>
                 </div>
 
@@ -1794,16 +1821,22 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
                       </svg>
                     </span>
-                    <div class="flex items-center gap-1.5">
+                    <div>
                       <h3 class="text-xs sm:text-sm font-bold text-[#008481]">Payroll Configuration</h3>
+                      <p class="text-[11px] text-[#6C757D]">Nómina 1.2, IMSS, employee fiscal fields &amp; INFONAVIT</p>
                     </div>
                   </div>
 
-                  <div class="flex items-center gap-1.5 text-[11px] font-semibold text-white bg-[#00A09D] hover:bg-[#008481] px-2.5 py-1 rounded-lg transition-colors shadow-2xs shrink-0">
-                    <span id="payrollToggleText">Expand</span>
-                    <svg id="payrollChevron" class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-                    </svg>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span id="payrollBackBtn" class="hidden items-center gap-1 text-[11px] font-semibold text-[#008481] bg-white hover:bg-[#F0FDFB] border border-[#00A09D]/35 px-2.5 py-1 rounded-lg transition-colors">
+                      <span>← Change</span>
+                    </span>
+                    <div class="flex items-center gap-1.5 text-[11px] font-semibold text-white bg-[#00A09D] hover:bg-[#008481] px-2.5 py-1 rounded-lg transition-colors shadow-2xs">
+                      <span id="payrollToggleText">Select</span>
+                      <svg id="payrollChevron" class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </div>
                   </div>
                 </div>
 
@@ -2665,6 +2698,106 @@
 
     </div>
 
+      <!-- ── Mexico Common SAT & PAC Errors Block ── -->
+      <div id="mxErrorsPanelContainer" class="hidden bg-white rounded-xl transition-all duration-300 overflow-hidden config-panel-errors config-panel-collapsed flex flex-col justify-center">
+
+        <!-- Panel Header (Single-Click Accordion Toggle) -->
+        <div
+          id="mxErrorsPanelHeader"
+          onclick="toggleMxErrorsDrawer()"
+          class="px-3.5 py-2.5 flex items-center justify-between gap-2.5 cursor-pointer bg-amber-50/55 hover:bg-amber-50 transition-colors select-none group"
+          title="Click to expand Common SAT & PAC Errors"
+        >
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="p-1.5 rounded-lg bg-amber-100 text-[#B45309] group-hover:bg-amber-200/80 transition-colors shrink-0 border border-amber-200/80">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <h2 class="text-xs sm:text-sm font-bold text-[#78350F] group-hover:text-[#92400E] transition-colors truncate">
+                Common SAT &amp; PAC Errors
+              </h2>
+              <p class="text-[11px] text-[#6C757D] truncate">Search by error code (EN / ES)</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 shrink-0">
+            <div class="flex items-center gap-1 text-[11px] font-semibold text-[#78350F] bg-amber-100/90 group-hover:bg-amber-200/80 px-2 py-0.5 rounded-lg transition-colors border border-amber-300/70 shadow-2xs">
+              <span id="mxErrorsToggleText">Expand</span>
+              <svg id="mxErrorsChevron" class="w-3 h-3 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Collapsible Body -->
+        <div id="mxErrorsDrawer" class="card-drawer">
+          <div class="card-drawer-inner">
+            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-amber-200/70 space-y-3 bg-white">
+
+              <!-- Search Bar + EN/ES Switch -->
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2.5">
+                <div class="relative flex-1 flex items-center">
+                  <div class="absolute left-3 text-amber-600/80 pointer-events-none flex items-center">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                  </div>
+                  <input
+                    type="text"
+                    id="mxErrorsSearchInput"
+                    placeholder="Search error code (e.g. CFDI40171, 301) or paste SAT error text..."
+                    oninput="renderMxCommonErrors()"
+                    autocomplete="off"
+                    class="w-full pl-9 pr-8 py-2 bg-[#F8F9FA] focus:bg-white border border-amber-200 focus:border-[#D98324] focus:ring-2 focus:ring-amber-500/15 rounded-xl text-xs text-[#212529] placeholder-[#94A3B8] transition-all outline-none"
+                  />
+                  <button
+                    id="clearMxErrorsSearchBtn"
+                    type="button"
+                    onclick="clearMxErrorsSearch()"
+                    class="hidden absolute right-2 text-[#6C757D] hover:text-[#212529] p-1 rounded-md hover:bg-gray-200 text-xs transition-colors cursor-pointer"
+                    title="Clear error search"
+                  >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                  </button>
+                </div>
+
+                <!-- EN / ES Switch -->
+                <div class="inline-flex items-center rounded-xl bg-[#F8F9FA] border border-[#E2E8F0] p-0.5 shrink-0 self-start sm:self-auto" role="group" aria-label="SAT error language switch">
+                  <button
+                    id="mxErrGlobalBtnEN"
+                    type="button"
+                    onclick="setMxErrorLang('en')"
+                    class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer bg-[#008481] text-white shadow-2xs"
+                  >
+                    🇬🇧 EN
+                  </button>
+                  <button
+                    id="mxErrGlobalBtnES"
+                    type="button"
+                    onclick="setMxErrorLang('es')"
+                    class="px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-[#6C757D] hover:text-[#212529]"
+                  >
+                    🇲🇽 ES
+                  </button>
+                </div>
+              </div>
+
+              <!-- Error Code Grid / Expandable Cards -->
+              <div id="mxErrorsListContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                <!-- Populated dynamically via renderMxCommonErrors() -->
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      </div><!-- /#topPanelsGrid -->
+
     <!-- ── Search & Knowledge Discovery Bar ── -->
     <div class="bg-white border border-[#E2E8F0] rounded-2xl p-4 shadow-sm space-y-2.5">
       <div class="relative flex items-center">
@@ -2679,7 +2812,7 @@
         <input
           type="text"
           id="searchInput"
-          placeholder="Search Mexico flows, procedures, or complements (e.g. 'payment complements')..."
+          placeholder="Search Mexico flows, complements, or SAT error codes (e.g. 'payment complements', 'CFDI40171')..."
           oninput="onSearchInput()"
           autocomplete="off"
           class="w-full pl-10 pr-24 py-2.5 bg-[#F8F9FA] focus:bg-white border border-[#CBD5E1] focus:border-[#714B67] focus:ring-2 focus:ring-[#714B67]/20 rounded-xl text-xs sm:text-sm text-[#212529] placeholder-[#94A3B8] transition-all outline-none"
@@ -6739,6 +6872,703 @@
       }
     ];
 
+    // ────────────────────────────────────────────────
+    // MEXICO COMMON SAT & PAC ERRORS (EN / ES)
+    // ────────────────────────────────────────────────
+    const MEXICO_COMMON_ERRORS = [
+      {
+        "id": "mx-err-cfdi40101",
+        "code": "CFDI40101",
+        "secondaryCode": "SW Sapien",
+        "status": {
+          "en": "Timezone Fix",
+          "es": "Zona Horaria",
+          "style": "bg-sky-50 text-sky-700 border-sky-200"
+        },
+        "keywords": [
+          "CFDI40101",
+          "SW Sapien",
+          "zona horaria",
+          "timezone",
+          "l10n_mx_edi_tz",
+          "fecha",
+          "tolerancia",
+          "America/Tijuana",
+          "journal"
+        ],
+        "en": {
+          "title": "Invoice issue date/time exceeds SAT tolerance (multi-timezone company)",
+          "message": "PAC: SW Sapien\nMessage: Additional validation error [Error #CFDI40101] The Fecha field does not match the required pattern. Folio: 1276. Series: TIJD_2025_. The issue date and time is later than the allowed tolerance (e.g. Tiempo del Noroeste).",
+          "cause": "Invoicing within the <strong>same company across different timezones</strong> — by default Odoo uses the logged-in user's timezone.",
+          "resolution": "Create a System Parameter with key <code>l10n_mx_edi_tz_XX</code> (where <code>XX</code> is the <strong>Journal ID</strong>) and set its value to the journal's timezone (e.g., <code>America/Tijuana</code>)."
+        },
+        "es": {
+          "title": "Fecha y hora fuera de tolerancia (misma empresa en distintas zonas horarias)",
+          "message": "PAC: SW Sapien\nMensaje: Error de validaciones adicionales [Error #CFDI40101] El campo Fecha no cumple con el patrón requerido. Folio: 1276. Serie: TIJD_2025_. La fecha y hora de emisión del comprobante es posterior a la tolerancia permitida. Zona Horaria: Tiempo del Noroeste.",
+          "cause": "Facturar dentro de una <strong>misma empresa desde distintas zonas horarias</strong> (por defecto Odoo toma la zona horaria del usuario).",
+          "resolution": "Crear un parámetro del sistema con clave <code>l10n_mx_edi_tz_XX</code> (donde <code>XX</code> es el <strong>ID del diario</strong>) y como valor la zona horaria deseada, por ejemplo <code>America/Tijuana</code>."
+        }
+      },
+      {
+        "id": "mx-err-cfdi40130",
+        "code": "CFDI40130",
+        "secondaryCode": "Código 301",
+        "status": {
+          "en": "Config Fix",
+          "es": "Ajuste Config",
+          "style": "bg-amber-50 text-[#92400E] border-amber-200"
+        },
+        "keywords": [
+          "CFDI40130",
+          "301",
+          "Código 301",
+          "Codigo 301",
+          "XAXX010101000",
+          "PUBLICO EN GENERAL",
+          "InformacionGlobal",
+          "InformacionGoblal",
+          "factura global",
+          "global invoice",
+          "generic RFC"
+        ],
+        "en": {
+          "title": "Public / Global invoice missing generic RFC & Global Info node",
+          "message": "Message > Additional validation error [Error #CFDI40130] The Receptor Rfc field must contain \"XAXX010101000\" and Receptor Name must be \"PUBLICO EN GENERAL\". Folio 12. Series INV/2022/. The \"Comprobante:InformacionGlobal\" node must be registered because Receptor.Rfc equals \"XAXX010101000\" and Receptor:Nombre equals \"PUBLICO EN GENERAL\".",
+          "cause": "Occurs when trying to issue an invoice to the <strong>general public</strong> or a <strong>global invoice</strong> without meeting the required SAT fields.",
+          "resolution": "Issue a general-public invoice using the generic national RFC (<code>XAXX010101000</code>) and set the recipient as <strong>PUBLICO EN GENERAL</strong> (note: standard invoicing cannot emit a global invoice outside the POS Global Invoice flow)."
+        },
+        "es": {
+          "title": "Factura al Público en General / Global sin requisitos",
+          "message": "Mensaje> Error de validaciones adicionales [Error #CFDI40130] El campo Rfc del nodo del receptor debe contener valor “XAXX010101000” y el valor del campo Nombre del nodo Receptor debe contener el valor “PUBLICO EN GENERAL”. Folio 12. Serie INV/2022/. El nodo “Comprobante:InformacionGlobal” debe registrarse debido a que el atributo “Receptor.Rfc” es igual a “XAXX010101000” y el atributo “Receptor:Nombre” es igual a “PUBLICO EN GENERAL”.",
+          "cause": "Se origina al querer generar una factura al <strong>público en general</strong> o una <strong>factura global</strong> sin cumplir con los requisitos obligatorios.",
+          "resolution": "Generar una factura al público en general (ya que Odoo no puede hacer factura global en facturación estándar) usando el RFC genérico nacional (<code>XAXX010101000</code>) y registrando al receptor como <strong>PUBLICO EN GENERAL</strong>."
+        }
+      },
+      {
+        "id": "mx-err-cfdi40138",
+        "code": "CFDI40138",
+        "secondaryCode": "",
+        "status": {
+          "en": "Config Fix",
+          "es": "Ajuste Config",
+          "style": "bg-amber-50 text-[#92400E] border-amber-200"
+        },
+        "keywords": [
+          "CFDI40138",
+          "Nombre del emisor",
+          "emisor",
+          "RFC inscritos",
+          "Constancia",
+          "CSF",
+          "S.A. de C.V.",
+          "razon social",
+          "company name",
+          "ZIP",
+          "CP"
+        ],
+        "en": {
+          "title": "Issuer legal name does not match SAT registered RFC list",
+          "message": "PAC failed to sign the CFDI\nMessage: The Issuer Name (Nombre del emisor) field must be found in the SAT list of registered non-cancelled RFCs.",
+          "cause": "The issuing company's name does not match its <strong>Constancia de Situación Fiscal (CSF)</strong> exactly, or still includes the legal entity suffix (e.g. <code>S.A. de C.V.</code>).",
+          "resolution": "Verify that the company's <strong>Legal Name</strong> (without legal regime suffix), <strong>ZIP code (CP)</strong>, <strong>country</strong>, and <strong>address</strong> match the CSF exactly."
+        },
+        "es": {
+          "title": "Nombre del emisor no coincide con el registro del SAT",
+          "message": "PAC no firmó el CFDI\nMensaje: El campo Nombre del emisor, debe encontrarse en la lista de RFC inscritos no cancelados en el SAT.",
+          "cause": "La empresa emisora no está registrada exactamente como en su <strong>Constancia de Situación Fiscal (CSF)</strong> o incluye la extensión jurídica (ej. <code>S.A. de C.V.</code>).",
+          "resolution": "Revisar que el <strong>nombre legal</strong> (sin régimen societario), <strong>código postal (CP)</strong>, <strong>país</strong> y <strong>dirección</strong> estén configurados exactamente como en la CSF."
+        }
+      },
+      {
+        "id": "mx-err-cfdi40141",
+        "code": "CFDI40141",
+        "secondaryCode": "",
+        "status": {
+          "en": "Config Fix",
+          "es": "Ajuste Config",
+          "style": "bg-amber-50 text-[#92400E] border-amber-200"
+        },
+        "keywords": [
+          "CFDI40141",
+          "RegimenFiscal",
+          "regimen fiscal",
+          "fiscal regime",
+          "persona fisica",
+          "persona moral",
+          "constancia",
+          "CSF",
+          "601",
+          "603",
+          "610",
+          "612",
+          "620",
+          "622",
+          "623",
+          "624"
+        ],
+        "en": {
+          "title": "Fiscal Regime does not match taxpayer type (Individual vs. Legal Entity)",
+          "message": "Code CFDI40141 - The RegimenFiscal key must correspond to the taxpayer type (individual or legal entity).\nExpected: 601 | 603 | 610 | 620 | 622 | 623 | 624 | Reported: Item612",
+          "cause": "The <strong>Fiscal Regime</strong> set on the customer or company does not match the regime registered for that RFC (e.g., an individual regime like \"Actividades Empresariales\" or \"Sueldos y Salarios\" assigned to a company).",
+          "resolution": "Check the taxpayer's <strong>Constancia de Situación Fiscal (CSF)</strong> and update the Fiscal Regime in Odoo to the exact SAT key required for CFDI 4.0."
+        },
+        "es": {
+          "title": "Régimen Fiscal no corresponde al tipo de persona (física o moral)",
+          "message": "Código CFDI40141 - La clave del campo RegimenFiscal debe corresponder con el tipo de persona (física o moral).\nValorEsperado: 601 | 603 | 610 | 620 | 622 | 623 | 624 | ValorReportado: Item612",
+          "cause": "El <strong>Régimen Fiscal</strong> con el que está dado de alta ese RFC no coincide con el registrado en Odoo (por ejemplo, persona física con \"Actividades Empresariales\" o \"Sueldos y Salarios\" en una persona moral).",
+          "resolution": "Consultar la <strong>Constancia de Situación Fiscal (CSF)</strong> del contribuyente y actualizar en Odoo el régimen exacto requerido para facturar en CFDI 4.0."
+        }
+      },
+      {
+        "id": "mx-err-cfdi40149",
+        "code": "CFDI40149",
+        "secondaryCode": "Código 301",
+        "status": {
+          "en": "Config Fix",
+          "es": "Ajuste Config",
+          "style": "bg-amber-50 text-[#92400E] border-amber-200"
+        },
+        "keywords": [
+          "CFDI40149",
+          "301",
+          "Código 301",
+          "DomicilioFiscalReceptor",
+          "LugarExpedicion",
+          "XAXX010101000",
+          "XEXX010101000",
+          "publico general",
+          "RFC generico",
+          "ZIP"
+        ],
+        "en": {
+          "title": "Generic RFC recipient ZIP does not match LugarExpedicion",
+          "message": "PAC failed to sign the CFDI (Código 301)\nMessage: Additional validation error [Error #CFDI40149] The DomicilioFiscalReceptor field is not equal to LugarExpedicion. Folio: 4. Series: INV/2023/.",
+          "cause": "When the customer RFC is generic (<code>XAXX010101000</code> or <code>XEXX010101000</code>), <code>DomicilioFiscalReceptor</code> must match the issuer's <code>LugarExpedicion</code> (ZIP code).",
+          "resolution": "When invoicing with a generic RFC, check the <strong>CFDI to Public (CFDI a público en general)</strong> checkbox on the invoice to prevent this mismatch automatically."
+        },
+        "es": {
+          "title": "DomicilioFiscalReceptor no coincide con LugarExpedicion (RFC genérico)",
+          "message": "PAC no firmó el CFDI (Código 301)\nMensaje: Error de validaciones adicionales [Error #CFDI40149] El campo DomicilioFiscalReceptor, no es igual al valor del campo LugarExpedicion. Folio: 4. Serie: INV/2023/.",
+          "cause": "Si el RFC del receptor es genérico (<code>XAXX010101000</code> o <code>XEXX010101000</code>), el campo <code>DomicilioFiscalReceptor</code> debe ser igual a <code>LugarExpedicion</code>.",
+          "resolution": "Al facturar con RFC genérico, marcar la casilla <strong>CFDI a público en general</strong> en la factura para evitar automáticamente este error."
+        }
+      },
+      {
+        "id": "mx-err-cfdi40156",
+        "code": "CFDI40156",
+        "secondaryCode": "",
+        "status": {
+          "en": "Config Fix",
+          "es": "Ajuste Config",
+          "style": "bg-amber-50 text-[#92400E] border-amber-200"
+        },
+        "keywords": [
+          "CFDI40156",
+          "NumRegIdTrib",
+          "COMEX",
+          "External Trade",
+          "extranjero",
+          "foreign",
+          "C_Pais",
+          "regimen fiscal",
+          "patron"
+        ],
+        "en": {
+          "title": "Foreign Tax ID (NumRegIdTrib) invalid or missing foreign Fiscal Regime",
+          "message": "Code: CFDI40156\nMessage: Field Comprobante.Receptor.NumRegIdTrib does not match the required pattern [0-9]{9} (must match the country's tax ID format in SAT catalog c_Pais).",
+          "cause": "<code>NumRegIdTrib</code> does not match the country pattern in <code>c_Pais</code>, and setting a foreign country on a contact hides the <strong>Fiscal Regime</strong> field needed to stamp.",
+          "resolution": "Install the <strong>MX EDI External Trade (COMEX)</strong> module. On the foreign contact, temporarily clear the Country to reveal &amp; set the <strong>Fiscal Regime</strong> and <strong>External Trade</strong> settings, then set the customer's fiscal country back."
+        },
+        "es": {
+          "title": "NumRegIdTrib inválido o falta Régimen Fiscal en cliente extranjero",
+          "message": "Código: CFDI40156\nMensaje: Campo Comprobante.Receptor.NumRegIdTrib no cumple con el patrón requerido [0-9]{9} (según el formato del catálogo c_Pais).",
+          "cause": "El atributo no cumple el patrón del catálogo <code>c_Pais</code>, y al asignar un país extranjero al contacto se oculta automáticamente el campo de <strong>Régimen Fiscal</strong> necesario para facturar.",
+          "resolution": "Instalar el módulo <strong>MX EDI (COMEX)</strong>. En el contacto extranjero, quitar temporalmente el país para habilitar y llenar el <strong>Régimen Fiscal</strong> junto con <strong>External Trade</strong>, y luego volver a colocar el país de residencia fiscal."
+        }
+      },
+      {
+        "id": "mx-err-cfdi40161",
+        "code": "CFDI40161",
+        "secondaryCode": "Código 301",
+        "status": {
+          "en": "Config Fix",
+          "es": "Ajuste Config",
+          "style": "bg-amber-50 text-[#92400E] border-amber-200"
+        },
+        "keywords": [
+          "CFDI40161",
+          "CDFI40161",
+          "301",
+          "Código 301",
+          "UsoCFDI",
+          "c_UsoCFDI",
+          "RegimenFiscalReceptor",
+          "regimen",
+          "usage"
+        ],
+        "en": {
+          "title": "CFDI Usage (UsoCFDI) incompatible with customer's Fiscal Regime",
+          "message": "Code: 301\nMessage: Additional validation error [Error #CFDI40161] The UsoCFDI key must match the taxpayer type and fiscal regime per catalog c_UsoCFDI. Folio: 22. Series: INV/2023/. RegimenFiscalReceptor is not associated with UsoCFDI.",
+          "cause": "The <strong>CFDI Usage (UsoCFDI)</strong> selected on the invoice is not allowed for the customer's <strong>Fiscal Regime</strong> in SAT catalog <code>c_UsoCFDI</code>.",
+          "resolution": "Ask the customer which <strong>UsoCFDI</strong> applies to their fiscal regime for deducting that expense, and update the Usage field on the invoice accordingly."
+        },
+        "es": {
+          "title": "UsoCFDI no es compatible con el Régimen Fiscal del receptor",
+          "message": "Código: 301\nMensaje: Error de validaciones adicionales [Error #CFDI40161] La clave del campo UsoCFDI debe corresponder con el tipo de persona (física o moral) y el régimen correspondiente conforme al catálogo c_UsoCFDI. Folio: 22. Serie: INV/2023/. El RegimenFiscalReceptor no se encuentra asociado al UsoCFDI.",
+          "cause": "El <strong>Régimen Fiscal</strong> del contacto no es compatible con el <strong>UsoCFDI</strong> seleccionado en la factura.",
+          "resolution": "Solicitar al cliente que indique qué <strong>UsoCFDI</strong> utiliza para deducir ese gasto según su régimen fiscal y actualizarlo en la factura."
+        }
+      },
+      {
+        "id": "mx-err-cfdi40171",
+        "code": "CFDI40171",
+        "secondaryCode": "Código 301",
+        "status": {
+          "en": "Patched",
+          "es": "Resuelto",
+          "style": "bg-emerald-50 text-emerald-700 border-emerald-200"
+        },
+        "keywords": [
+          "CFDI40171",
+          "301",
+          "Código 301",
+          "Codigo 301",
+          "100%",
+          "descuento",
+          "discount",
+          "impuestos",
+          "tax",
+          "concepto",
+          "desglosar",
+          "validaciones adicionales"
+        ],
+        "en": {
+          "title": "Missing tax node on 100% discount line",
+          "message": "Message > Additional validation error [Error #CFDI40171] The concept node does not contain the child taxes node. Folio: XXXXXX Error in line #4 (Product 1): Taxes must be itemized.",
+          "cause": "Triggered when making a sale with a <strong>100% discount</strong>, leaving a 0% taxable base and $0 tax (omitting the XML tax node).",
+          "resolution": "<strong>Already fixed:</strong> Invoices can now be stamped without a tax or with a 100% discount. If this error still occurs, <strong>contact Support and submit a ticket</strong>."
+        },
+        "es": {
+          "title": "Falta desglose de impuestos (descuento 100%)",
+          "message": "Mensaje> Error de validaciones adicionales [Error #CFDI40171] El nodo concepto, no contiene el nodo hijo impuestos. Folio: XXXXXX Error en el concepto #4 (Producto 1) : Debe desglosar impuestos.",
+          "cause": "Se origina cuando hacíamos una venta con un <strong>descuento del 100%</strong>, por lo tanto la base del impuesto gravable es del 0% y por consiguiente un impuesto del 0%.",
+          "resolution": "<strong>Ya fue resuelto:</strong> Actualmente podemos timbrar la factura aún sin colocar un impuesto o si hacemos un descuento del 100%. En caso de salir este error, <strong>consultarlo con soporte y meter un ticket</strong>."
+        }
+      },
+      {
+        "id": "mx-err-cfdi40180",
+        "code": "Código 40180",
+        "secondaryCode": "Quadrum",
+        "status": {
+          "en": "Config Fix",
+          "es": "Ajuste Config",
+          "style": "bg-amber-50 text-[#92400E] border-amber-200"
+        },
+        "keywords": [
+          "40180",
+          "Código 40180",
+          "Codigo 40180",
+          "CFDI40180",
+          "Quadrum",
+          "Traslado",
+          "Importe",
+          "redondear",
+          "rounding",
+          "Round Globally",
+          "Round per Tax",
+          "limite inferior"
+        ],
+        "en": {
+          "title": "Tax line amount (Traslado:Importe) outside SAT rounding limits",
+          "message": "PAC: Quadrum\nMessage: The Importe value for Traslado is not within the allowed lower and upper limits (Conceptos:Concepto:Impuestos:Traslados/Traslado:Importe).",
+          "cause": "Tax calculation rounding method in Odoo causes a minor variance against SAT's allowed tolerance bounds for the line tax amount.",
+          "resolution": "In <strong>Accounting → Settings</strong>, set the Tax Rounding Method to <strong>Round Globally</strong> (Odoo v18.4 and earlier) or <strong>Round per Tax</strong> (Odoo v19.0+). If it persists, open a <strong>Support ticket</strong>."
+        },
+        "es": {
+          "title": "Importe de impuesto (Traslado) fuera de los límites de redondeo SAT",
+          "message": "PAC: Quadrum\nMensaje: El valor del campo Importe que corresponde a Traslado no se encuentra entre el límite inferior y superior permitido (Conceptos:Concepto:Impuestos:Traslados/Traslado:Importe).",
+          "cause": "El método de redondeo de impuestos genera una diferencia que sale del rango de tolerancia permitido por el SAT.",
+          "resolution": "En <strong>Ajustes generales de Contabilidad</strong>, configurar el método de redondeo en <strong>Redondear globalmente</strong> (v18.4 o anteriores) o <strong>Redondear por impuesto / tax</strong> (a partir de v19.0). Si persiste, abrir ticket a soporte."
+        }
+      },
+      {
+        "id": "mx-err-cfdi40208",
+        "code": "CFDI40208",
+        "secondaryCode": "",
+        "status": {
+          "en": "Config Fix",
+          "es": "Ajuste Config",
+          "style": "bg-amber-50 text-[#92400E] border-amber-200"
+        },
+        "keywords": [
+          "CFDI40208",
+          "impuesto retenido",
+          "retencion",
+          "withholding",
+          "configuracion",
+          "duplicate tax"
+        ],
+        "en": {
+          "title": "Duplicate withholding tax type on the invoice",
+          "message": "PAC failed to sign the CFDI\nCode: CFDI40208 - There must be only one record for each type of withheld tax (Debe haber sólo un registro por cada tipo de impuesto retenido).",
+          "cause": "<strong>Tax configuration issue:</strong> more than one withholding tax of the same SAT tax type is configured or applied together.",
+          "resolution": "Review the withholding tax configuration and invoice lines so there is only <strong>one record per withholding tax type</strong>."
+        },
+        "es": {
+          "title": "Más de un registro para el mismo tipo de impuesto retenido",
+          "message": "PAC no firmó el CFDI\nCódigo: CFDI40208 - Debe haber sólo un registro por cada tipo de impuesto retenido.",
+          "cause": "Error en la <strong>configuración de impuestos</strong>: se están aplicando múltiples registros duplicados del mismo tipo de impuesto retenido.",
+          "resolution": "Revisar la configuración de impuestos y líneas de factura para asegurar que exista <strong>solo un registro por cada tipo de impuesto retenido</strong>."
+        }
+      },
+      {
+        "id": "mx-err-cfdi40223",
+        "code": "CFDI40223",
+        "secondaryCode": "",
+        "status": {
+          "en": "Config Fix",
+          "es": "Ajuste Config",
+          "style": "bg-amber-50 text-[#92400E] border-amber-200"
+        },
+        "keywords": [
+          "CFDI40223",
+          "tipoDeComprobante",
+          "FormaPago",
+          "Forma dePago",
+          "MetodoPago",
+          "PUE",
+          "PPD",
+          "Ingreso",
+          "Egreso",
+          "Nomina"
+        ],
+        "en": {
+          "title": "Missing Payment Way (FormaPago) or Payment Method (MetodoPago)",
+          "message": "Message: tipoDeComprobante is I, E, or N, so the FormaPago and MetodoPago attributes are required.",
+          "cause": "Document types <strong>I</strong> (Income), <strong>E</strong> (Credit Note/Expense), and <strong>N</strong> (Payroll) require both a Payment Policy (<code>PPD</code> or <code>PUE</code>) and a Payment Way (<code>Forma de Pago</code>).",
+          "resolution": "Select a valid <strong>Payment Way (Forma de Pago)</strong> and <strong>Payment Policy (<code>PUE</code> / <code>PPD</code>)</strong> on the invoice before stamping."
+        },
+        "es": {
+          "title": "Faltan FormaPago y/o MetodoPago en comprobante tipo I, E o N",
+          "message": "Mensaje: El tipoDeComprobante es I, E o N, por lo que los atributos FormaPago y MetodoPago se vuelven requeridos.",
+          "cause": "Los comprobantes tipo <strong>I</strong> (Ingreso), <strong>E</strong> (Egreso) y <strong>N</strong> (Nómina) deben indicar obligatoriamente la forma de pago y el método (<code>PPD</code> o <code>PUE</code>).",
+          "resolution": "Adjuntar una <strong>Forma de Pago</strong> válida (y verificar <code>PUE</code> / <code>PPD</code>) en la factura antes de timbrar."
+        }
+      },
+      {
+        "id": "mx-err-cfdi40998",
+        "code": "CFDI40998",
+        "secondaryCode": "",
+        "status": {
+          "en": "Config Fix",
+          "es": "Ajuste Config",
+          "style": "bg-amber-50 text-[#92400E] border-amber-200"
+        },
+        "keywords": [
+          "CFDI40998",
+          "Franja Fronteriza",
+          "frontera",
+          "IVA 8%",
+          "8%",
+          "codigo postal",
+          "ZIP",
+          "sucursal",
+          "border"
+        ],
+        "en": {
+          "title": "ZIP code does not belong to the Border Zone (8% VAT)",
+          "message": "Error: The postal code does not correspond to the Border Strip (El código postal no corresponde a Franja Fronteriza).",
+          "cause": "Attempting to invoice with <strong>8% VAT (IVA 8%)</strong> from a ZIP code outside the northern or southern Mexican border zones.",
+          "resolution": "Use a valid northern/southern border <strong>ZIP code</strong>. If invoicing from a branch, ensure the border address is set on the <strong>invoicing journal's address</strong>."
+        },
+        "es": {
+          "title": "Código postal fuera de Franja Fronteriza (IVA 8%)",
+          "message": "Error: El código postal no corresponde a Franja Fronteriza.",
+          "cause": "Estás intentando facturar <strong>IVA 8%</strong> en una zona que no corresponde a la frontera norte o sur.",
+          "resolution": "Usar un <strong>código postal de la frontera norte o sur</strong>; si se trata de una sucursal, colocar esa ubicación en la <strong>dirección del diario de facturación</strong>."
+        }
+      },
+      {
+        "id": "mx-err-cfdi40999",
+        "code": "CFDI40999",
+        "secondaryCode": "COMEX",
+        "status": {
+          "en": "Config Fix",
+          "es": "Ajuste Config",
+          "style": "bg-amber-50 text-[#92400E] border-amber-200"
+        },
+        "keywords": [
+          "CFDI40999",
+          "CantidadAduana",
+          "0.000",
+          "peso",
+          "weight",
+          "fraccion arancelaria",
+          "unidad de aduana",
+          "COMEX",
+          "External Trade",
+          "no clasificado"
+        ],
+        "en": {
+          "title": "Invalid CantidadAduana (0.000) — missing product weight or customs unit",
+          "message": "PAC failed to sign the CFDI\nCode: CFDI40999 - Unclassified error\nMessage: The CantidadAduana attribute is invalid - The value 0.000 is invalid according to its datatype Decimal - The Inclusive constraint failed.",
+          "cause": "The product is missing its <strong>Weight</strong>, corresponding <strong>Tariff Fraction (Fracción Arancelaria)</strong>, and/or <strong>Customs Unit (Unidad de Aduana)</strong>.",
+          "resolution": "Check the product form to confirm it has a non-zero <strong>Weight</strong> and that the <strong>Customs Unit</strong> matches the selected <strong>Tariff Fraction</strong> code."
+        },
+        "es": {
+          "title": "CantidadAduana inválida (0.000) — falta peso o unidad de aduana",
+          "message": "PAC no firmó el CFDI\nCódigo: CFDI40999 - Error no clasificado\nMensaje: The CantidadAduana attribute is invalid - The value 0.000 is invalid according to its datatype Decimal - The Inclusive constraint failed.",
+          "cause": "El producto no tiene configurado el <strong>Peso</strong>, la <strong>fracción arancelaria</strong> correspondiente y/o la <strong>unidad de aduana</strong>.",
+          "resolution": "Revisar que el producto tenga <strong>Peso</strong> y que la <strong>unidad de aduana</strong> corresponda con el código de la <strong>fracción arancelaria</strong>."
+        }
+      },
+      {
+        "id": "mx-err-crp20226",
+        "code": "CRP20226",
+        "secondaryCode": "REP 2.0",
+        "status": {
+          "en": "Config Fix",
+          "es": "Ajuste Config",
+          "style": "bg-amber-50 text-[#92400E] border-amber-200"
+        },
+        "keywords": [
+          "CRP20226",
+          "Cta Beneficiario",
+          "cuenta bancaria",
+          "CLABE",
+          "digitos",
+          "complemento de pago",
+          "REP",
+          "bank account"
+        ],
+        "en": {
+          "title": "Beneficiary bank account digits do not match Payment Complement pattern",
+          "message": "PAC failed to sign the CFDI\nCode: CRP20226\nMessage: The Cta Beneficiario field does not match the required pattern (bank accounts in Payment Complement XML must have the exact digit count required by the payment way).",
+          "cause": "The <strong>bank account / CLABE</strong> entered on your bank journal does not have the required number of digits for the selected payment way.",
+          "resolution": "Configure your <strong>bank account number and CLABE</strong> accurately on the bank journal so it matches the SAT digit validation for the payment way used."
+        },
+        "es": {
+          "title": "Cuenta beneficiaria no cumple con el patrón de dígitos en REP",
+          "message": "PAC no firmó el CFDI\nCódigo: CRP20226\nMensaje: El campo Cta Beneficiario no cumple con el patrón requerido (las cuentas bancarias del XML en el complemento de pago deben tener los dígitos acordes al tipo de pago).",
+          "cause": "La <strong>cuenta bancaria</strong> ingresada en tu diario bancario no cumple con la cantidad de dígitos requerida por el SAT.",
+          "resolution": "Configurar correctamente el <strong>número de cuenta bancaria y CLABE</strong> en el diario, ya que el SAT valida el formato según la forma de pago."
+        }
+      },
+      {
+        "id": "mx-err-crp20268",
+        "code": "CRP20268",
+        "secondaryCode": "REP 2.0",
+        "status": {
+          "en": "Escalate",
+          "es": "Escalar",
+          "style": "bg-rose-50 text-rose-700 border-rose-200"
+        },
+        "keywords": [
+          "CRP20268",
+          "BaseP",
+          "Traslado",
+          "ImpuestoP",
+          "TasaOCuotaDR",
+          "TasaOCuotaP",
+          "redondeo",
+          "centavos",
+          "MIAL",
+          "multiples facturas",
+          "complemento de pago"
+        ],
+        "en": {
+          "title": "Payment Complement BaseP rounding mismatch across multiple invoices",
+          "message": "Code: CRP20268\nMessage: The BaseP field for Traslado does not equal the sum of the related document base amounts where ImpuestoDR/TasaOCuotaDR match ImpuestoP/TasaOCuotaP.",
+          "cause": "When a single Payment Complement covers <strong>multiple invoices with multiple lines</strong>, Odoo's rounding can differ by a few cents from SAT's expected sum.",
+          "resolution": "Two fixes have been deployed to prevent this; if the error still appears on a database, <strong>document and escalate the use case to MIAL / Support</strong>."
+        },
+        "es": {
+          "title": "Diferencia de redondeo en BaseP en Complemento de Pago múltiple",
+          "message": "Código: CRP20268\nMensaje: El campo BaseP que corresponde a Traslado, no es igual a la suma de los importes de las bases registrados en los documentos relacionados donde ImpuestoP y TasaOCuotaP coinciden.",
+          "cause": "Al tener un complemento de pago con <strong>múltiples facturas y múltiples líneas</strong>, el redondeo de Odoo puede diferir por centavos respecto al cálculo del SAT.",
+          "resolution": "Se han aplicado mejoras para prevenirlo (fixes al 17/06/2024); si vuelve a presentarse, <strong>enviar el caso de uso a MIAL / Soporte</strong>."
+        }
+      },
+      {
+        "id": "mx-err-codigo211",
+        "code": "Código 211",
+        "secondaryCode": "Cancellation",
+        "status": {
+          "en": "Wait & Retry",
+          "es": "Esperar 5 min",
+          "style": "bg-sky-50 text-sky-700 border-sky-200"
+        },
+        "keywords": [
+          "211",
+          "Código 211",
+          "Codigo 211",
+          "cancelacion",
+          "cancellation",
+          "proceso de cancelacion",
+          "pruebas",
+          "sandbox",
+          "5 min",
+          "folio fiscal"
+        ],
+        "en": {
+          "title": "CFDI cancellation still in progress (test / sandbox databases)",
+          "message": "PAC could not cancel the CFDI (Código 211)\nMessage: The CFDI with fiscal folio (UUID) is still in the cancellation process.",
+          "cause": "Internal Odoo timing behavior in <strong>test databases</strong>: triggering cancellation and immediately forcing processing looks up a test UUID before it finishes clearing (~5 minutes).",
+          "resolution": "No PAC issue — simply <strong>wait ~5 minutes</strong> and retry the cancellation."
+        },
+        "es": {
+          "title": "CFDI continúa en proceso de cancelación (bases de pruebas)",
+          "message": "PAC no pudo cancelar el CFDI (Código 211)\nMensaje: El CFDI con folio fiscal continúa en proceso de cancelación.",
+          "cause": "Comportamiento interno en <strong>bases de pruebas</strong>: al solicitar la cancelación y procesarla de inmediato, Odoo intenta validar un folio que tarda unos minutos en actualizarse.",
+          "resolution": "Al ser interno de pruebas, simplemente <strong>esperar 5 minutos</strong> y volver a intentar la cancelación."
+        }
+      },
+      {
+        "id": "mx-err-codigo306",
+        "code": "Código 306",
+        "secondaryCode": "",
+        "status": {
+          "en": "Certificate Fix",
+          "es": "Certificados CSD",
+          "style": "bg-purple-50 text-[#714B67] border-purple-200"
+        },
+        "keywords": [
+          "306",
+          "Código 306",
+          "Codigo 306",
+          "CSD",
+          "sello digital",
+          "certificado",
+          "e.firma",
+          "firma electronica",
+          "FIEL",
+          ".cer",
+          ".key",
+          "certificados MX"
+        ],
+        "en": {
+          "title": "Uploaded certificate is e.firma instead of Digital Seal (CSD)",
+          "message": "Message: The certificate used to generate the digital seal is not a Digital Seal Certificate (CSD). Folio 1. Series: F22-.",
+          "cause": "When uploading the certificates (<code>.key</code>, <code>.cer</code>, and password), the <strong>e.firma (electronic signature)</strong> was uploaded by mistake instead of the CSD.",
+          "resolution": "Verify and upload the valid <strong>Digital Seal Certificates (CSD)</strong> in <strong>Settings → Accounting → Electronic Invoicing → MX Certificates</strong> so Odoo can seal invoices."
+        },
+        "es": {
+          "title": "Certificado usado no es un Certificado de Sello Digital (CSD)",
+          "message": "Mensaje: El certificado usado para generar el sello digital no es un Certificado de Sello Digital. Folio 1. Serie: F22-.",
+          "cause": "Al cargar los certificados (archivos <code>.key</code>, <code>.cer</code> y contraseña), se cargó erróneamente la <strong>firma electrónica (e.firma)</strong>.",
+          "resolution": "Verificar que los <strong>Certificados de Sello Digital (CSD)</strong> sean correctos en <strong>Ajustes → Contabilidad → Facturación Electrónica → Certificados MX</strong> para sellar las facturas electrónicas."
+        }
+      },
+      {
+        "id": "mx-err-codigo401",
+        "code": "Código 401",
+        "secondaryCode": "",
+        "status": {
+          "en": "Timezone Fix",
+          "es": "Zona Horaria",
+          "style": "bg-sky-50 text-sky-700 border-sky-200"
+        },
+        "keywords": [
+          "401",
+          "Código 401",
+          "Codigo 401",
+          "fecha",
+          "hora",
+          "rango",
+          "zona horaria",
+          "timezone",
+          "odoobot",
+          "huso horario",
+          "out of range"
+        ],
+        "en": {
+          "title": "Generation date & time out of SAT allowed range",
+          "message": "Message: Generation date and time out of range (Fecha y hora de generación fuera de rango)\n• Different timezone configured on OdooBot\n• Different timezone on the Company and/or Company Contact\n• Different timezone on the User",
+          "cause": "Servers often adjust daylight savings automatically or Odoo records have <strong>mismatched timezones</strong>, causing the stamping timestamp to fall out of range.",
+          "resolution": "Set the exact same timezone across the system: go to <strong>Settings → Users → Timezone</strong> and make sure <strong>OdooBot</strong>, all users, and the company contact match."
+        },
+        "es": {
+          "title": "Fecha y hora de generación fuera de rango",
+          "message": "Mensaje: Fecha y hora de generación fuera de rango\n• Se tiene otra zona horaria en OdooBot\n• Se tiene otra zona horaria en la empresa y/o contacto de la empresa\n• Se tiene otra zona horaria en el usuario",
+          "cause": "Los servidores suelen cambiar de horario automáticamente o existe un <strong>huso horario distinto</strong> entre OdooBot, usuarios y empresa, generando el error al timbrar.",
+          "resolution": "Configurar el mismo huso horario en todo el sistema: ir a <strong>Ajustes → Usuarios → Zona horaria</strong> (<strong>OdooBot</strong>, los usuarios y la empresa deben tener la misma zona horaria)."
+        }
+      },
+      {
+        "id": "mx-err-codigo702",
+        "code": "Código 702",
+        "secondaryCode": "PAC Portal",
+        "status": {
+          "en": "Contact PAC",
+          "es": "Contactar PAC",
+          "style": "bg-purple-50 text-[#714B67] border-purple-200"
+        },
+        "keywords": [
+          "702",
+          "Código 702",
+          "Codigo 702",
+          "reseller",
+          "user",
+          "validating",
+          "PAC",
+          "licencia",
+          "razon social",
+          "portal"
+        ],
+        "en": {
+          "title": "PAC reseller / user validation failed (incomplete PAC onboarding)",
+          "message": "PAC failed to sign the CFDI (Código 702)\nMessage: Sorry there was an error when validating the reseller and user.",
+          "cause": "The customer has not completed or properly registered their company details in the <strong>PAC portal</strong> (often an incorrect RFC or legal name).",
+          "resolution": "The customer must <strong>contact their PAC provider</strong> and verify that their license and company information are filled out accurately."
+        },
+        "es": {
+          "title": "Error al validar distribuidor / usuario en el portal del PAC",
+          "message": "PAC no firmó el CFDI (Código 702)\nMensaje: Sorry there was an error when validating the reseller and user.",
+          "cause": "El cliente no ha completado o dado de alta correctamente sus datos en el <strong>portal del PAC</strong> (frecuentemente RFC o razón social incorrectos).",
+          "resolution": "El cliente debe <strong>comunicarse con su proveedor PAC</strong> y verificar que la licencia tenga la información de la empresa registrada correctamente."
+        }
+      },
+      {
+        "id": "mx-err-codigo703",
+        "code": "Código 703",
+        "secondaryCode": "PAC Account",
+        "status": {
+          "en": "Contact PAC",
+          "es": "Contactar PAC",
+          "style": "bg-purple-50 text-[#714B67] border-purple-200"
+        },
+        "keywords": [
+          "703",
+          "Código 703",
+          "Codigo 703",
+          "Suspended",
+          "reseller is Suspended",
+          "PAC",
+          "pago",
+          "payment",
+          "vencimiento"
+        ],
+        "en": {
+          "title": "PAC account / reseller is suspended (unpaid PAC subscription)",
+          "message": "PAC failed to sign the CFDI (Código 703)\nMessage: The reseller is Suspended.",
+          "cause": "<strong>Non-payment with the PAC provider</strong> — either the subscription expired or the payment method failed.",
+          "resolution": "The customer must <strong>contact their PAC provider</strong> and settle the pending payment to reactivate stamping."
+        },
+        "es": {
+          "title": "Cuenta del PAC suspendida por falta de pago",
+          "message": "PAC no firmó el CFDI (Código 703)\nMensaje: The reseller is Suspended.",
+          "cause": "<strong>Falta de pago con el proveedor PAC</strong>, ya sea por vencimiento de la suscripción o porque el método de pago no se procesó correctamente.",
+          "resolution": "El cliente debe <strong>comunicarse con su proveedor PAC</strong> y realizar el pago pendiente para reactivar el timbrado."
+        }
+      }
+    ];
+
+    let mxErrorState = {
+      lang: "en",
+      expandedIds: new Set(),
+      searchExpandedIds: new Set()
+    };
+
     const CATEGORIES = [
       { id: "all",         name: "All Topics" },
       { id: "flow",        name: "🔄 Standard Flows" },
@@ -7209,15 +8039,24 @@
             configPanelContainer.classList.remove("config-panel-avalara");
           }
         }
+        if (configPanelContainer) {
+          configPanelContainer.classList.toggle("rounded-xl", c === 'mexico');
+          configPanelContainer.classList.toggle("rounded-2xl", c !== 'mexico');
+        }
         if (configPanelHeader) {
           configPanelHeader.className = c === 'brazil'
             ? "p-4 sm:p-5 flex items-start sm:items-center justify-between gap-3 cursor-pointer bg-orange-50/70 hover:bg-orange-50 transition-colors select-none group"
-            : "p-4 sm:p-5 flex items-start sm:items-center justify-between gap-3 cursor-pointer hover:bg-[#F0FDFB]/40 transition-colors select-none group";
+            : c === 'mexico'
+              ? "px-3.5 py-2.5 flex items-center justify-between gap-2.5 cursor-pointer hover:bg-[#F0FDFB]/50 transition-colors select-none group"
+              : "p-4 sm:p-5 flex items-start sm:items-center justify-between gap-3 cursor-pointer hover:bg-[#F0FDFB]/40 transition-colors select-none group";
         }
         if (configPanelIconBox) {
           if (c === 'brazil') {
             configPanelIconBox.className = "p-2 rounded-xl bg-orange-600 text-white group-hover:bg-orange-700 transition-colors shrink-0 shadow-2xs";
             configPanelIconBox.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"/></svg>`;
+          } else if (c === 'mexico') {
+            configPanelIconBox.className = "p-1.5 rounded-lg bg-[#00A09D]/10 text-[#008481] group-hover:bg-[#00A09D]/20 transition-colors shrink-0";
+            configPanelIconBox.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`;
           } else {
             configPanelIconBox.className = "p-2 rounded-xl bg-[#00A09D]/10 text-[#008481] group-hover:bg-[#00A09D]/20 transition-colors shrink-0";
             configPanelIconBox.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`;
@@ -7226,7 +8065,9 @@
         if (configPanelTitleHeading) {
           configPanelTitleHeading.className = c === 'brazil'
             ? "text-sm sm:text-base font-bold text-orange-950 group-hover:text-orange-700 transition-colors flex items-center gap-2 flex-wrap"
-            : "text-sm sm:text-base font-bold text-[#212529] group-hover:text-[#008481] transition-colors flex items-center gap-2 flex-wrap";
+            : c === 'mexico'
+              ? "text-xs sm:text-sm font-bold text-[#212529] group-hover:text-[#008481] transition-colors flex items-center gap-1.5"
+              : "text-sm sm:text-base font-bold text-[#212529] group-hover:text-[#008481] transition-colors flex items-center gap-2 flex-wrap";
         }
         if (configLink) {
           configLink.className = c === 'brazil'
@@ -7240,7 +8081,9 @@
         if (configTogglePill) {
           configTogglePill.className = c === 'brazil'
             ? "flex items-center gap-1.5 text-[11px] font-semibold text-white bg-orange-600 group-hover:bg-orange-700 px-2.5 py-1 rounded-lg transition-colors border border-orange-600 shadow-2xs"
-            : "flex items-center gap-1.5 text-[11px] font-semibold text-[#714B67] bg-[#F4EFF2] group-hover:bg-[#EAE1E7] px-2.5 py-1 rounded-lg transition-colors border border-[#E9ECEF] shadow-2xs";
+            : c === 'mexico'
+              ? "flex items-center gap-1 text-[11px] font-semibold text-[#714B67] bg-[#F4EFF2] group-hover:bg-[#EAE1E7] px-2 py-0.5 rounded-lg transition-colors border border-[#E9ECEF] shadow-2xs"
+              : "flex items-center gap-1.5 text-[11px] font-semibold text-[#714B67] bg-[#F4EFF2] group-hover:bg-[#EAE1E7] px-2.5 py-1 rounded-lg transition-colors border border-[#E9ECEF] shadow-2xs";
         }
         if (c === 'chile') {
           if (configMx) configMx.classList.add("hidden");
@@ -7252,7 +8095,7 @@
             configBadge.textContent = "Chile (SII)";
             configBadge.className = "text-[10px] font-bold uppercase tracking-wider bg-[#0039A6]/10 text-[#0039A6] px-2 py-0.5 rounded-full";
           }
-          if (configDesc) configDesc.textContent = "Prerequisites, Company & Contact RUT, Giro (activity description), Contact DTE Email, Digital Certificate, and switching between SII environments (Test, Demo mode to test flows, Production).";
+          if (configDesc) { configDesc.className = "text-xs text-[#6C757D]"; configDesc.textContent = "Prerequisites, Company & Contact RUT, Giro (activity description), Contact DTE Email, Digital Certificate, and switching between SII environments (Test, Demo mode to test flows, Production)."; }
           if (configLink) {
             configLink.href = "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/chile.html";
             configLink.title = "Open official Odoo Chile Fiscal Localization documentation";
@@ -7267,7 +8110,7 @@
             configBadge.textContent = "Ecuador (SRI)";
             configBadge.className = "text-[10px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-700 px-2 py-0.5 rounded-full";
           }
-          if (configDesc) configDesc.textContent = "Point of Sale (POS) setup, mandatory SRI payment methods configuration when testing, and electronic billing prerequisites.";
+          if (configDesc) { configDesc.className = "text-xs text-[#6C757D]"; configDesc.textContent = "Point of Sale (POS) setup, mandatory SRI payment methods configuration when testing, and electronic billing prerequisites."; }
           if (configLink) {
             configLink.href = "https://www.odoo.com/documentation/17.0/applications/finance/fiscal_localizations/ecuador.html";
             configLink.title = "Open official Odoo Ecuador Fiscal Localization documentation";
@@ -7282,7 +8125,7 @@
             configBadge.textContent = "Brazil (Avalara / SEFAZ)";
             configBadge.className = "text-[10px] font-bold uppercase tracking-wider bg-orange-100 text-orange-800 border border-orange-200 px-2 py-0.5 rounded-full";
           }
-          if (configDesc) configDesc.textContent = "Portuguese ticket template for BR experts (who hold Avalara certification) to open support tickets on our behalf.";
+          if (configDesc) { configDesc.className = "text-xs text-[#6C757D]"; configDesc.textContent = "Portuguese ticket template for BR experts (who hold Avalara certification) to open support tickets on our behalf."; }
           if (configLink) {
             configLink.href = "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/brazil.html";
             configLink.title = "Open official Odoo Brazil Fiscal Localization documentation";
@@ -7292,12 +8135,15 @@
           if (configCl) configCl.classList.add("hidden");
           if (configEc) configEc.classList.add("hidden");
           if (configBr) configBr.classList.add("hidden");
-          if (configTitle) configTitle.textContent = "Basic Configuration: Invoicing & Payroll";
+          if (configTitle) configTitle.textContent = "Basic Configuration";
           if (configBadge) {
             configBadge.textContent = "Mexico (SAT)";
-            configBadge.className = "text-[10px] font-bold uppercase tracking-wider bg-[#714B67]/10 text-[#714B67] px-2 py-0.5 rounded-full";
+            configBadge.className = "hidden";
           }
-          if (configDesc) configDesc.textContent = "Mandatory setup checklists, localization prerequisites, and official SAT test credentials for Mexico.";
+          if (configDesc) {
+            configDesc.textContent = "Invoicing & Payroll setup checklists";
+            configDesc.className = "text-[11px] text-[#6C757D] truncate";
+          }
           if (configLink) {
             configLink.href = "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/mexico.html?highlight=mexico";
             configLink.title = "Open official Odoo 19.0 Mexico Fiscal Localization documentation";
@@ -7305,13 +8151,37 @@
         }
       }
 
+      // 4b. Mexico Side-by-Side Top Panels Grid & Common SAT Errors Visibility
+      const topPanelsGrid = document.getElementById("topPanelsGrid");
+      const mxErrorsPanel = document.getElementById("mxErrorsPanelContainer");
+      resetMexicoConfigChoice();
+      closeConfigDrawer();
+      closeMxErrorsDrawer();
+      if (mxErrorsPanel) {
+        mxErrorState.searchExpandedIds.clear();
+        if (c === 'mexico') {
+          mxErrorsPanel.classList.remove("hidden");
+          renderMxCommonErrors();
+        } else {
+          mxErrorsPanel.classList.add("hidden");
+        }
+      }
+      if (topPanelsGrid) {
+        if (c === 'mexico') {
+          topPanelsGrid.classList.add("sm:grid-cols-2");
+        } else {
+          topPanelsGrid.classList.remove("sm:grid-cols-2");
+        }
+      }
+      syncMexicoTopPanelsLayout();
+
       // 5. Search Bar Placeholder & Suggested Pills
       const sInput = document.getElementById("searchInput");
       if (sInput) {
         if (c === 'chile') {
           sInput.placeholder = "Search Chile CAF configuration (e.g. 'CAF', 'Folios', 'Secuencias')...";
         } else if (c === 'mexico') {
-          sInput.placeholder = "Search Mexico flows, procedures, or complements (e.g. 'payment complements')...";
+          sInput.placeholder = "Search Mexico flows, complements, or SAT error codes (e.g. 'payment complements', 'CFDI40171')...";
         } else if (c === 'ecuador') {
           sInput.placeholder = "Ecuador Knowledge Hub active (Inspect characteristics banner above)...";
         } else if (c === 'argentina') {
@@ -9013,20 +9883,40 @@
       if (searchPrompt) searchPrompt.classList.add("hidden");
 
       const filtered = getFilteredItems();
-      const noun = filtered.length === 1 ? "card" : "cards";
-      if (cardCountEl) cardCountEl.textContent = `Showing ${filtered.length} ${noun}`;
-      if (expandAllBtn) expandAllBtn.classList.remove("hidden");
+      const matchedMxErrors = (state.country === 'mexico' && state.query)
+        ? getMatchingMxErrors(state.query)
+        : [];
+
+      const flowNoun = filtered.length === 1 ? "card" : "cards";
+      const errNoun = matchedMxErrors.length === 1 ? "SAT error" : "SAT errors";
+      if (cardCountEl) {
+        if (filtered.length > 0 && matchedMxErrors.length > 0) {
+          cardCountEl.textContent = `Showing ${filtered.length} ${flowNoun} · ${matchedMxErrors.length} ${errNoun}`;
+        } else if (matchedMxErrors.length > 0) {
+          cardCountEl.textContent = `Showing ${matchedMxErrors.length} ${errNoun}`;
+        } else {
+          cardCountEl.textContent = `Showing ${filtered.length} ${flowNoun}`;
+        }
+      }
+      if (expandAllBtn) {
+        if (filtered.length > 0) expandAllBtn.classList.remove("hidden");
+        else expandAllBtn.classList.add("hidden");
+      }
 
       updateExpandAllBtn();
 
-      if (filtered.length === 0) {
+      if (filtered.length === 0 && matchedMxErrors.length === 0) {
         container.innerHTML = "";
         if (emptyState) emptyState.classList.remove("hidden");
         return;
       }
       if (emptyState) emptyState.classList.add("hidden");
 
-      container.innerHTML = filtered.map(item => {
+      const mxErrorsSearchHtml = matchedMxErrors.length > 0
+        ? renderMxErrorsInMainSearch(matchedMxErrors)
+        : "";
+
+      const flowCardsHtml = filtered.map(item => {
         const isChile = item.country === 'chile';
         const isEcuador = item.country === 'ecuador';
         const isFlow  = item.category === "flow";
@@ -9434,6 +10324,8 @@
           </div>
         `;
       }).join("");
+
+      container.innerHTML = mxErrorsSearchHtml + flowCardsHtml;
     }
 
     // ────────────────────────────────────────────────
@@ -11715,12 +12607,41 @@
     function addBrazilAnexoImageFile(file) {
       const reader = new FileReader();
       reader.onload = (e) => {
-        const idx = brazilAnexoScreenshots.length + 1;
-        const ext = (file.type && file.type.split("/")[1]) || "png";
-        const name = (file.name && file.name !== "image.png") ? file.name : `screenshot_${idx}.${ext}`;
-        brazilAnexoScreenshots.push({ name, dataUrl: e.target.result });
-        renderBrazilAnexoThumbs();
-        syncBrazilDisplayValues();
+        const rawDataUrl = e.target.result;
+        const imgEl = new Image();
+        imgEl.onload = () => {
+          const maxW = 900;
+          let targetW = imgEl.naturalWidth || 720;
+          let targetH = imgEl.naturalHeight || 400;
+          if (targetW > maxW) {
+            targetH = Math.round(targetH * (maxW / targetW));
+            targetW = maxW;
+          }
+          let pngDataUrl = rawDataUrl;
+          try {
+            const canvas = document.createElement("canvas");
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(imgEl, 0, 0, targetW, targetH);
+            pngDataUrl = canvas.toDataURL("image/png");
+          } catch (_) {
+            pngDataUrl = rawDataUrl;
+          }
+          const idx = brazilAnexoScreenshots.length + 1;
+          const name = (file.name && file.name !== "image.png") ? file.name : `screenshot_${idx}.png`;
+          brazilAnexoScreenshots.push({ name, dataUrl: pngDataUrl, width: targetW, height: targetH });
+          renderBrazilAnexoThumbs();
+          syncBrazilDisplayValues();
+        };
+        imgEl.onerror = () => {
+          const idx = brazilAnexoScreenshots.length + 1;
+          const name = (file.name && file.name !== "image.png") ? file.name : `screenshot_${idx}.png`;
+          brazilAnexoScreenshots.push({ name, dataUrl: rawDataUrl, width: 720, height: 400 });
+          renderBrazilAnexoThumbs();
+          syncBrazilDisplayValues();
+        };
+        imgEl.src = rawDataUrl;
       };
       reader.readAsDataURL(file);
     }
@@ -11747,6 +12668,45 @@
       if (modal) modal.classList.add("hidden");
     }
 
+    async function copyBrazilSingleAnexoImage(index, btn) {
+      const item = brazilAnexoScreenshots[index];
+      if (!item) return;
+      const flash = (ok) => {
+        if (!btn) return;
+        const prev = btn.textContent;
+        btn.textContent = ok ? "✓" : "!";
+        setTimeout(() => { btn.textContent = prev; }, 1200);
+      };
+      try {
+        const res = await fetch(item.dataUrl);
+        const blob = await res.blob();
+        if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          flash(true);
+          return;
+        }
+      } catch (_) {}
+      // Fallback: copy single <img> via DOM selection
+      try {
+        const div = document.createElement("div");
+        div.style.position = "fixed";
+        div.style.left = "-9999px";
+        div.innerHTML = `<img src="${item.dataUrl}" width="${item.width}" height="${item.height}" />`;
+        document.body.appendChild(div);
+        const range = document.createRange();
+        range.selectNodeContents(div);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        document.execCommand("copy");
+        sel.removeAllRanges();
+        document.body.removeChild(div);
+        flash(true);
+      } catch (_) {
+        flash(false);
+      }
+    }
+
     function renderBrazilAnexoThumbs() {
       const container = document.getElementById("brAnexoThumbs");
       if (!container) return;
@@ -11756,8 +12716,8 @@
         return;
       }
       container.classList.remove("hidden");
-      container.innerHTML = brazilAnexoScreenshots.map((img, i) => `
-        <div class="relative group/thumb w-16 h-12 rounded-lg overflow-hidden border border-orange-300 bg-white shadow-2xs shrink-0">
+      const thumbsHtml = brazilAnexoScreenshots.map((img, i) => `
+        <div class="relative group/thumb w-20 h-14 rounded-lg overflow-hidden border border-orange-300 bg-white shadow-2xs shrink-0">
           <img
             src="${img.dataUrl}"
             alt="${img.name}"
@@ -11767,12 +12727,24 @@
           />
           <button
             type="button"
-            onclick="removeBrazilAnexoImage(${i})"
+            onclick="event.stopPropagation(); copyBrazilSingleAnexoImage(${i}, this)"
+            class="absolute bottom-0.5 left-0.5 px-1 h-4 rounded bg-black/75 hover:bg-[#008481] text-white text-[9px] font-bold flex items-center justify-center cursor-pointer leading-none"
+            title="Copy just this image to clipboard (for plain-text boxes like Odoo Chatter)"
+          >📋</button>
+          <button
+            type="button"
+            onclick="event.stopPropagation(); removeBrazilAnexoImage(${i})"
             class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-black/75 hover:bg-red-600 text-white text-[9px] font-bold flex items-center justify-center cursor-pointer leading-none"
             title="Remove screenshot"
           >✕</button>
         </div>
       `).join("");
+      container.innerHTML = `
+        <div class="flex flex-wrap gap-2 w-full">${thumbsHtml}</div>
+        <div class="text-[9.5px] text-slate-500 w-full leading-snug">
+          <strong>Tip:</strong> <em>Copy in Template Form</em> pastes text + images together into rich editors (Ticket Description, Email, Docs). For plain-text boxes (e.g. Chatter), click <strong>📋</strong> on a thumbnail to paste the image.
+        </div>
+      `;
     }
 
     function selectBrazilEnv(env) {
@@ -11814,7 +12786,7 @@
       copyText(btn, getBrazilSubjectLine());
     }
 
-    function getBrazilAvalaraTemplateText() {
+    function getBrazilAvalaraTemplateText(forRichHtml = false) {
       const val = (id, fallback = "") => {
         const v = (document.getElementById(id)?.value || "").trim();
         return v || fallback;
@@ -11842,10 +12814,15 @@
       const impact = val("brFieldImpact", "Ex: Bloqueante, impede entrega de obrigação, faturamento parado, impacto financeiro etc.");
       const actions = val("brFieldActions", "Liste tentativas de solução ou contorno aplicadas antes da escalada (ex: limpar cache, tentar em outro navegador, etc.).");
       const typedAttachments = val("brFieldAttachments");
-      const pastedList = brazilAnexoScreenshots.length
-        ? `[${brazilAnexoScreenshots.length} screenshot(s) attached: ${brazilAnexoScreenshots.map(s => s.name).join(", ")}]`
-        : "";
-      const attachments = [typedAttachments, pastedList].filter(Boolean).join(" | ") || "[Adicionar imagens, vídeos curtos, arquivos JSON, etc.]";
+      let attachments = "";
+      if (forRichHtml && brazilAnexoScreenshots.length) {
+        attachments = typedAttachments;
+      } else {
+        const pastedList = brazilAnexoScreenshots.length
+          ? `[${brazilAnexoScreenshots.length} screenshot(s) attached: ${brazilAnexoScreenshots.map(s => s.name).join(", ")}]`
+          : "";
+        attachments = [typedAttachments, pastedList].filter(Boolean).join(" | ") || "[Adicionar imagens, vídeos curtos, arquivos JSON, etc.]";
+      }
 
       const contextBlock = dateLogs
         ? dateLogs
@@ -11885,12 +12862,37 @@ ${impact}
 Ações Tentadas Antes da Escalada:
 ${actions}
 
-Anexos:
-${attachments}`;
+Anexos:${attachments ? "\n" + attachments : ""}`;
     }
 
-    function copyBrazilAvalaraTemplate(btn) {
-      const textToCopy = getBrazilAvalaraTemplateText();
+    function copyRichHtmlViaSelection(htmlFragment) {
+      try {
+        const container = document.createElement("div");
+        container.setAttribute("contenteditable", "true");
+        container.style.position = "fixed";
+        container.style.left = "-9999px";
+        container.style.top = "0";
+        container.style.opacity = "0.01";
+        container.style.pointerEvents = "none";
+        container.innerHTML = htmlFragment;
+        document.body.appendChild(container);
+
+        const range = document.createRange();
+        range.selectNodeContents(container);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        const ok = document.execCommand("copy");
+        sel.removeAllRanges();
+        document.body.removeChild(container);
+        return ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    async function copyBrazilAvalaraTemplate(btn) {
+      const plainText = getBrazilAvalaraTemplateText(false);
       const showCopiedFeedback = () => {
         const spans = btn.querySelectorAll("span");
         const labelSpan = spans.length > 1 ? spans[1] : btn;
@@ -11905,26 +12907,60 @@ ${attachments}`;
         }, 2000);
       };
 
-      if (brazilAnexoScreenshots.length && window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
-        const escapedHtml = textToCopy
+      if (brazilAnexoScreenshots.length) {
+        const richText = getBrazilAvalaraTemplateText(true);
+        const escapedHtml = richText
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
           .replace(/\n/g, "<br>");
         const imgsHtml = brazilAnexoScreenshots
-          .map(s => `<div style="margin-top:8px;"><img src="${s.dataUrl}" alt="${s.name}" style="max-width:720px;border:1px solid #cbd5e1;border-radius:6px;" /></div>`)
+          .map(s => {
+            const w = Math.min(s.width || 720, 720);
+            const h = s.width && s.height ? Math.round(s.height * (w / s.width)) : "";
+            const dimAttrs = h ? `width="${w}" height="${h}"` : `width="${w}"`;
+            return `<p style="margin:8px 0;"><img src="${s.dataUrl}" alt="${s.name}" ${dimAttrs} style="max-width:100%;height:auto;display:block;border:1px solid #cbd5e1;border-radius:6px;" /></p>`;
+          })
           .join("");
-        const htmlPayload = `<div style="font-family:sans-serif;font-size:13px;line-height:1.5;">${escapedHtml}${imgsHtml}</div>`;
-        const item = new ClipboardItem({
-          "text/plain": new Blob([textToCopy], { type: "text/plain" }),
-          "text/html": new Blob([htmlPayload], { type: "text/html" })
-        });
-        navigator.clipboard.write([item]).then(showCopiedFeedback).catch(() => {
-          navigator.clipboard.writeText(textToCopy).then(showCopiedFeedback);
-        });
-      } else {
-        navigator.clipboard.writeText(textToCopy).then(showCopiedFeedback);
+        const bodyHtml = `<div style="font-family:Inter,Arial,sans-serif;font-size:13px;line-height:1.5;color:#1e293b;"><p style="margin:0 0 8px 0;">${escapedHtml}</p>${imgsHtml}</div>`;
+        const fullHtml = `<html><body><!--StartFragment-->${bodyHtml}<!--EndFragment--></body></html>`;
+
+        // 1. Try modern async ClipboardItem (works on HTTPS / GitHub Pages)
+        if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+          try {
+            const item = new ClipboardItem({
+              "text/html": new Blob([fullHtml], { type: "text/html" }),
+              "text/plain": new Blob([plainText], { type: "text/plain" })
+            });
+            await navigator.clipboard.write([item]);
+            showCopiedFeedback();
+            return;
+          } catch (_) {
+            // Fall through to rich DOM selection copy (works on file:// and Firefox!)
+          }
+        }
+
+        // 2. Fallback: Live DOM selection + execCommand('copy') preserves real <img> tags on file:// too!
+        if (copyRichHtmlViaSelection(bodyHtml)) {
+          showCopiedFeedback();
+          return;
+        }
       }
+
+      // 3. Plain text copy (when no screenshots attached, or last resort)
+      try {
+        await navigator.clipboard.writeText(plainText);
+      } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = plainText;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      showCopiedFeedback();
     }
 
     function showEcuadorPosSriPaymentScreenshot(targetEl) {
@@ -13478,6 +14514,80 @@ ${attachments}`;
       }, 1500);
     }
 
+    function syncMexicoTopPanelsLayout() {
+      const configContainer = document.getElementById("configPanelContainer");
+      const errorsContainer = document.getElementById("mxErrorsPanelContainer");
+      const configDrawer = document.getElementById("configDrawer");
+      const errorsDrawer = document.getElementById("mxErrorsDrawer");
+      const configLink = document.getElementById("configDocsLink");
+      if (!configContainer) return;
+
+      const isMx = state.country === "mexico";
+      const configOpen = !!(configDrawer && configDrawer.classList.contains("open"));
+      const errorsOpen = !!(errorsDrawer && errorsDrawer.classList.contains("open"));
+
+      if (isMx) {
+        if (configOpen || errorsOpen) {
+          configContainer.classList.add("sm:col-span-2");
+          if (errorsContainer) errorsContainer.classList.add("sm:col-span-2");
+        } else {
+          configContainer.classList.remove("sm:col-span-2");
+          if (errorsContainer) errorsContainer.classList.remove("sm:col-span-2");
+        }
+        // Keep the 50% Mexico header super crisp when collapsed; show Odoo Docs link when expanded
+        if (configLink) {
+          if (configOpen) {
+            configLink.classList.remove("hidden");
+            configLink.classList.add("hidden", "sm:inline-flex");
+          } else {
+            configLink.classList.remove("sm:inline-flex");
+            configLink.classList.add("hidden");
+          }
+        }
+      } else {
+        configContainer.classList.remove("sm:col-span-2");
+        if (errorsContainer) errorsContainer.classList.remove("sm:col-span-2");
+        if (configLink) {
+          configLink.classList.add("hidden", "sm:inline-flex");
+        }
+      }
+    }
+
+    function closeConfigDrawer() {
+      const container = document.getElementById("configPanelContainer");
+      const drawer = document.getElementById("configDrawer");
+      const chevron = document.getElementById("configChevron");
+      const toggleText = document.getElementById("configToggleText");
+      const header = document.getElementById("configPanelHeader");
+      if (!drawer) return;
+      drawer.classList.remove("open");
+      chevron?.classList.remove("open");
+      if (toggleText) toggleText.textContent = "Expand";
+      if (header) header.title = "Click to expand configuration";
+      if (container) {
+        container.classList.remove("config-panel-expanded");
+        container.classList.add("config-panel-collapsed");
+      }
+      resetMexicoConfigChoice();
+    }
+
+    function closeMxErrorsDrawer() {
+      const container = document.getElementById("mxErrorsPanelContainer");
+      const drawer = document.getElementById("mxErrorsDrawer");
+      const chevron = document.getElementById("mxErrorsChevron");
+      const toggleText = document.getElementById("mxErrorsToggleText");
+      const header = document.getElementById("mxErrorsPanelHeader");
+      if (!drawer) return;
+      drawer.classList.remove("open");
+      chevron?.classList.remove("open");
+      if (toggleText) toggleText.textContent = "Expand";
+      if (header) header.title = "Click to expand Common SAT & PAC Errors";
+      if (container) {
+        container.classList.remove("config-panel-expanded");
+        container.classList.add("config-panel-collapsed");
+      }
+    }
+
     function toggleConfigDrawer() {
       const container = document.getElementById("configPanelContainer");
       const drawer = document.getElementById("configDrawer");
@@ -13488,15 +14598,9 @@ ${attachments}`;
 
       const isOpen = drawer.classList.contains("open");
       if (isOpen) {
-        drawer.classList.remove("open");
-        chevron?.classList.remove("open");
-        if (toggleText) toggleText.textContent = "Expand";
-        if (header) header.title = "Click to expand configuration";
-        if (container) {
-          container.classList.remove("config-panel-expanded");
-          container.classList.add("config-panel-collapsed");
-        }
+        closeConfigDrawer();
       } else {
+        if (state.country === "mexico") closeMxErrorsDrawer();
         drawer.classList.add("open");
         chevron?.classList.add("open");
         if (toggleText) toggleText.textContent = "Collapse";
@@ -13506,41 +14610,367 @@ ${attachments}`;
           container.classList.add("config-panel-expanded");
         }
       }
+      syncMexicoTopPanelsLayout();
     }
 
-    function toggleInvoicingConfig() {
-      const drawer = document.getElementById("invoicingDrawer");
-      const chevron = document.getElementById("invoicingChevron");
-      const toggleText = document.getElementById("invoicingToggleText");
+    // ────────────────────────────────────────────────
+    // MEXICO COMMON SAT & PAC ERRORS BLOCK LOGIC
+    // ────────────────────────────────────────────────
+    function toggleMxErrorsDrawer() {
+      const container = document.getElementById("mxErrorsPanelContainer");
+      const drawer = document.getElementById("mxErrorsDrawer");
+      const chevron = document.getElementById("mxErrorsChevron");
+      const toggleText = document.getElementById("mxErrorsToggleText");
+      const header = document.getElementById("mxErrorsPanelHeader");
       if (!drawer) return;
 
       const isOpen = drawer.classList.contains("open");
       if (isOpen) {
-        drawer.classList.remove("open");
-        chevron?.classList.remove("open");
-        if (toggleText) toggleText.textContent = "Expand";
+        closeMxErrorsDrawer();
       } else {
+        closeConfigDrawer();
         drawer.classList.add("open");
         chevron?.classList.add("open");
         if (toggleText) toggleText.textContent = "Collapse";
+        if (header) header.title = "Click to collapse Common SAT & PAC Errors";
+        if (container) {
+          container.classList.remove("config-panel-collapsed");
+          container.classList.add("config-panel-expanded");
+        }
+        renderMxCommonErrors();
+      }
+      syncMexicoTopPanelsLayout();
+    }
+
+    function getMatchingMxErrors(rawQuery) {
+      const q = (rawQuery || "").toLowerCase().trim();
+      if (!q) return MEXICO_COMMON_ERRORS;
+      const tokens = q.split(/\s+/).filter(Boolean);
+      return MEXICO_COMMON_ERRORS.filter(err => {
+        const pool = [
+          err.code,
+          err.secondaryCode || "",
+          ...(err.keywords || []),
+          err.en.title,
+          err.en.message,
+          err.en.cause,
+          err.en.resolution,
+          err.es.title,
+          err.es.message,
+          err.es.cause,
+          err.es.resolution
+        ].join(" ").toLowerCase();
+        return tokens.every(tok => pool.includes(tok));
+      });
+    }
+
+    function setMxErrorLang(lang) {
+      mxErrorState.lang = (lang === "es") ? "es" : "en";
+      const btnEN = document.getElementById("mxErrGlobalBtnEN");
+      const btnES = document.getElementById("mxErrGlobalBtnES");
+      const activeCls = "px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer bg-[#008481] text-white shadow-2xs";
+      const idleCls = "px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-[#6C757D] hover:text-[#212529]";
+      if (btnEN) btnEN.className = mxErrorState.lang === "en" ? activeCls : idleCls;
+      if (btnES) btnES.className = mxErrorState.lang === "es" ? activeCls : idleCls;
+      renderMxCommonErrors();
+      if (state.country === "mexico" && state.query) {
+        renderCards();
+      }
+    }
+
+    function clearMxErrorsSearch() {
+      const input = document.getElementById("mxErrorsSearchInput");
+      if (input) {
+        input.value = "";
+        input.focus();
+      }
+      renderMxCommonErrors();
+    }
+
+    function copyMxErrorCode(e, btn, code) {
+      if (e) e.stopPropagation();
+      const doFallback = () => {
+        const ta = document.createElement("textarea");
+        ta.value = code;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        ta.remove();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(doFallback);
+      } else {
+        doFallback();
+      }
+      if (!btn) return;
+      const origHtml = btn.dataset.origHtml || btn.innerHTML;
+      btn.dataset.origHtml = origHtml;
+      const isCompact = btn.dataset.compact === "1";
+      btn.innerHTML = isCompact
+        ? `<svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>`
+        : `<svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg><span class="text-emerald-700 font-bold">Copied!</span>`;
+      btn.classList.add("border-emerald-300", "bg-emerald-50");
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => {
+        btn.innerHTML = origHtml;
+        btn.classList.remove("border-emerald-300", "bg-emerald-50");
+      }, 1400);
+    }
+
+    function toggleMxErrorItem(id, context) {
+      const setRef = context === "search" ? mxErrorState.searchExpandedIds : mxErrorState.expandedIds;
+      if (setRef.has(id)) setRef.delete(id);
+      else setRef.add(id);
+
+      if (context === "search") {
+        renderCards();
+      } else {
+        renderMxCommonErrors();
+      }
+    }
+
+    function buildMxErrorItemHtml(err, isExpanded, context) {
+      const lang = mxErrorState.lang;
+      const copy = err[lang];
+      const statusLabel = err.status ? err.status[lang] : "";
+      const statusStyle = err.status ? err.status.style : "bg-slate-50 text-slate-700 border-slate-200";
+      const langNote = lang === "en" ? "English translation" : "Original en Español";
+      const errLabel = lang === "en" ? "⚠️ SAT Error Message" : "⚠️ Mensaje de Error SAT";
+      const causeLabel = lang === "en" ? "🔍 Cause" : "🔍 Qué origina el problema";
+      const fixLabel = lang === "en" ? "✅ How to Resolve" : "✅ Cómo resolver";
+      const safeMessage = (copy.message || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      const jsCode = (err.code || "").replace(/'/g, "\\'");
+
+      if (!isExpanded) {
+        return `
+          <div
+            role="button"
+            tabindex="0"
+            onclick="toggleMxErrorItem('${err.id}', '${context}')"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMxErrorItem('${err.id}', '${context}');}"
+            class="w-full px-3 py-2 rounded-xl bg-white hover:bg-amber-50/70 border border-amber-200/90 hover:border-[#D98324] shadow-2xs transition-all flex items-center justify-between gap-2 text-left cursor-pointer group"
+            title="Click to expand ${err.code}"
+          >
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-[#B45309] text-white tracking-tight shrink-0">${err.code}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                data-compact="1"
+                onclick="copyMxErrorCode(event, this, '${jsCode}')"
+                class="p-1 rounded-md bg-white hover:bg-amber-100/80 border border-amber-200/80 text-[#92400E] transition-colors cursor-pointer"
+                title="Copy ${err.code}"
+                aria-label="Copy ${err.code}"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+              </button>
+              <svg class="w-4 h-4 text-amber-500 group-hover:text-[#B45309] shrink-0 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="col-span-full bg-white border-2 border-amber-300/90 rounded-2xl shadow-xs overflow-hidden transition-all">
+          <!-- Expanded Header (Title revealed only when expanded) -->
+          <div
+            onclick="toggleMxErrorItem('${err.id}', '${context}')"
+            class="px-4 py-3 bg-amber-50/75 border-b border-amber-200/80 flex items-center justify-between gap-3 cursor-pointer select-none hover:bg-amber-50 transition-colors"
+            title="Click to collapse ${err.code}"
+          >
+            <div class="flex items-center gap-2 flex-wrap min-w-0">
+              <span class="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-[#B45309] text-white tracking-tight shrink-0">${err.code}</span>
+              <h4 class="text-xs sm:text-sm font-bold text-[#212529] leading-snug">${copy.title}</h4>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              ${statusLabel ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${statusStyle}">${statusLabel}</span>` : ""}
+              <button
+                type="button"
+                onclick="copyMxErrorCode(event, this, '${jsCode}')"
+                class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#78350F] bg-white hover:bg-amber-100/70 border border-amber-200 px-2 py-0.5 rounded-lg transition-colors cursor-pointer"
+                title="Copy error code ${err.code}"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Copy</span>
+              </button>
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#78350F] bg-white border border-amber-200 px-2 py-0.5 rounded-lg">
+                <span>Hide</span>
+                <svg class="w-3.5 h-3.5 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Expanded Body -->
+          <div class="p-4 space-y-3">
+            <!-- SAT Error Message -->
+            <div class="rounded-xl bg-[#FFFDF7] border border-amber-200/80 border-l-[3px] border-l-[#D98324] px-3.5 py-2.5 space-y-1.5 shadow-2xs">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#92400E]">${errLabel}</span>
+                <span class="text-[10px] font-medium text-[#6C757D]">${langNote}</span>
+              </div>
+              <p class="text-[13px] font-medium text-[#334155] leading-relaxed tracking-[0.005em] whitespace-pre-line select-all">${safeMessage}</p>
+            </div>
+
+            <!-- Cause vs How to Resolve -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="rounded-xl bg-[#F8F9FA] border border-[#E2E8F0] p-3 space-y-1">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-[#714B67]">${causeLabel}</div>
+                <p class="text-xs text-[#343A40] leading-relaxed">${copy.cause}</p>
+              </div>
+              <div class="rounded-xl bg-emerald-50/50 border border-emerald-200 p-3 space-y-1">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700">${fixLabel}</div>
+                <p class="text-xs text-[#343A40] leading-relaxed">${copy.resolution}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMxCommonErrors() {
+      const listEl = document.getElementById("mxErrorsListContainer");
+      const searchInput = document.getElementById("mxErrorsSearchInput");
+      const clearBtn = document.getElementById("clearMxErrorsSearchBtn");
+      if (!listEl) return;
+
+      const q = searchInput ? searchInput.value.trim() : "";
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", q.length === 0);
+      }
+
+      const matches = getMatchingMxErrors(q);
+      if (matches.length === 0) {
+        listEl.innerHTML = `
+          <div class="col-span-full text-center py-6 px-4 bg-[#F8F9FA] border border-[#E2E8F0] rounded-xl text-xs text-[#6C757D]">
+            No common SAT error matches <strong class="text-[#212529]">"${q.replace(/</g, "&lt;")}"</strong>.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = matches.map(err => {
+        const isExpanded = mxErrorState.expandedIds.has(err.id);
+        return buildMxErrorItemHtml(err, isExpanded, "panel");
+      }).join("");
+    }
+
+    function renderMxErrorsInMainSearch(matches) {
+      const lang = mxErrorState.lang;
+      const enCls = lang === "en"
+        ? "px-2 py-1 rounded-md text-[11px] font-bold cursor-pointer bg-[#008481] text-white shadow-2xs"
+        : "px-2 py-1 rounded-md text-[11px] font-semibold cursor-pointer text-[#6C757D] hover:text-[#212529]";
+      const esCls = lang === "es"
+        ? "px-2 py-1 rounded-md text-[11px] font-bold cursor-pointer bg-[#008481] text-white shadow-2xs"
+        : "px-2 py-1 rounded-md text-[11px] font-semibold cursor-pointer text-[#6C757D] hover:text-[#212529]";
+
+      const itemsHtml = matches.map(err => {
+        const isExpanded = mxErrorState.searchExpandedIds.has(err.id);
+        return buildMxErrorItemHtml(err, isExpanded, "search");
+      }).join("");
+
+      return `
+        <div class="bg-white border-2 border-amber-300/80 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-[#78350F] border border-amber-300">⚠️ Common SAT &amp; PAC Errors</span>
+              <span class="text-xs font-semibold text-[#6C757D]">Click an error code to expand</span>
+            </div>
+            <div class="inline-flex items-center rounded-lg bg-[#F8F9FA] border border-[#E2E8F0] p-0.5 shrink-0">
+              <button type="button" onclick="setMxErrorLang('en')" class="${enCls}">🇬🇧 EN</button>
+              <button type="button" onclick="setMxErrorLang('es')" class="${esCls}">🇲🇽 ES</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            ${itemsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function resetMexicoConfigChoice() {
+      const invCard = document.getElementById("invoicingConfigCard");
+      const payCard = document.getElementById("payrollConfigCard");
+      const invDrawer = document.getElementById("invoicingDrawer");
+      const payDrawer = document.getElementById("payrollDrawer");
+      const invChevron = document.getElementById("invoicingChevron");
+      const payChevron = document.getElementById("payrollChevron");
+      const invText = document.getElementById("invoicingToggleText");
+      const payText = document.getElementById("payrollToggleText");
+      const invBack = document.getElementById("invoicingBackBtn");
+      const payBack = document.getElementById("payrollBackBtn");
+      const prompt = document.getElementById("mxConfigChooserPrompt");
+
+      if (invDrawer) invDrawer.classList.remove("open");
+      if (payDrawer) payDrawer.classList.remove("open");
+      invChevron?.classList.remove("open");
+      payChevron?.classList.remove("open");
+      if (invText) invText.textContent = "Select";
+      if (payText) payText.textContent = "Select";
+      if (invBack) { invBack.classList.add("hidden"); invBack.classList.remove("inline-flex"); }
+      if (payBack) { payBack.classList.add("hidden"); payBack.classList.remove("inline-flex"); }
+      if (invCard) { invCard.classList.remove("hidden", "lg:col-span-2"); }
+      if (payCard) { payCard.classList.remove("hidden", "lg:col-span-2"); }
+      if (prompt) prompt.classList.remove("hidden");
+    }
+
+    function toggleInvoicingConfig() {
+      const invCard = document.getElementById("invoicingConfigCard");
+      const payCard = document.getElementById("payrollConfigCard");
+      const drawer = document.getElementById("invoicingDrawer");
+      const chevron = document.getElementById("invoicingChevron");
+      const toggleText = document.getElementById("invoicingToggleText");
+      const backBtn = document.getElementById("invoicingBackBtn");
+      const prompt = document.getElementById("mxConfigChooserPrompt");
+      if (!drawer) return;
+
+      const isOpen = drawer.classList.contains("open");
+      if (isOpen) {
+        resetMexicoConfigChoice();
+      } else {
+        resetMexicoConfigChoice();
+        drawer.classList.add("open");
+        chevron?.classList.add("open");
+        if (toggleText) toggleText.textContent = "Close";
+        if (backBtn) { backBtn.classList.remove("hidden"); backBtn.classList.add("inline-flex"); }
+        if (invCard) invCard.classList.add("lg:col-span-2");
+        if (payCard) payCard.classList.add("hidden");
+        if (prompt) prompt.classList.add("hidden");
       }
     }
 
     function togglePayrollConfig() {
+      const invCard = document.getElementById("invoicingConfigCard");
+      const payCard = document.getElementById("payrollConfigCard");
       const drawer = document.getElementById("payrollDrawer");
       const chevron = document.getElementById("payrollChevron");
       const toggleText = document.getElementById("payrollToggleText");
+      const backBtn = document.getElementById("payrollBackBtn");
+      const prompt = document.getElementById("mxConfigChooserPrompt");
       if (!drawer) return;
 
       const isOpen = drawer.classList.contains("open");
       if (isOpen) {
-        drawer.classList.remove("open");
-        chevron?.classList.remove("open");
-        if (toggleText) toggleText.textContent = "Expand";
+        resetMexicoConfigChoice();
       } else {
+        resetMexicoConfigChoice();
         drawer.classList.add("open");
         chevron?.classList.add("open");
-        if (toggleText) toggleText.textContent = "Collapse";
+        if (toggleText) toggleText.textContent = "Close";
+        if (backBtn) { backBtn.classList.remove("hidden"); backBtn.classList.add("inline-flex"); }
+        if (payCard) payCard.classList.add("lg:col-span-2");
+        if (invCard) invCard.classList.add("hidden");
+        if (prompt) prompt.classList.add("hidden");
       }
     }
 
