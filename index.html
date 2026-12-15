@@ -4286,6 +4286,76 @@
     </div>
   </div>
 
+  <!-- 📸 Mexico Carta Porte Export Product Accounting Tab Hover Popover (Hover-Only) 📸 -->
+  <div
+    id="mxCartaPorteExportProductPopover"
+    data-popover-width="640"
+    class="fixed z-[95] pointer-events-none transition-all duration-200 opacity-0 scale-95 shadow-2xl rounded-2xl border-2 border-[#008481] bg-white p-3 hidden max-w-[660px]"
+    style="filter: drop-shadow(0 20px 25px rgba(0, 132, 129, 0.25));"
+  >
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-teal-100">
+      <div class="flex items-center gap-2">
+        <span class="text-base">📸</span>
+        <div>
+          <span class="font-bold text-xs text-[#004D4B] block leading-tight">Export Product — Accounting Tab (UNSPSC Export Fields)</span>
+          <span class="text-[10px] text-[#008481] block">Product Form ‣ Accounting Tab ‣ Material Type, Tariff Fraction &amp; UMT Aduana</span>
+        </div>
+      </div>
+      <span class="bg-teal-50 text-[#008481] text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-teal-200 shrink-0 whitespace-nowrap">Export Product ✓</span>
+    </div>
+
+    <div class="relative rounded-xl overflow-hidden border border-teal-100 bg-white shadow-inner">
+      <img
+        src="assets/odoo_mx_carta_porte_export_product.png"
+        alt="Odoo Product Accounting Tab - Material Type, Tariff Fraction, and UMT Aduana Highlighted"
+        class="w-full h-auto max-h-[360px] object-contain rounded-lg block"
+      />
+    </div>
+
+    <div class="mt-2 pt-2 border-t border-teal-100 flex items-center justify-between text-[10px] text-[#004D4B]">
+      <span class="flex items-center gap-1 font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#008481] animate-ping"></span>
+        <span>Highlighted: <strong>1. Material Type</strong> &bull; <strong>2. Tariff Fraction</strong> &bull; <strong>3. UMT Aduana</strong></span>
+      </span>
+      <span class="font-semibold text-[#008481]">Hover preview</span>
+    </div>
+  </div>
+
+  <!-- 📸 Mexico Carta Porte Export Transfer Additional Info Hover Popover (Hover-Only) 📸 -->
+  <div
+    id="mxCartaPorteExportTransferPopover"
+    data-popover-width="640"
+    class="fixed z-[95] pointer-events-none transition-all duration-200 opacity-0 scale-95 shadow-2xl rounded-2xl border-2 border-[#008481] bg-white p-3 hidden max-w-[660px]"
+    style="filter: drop-shadow(0 20px 25px rgba(0, 132, 129, 0.25));"
+  >
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-teal-100">
+      <div class="flex items-center gap-2">
+        <span class="text-base">📸</span>
+        <div>
+          <span class="font-bold text-xs text-[#004D4B] block leading-tight">Export Transfer — Additional Info Tab (Customs Fields)</span>
+          <span class="text-[10px] text-[#008481] block">Delivery Transfer ‣ Additional Info ‣ Delivery Guide (Transport)</span>
+        </div>
+      </div>
+      <span class="bg-teal-50 text-[#008481] text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-teal-200 shrink-0 whitespace-nowrap">Export Transfer ✓</span>
+    </div>
+
+    <div class="relative rounded-xl overflow-hidden border border-teal-100 bg-white shadow-inner">
+      <img
+        src="assets/odoo_mx_carta_porte_export_transfer.jpg"
+        alt="Odoo Transfer Additional Info - Customs Regime, Customs Document Type, and Customs Document Identification Highlighted"
+        class="w-full h-auto max-h-[380px] object-contain rounded-lg block"
+      />
+    </div>
+
+    <div class="mt-2 pt-2 border-t border-teal-100 flex items-center justify-between text-[10px] text-[#004D4B]">
+      <span class="flex items-center gap-1 font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#008481] animate-ping"></span>
+        <span>Highlighted: <strong>Customs Regime</strong> &bull; <strong>Customs Document Type</strong> &bull; <strong>Customs Document ID</strong></span>
+      </span>
+      <span class="font-semibold text-[#008481]">Hover preview</span>
+    </div>
+  </div>
+
   <!-- 🔍 Mexico Carta Porte Step 4 Interactive Lightbox Modal (3-Tab Viewer) 🔍 -->
   <div
     id="mxCartaPorteStep4LightboxModal"
@@ -7162,6 +7232,25 @@
         flowTimestamp: "7:06",
         flowVideoText: "Direct Carta Porte Creation Flow (7:06)",
         flowVideoSubtext: "Jumps directly to minute 7:06 showing the step-by-step flow to create & stamp the Carta Porte",
+        docsUrl: "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/mexico.html#delivery-guide",
+        forumUrl: "https://www.odoo.com/es/forum/ayuda-1?search=Carta+porte&order=name+asc&filters=all&sorting=last_activity_date+desc"
+      },
+      {
+        id: "mx-flow-carta-porte-export",
+        country: "mexico",
+        category: "flow",
+        isMiniCard: true,
+        title: "Carta Porte / Waybill — Exports (Exportación)",
+        module: "l10n_mx_edi_stock (Export Add-on)",
+        flowType: "International Export",
+        scope: "Refer to main Carta Porte card for full base flow",
+        versionNotice: "Available in Odoo v19.0 and above",
+        tldr: "Compact export add-on for Carta Porte: Foreign Client receiver, Product Category / Internal Ref / Material Type / Tariff Fraction / UMT Aduana (plus hazardous material fields if applicable), and Customs fields on the transfer.",
+        singleFlowOnly: true,
+        flowVideo: "https://www.youtube.com/watch?v=iuMtElwYdOw&t=539s",
+        flowTimestamp: "8:59",
+        flowVideoText: "Carta Porte Export Flow (Min 8:59)",
+        flowVideoSubtext: "Jumps directly to minute 8:59 showing foreign export Carta Porte setup & customs transfer",
         docsUrl: "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/mexico.html#delivery-guide",
         forumUrl: "https://www.odoo.com/es/forum/ayuda-1?search=Carta+porte&order=name+asc&filters=all&sorting=last_activity_date+desc"
       }
@@ -10365,6 +10454,144 @@
         `;
       }
 
+      if (item.id === 'mx-flow-carta-porte-export') {
+        return `
+          <div class="space-y-2.5 w-full min-w-0" onmouseleave="hideAllStepScreenshots()">
+            <!-- Mini Card Reference Banner -> Main Carta Porte Card -->
+            <div class="px-3 py-2 rounded-xl bg-[#F0FDFB] border border-[#00A09D]/40 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#004D4B]">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="shrink-0">🔗</span>
+                <span>
+                  <strong>Export Differences Only:</strong> Please refer to the main
+                  <button
+                    type="button"
+                    onclick="if(!state.expandedIds.has('mx-flow-carta-porte')) toggleCard('mx-flow-carta-porte'); const card = document.getElementById('drawer-mx-flow-carta-porte')?.parentElement; if(card) card.scrollIntoView({behavior:'smooth', block:'center'}); event.stopPropagation();"
+                    class="underline font-bold text-[#008481] hover:text-[#004D4B] cursor-pointer"
+                  >Carta Porte / Waybill card</button>
+                  above for full flow steps, Company, Operator &amp; Fleet setup.
+                </span>
+              </div>
+              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-white text-[#008481] border border-teal-200 shrink-0">Mini Card · Export</span>
+            </div>
+
+            <!-- Compact 1-Line Expandable Buttons (Receiver & Export Product) -->
+            <div data-cp-container="true" class="w-full">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <!-- Button 1: Foreign Receiver -->
+                <button
+                  type="button"
+                  data-cp-btn="export-receiver"
+                  onclick="toggleCartaPorteSection('export-receiver', this)"
+                  class="px-3 py-2 rounded-xl bg-[#F0F9FF] hover:bg-sky-100/70 border-2 border-sky-200/90 hover:border-sky-300 flex items-center justify-between gap-2 cursor-pointer select-none shadow-2xs transition-all text-left w-full min-w-0"
+                  title="Click to expand/collapse Foreign Receiver requirements"
+                >
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="inline-flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#714B67] text-white shrink-0 whitespace-nowrap">👥 Receiver</span>
+                    <span class="text-[10.5px] font-semibold text-sky-800 truncate">Foreign Client</span>
+                  </div>
+                  <svg class="w-3.5 h-3.5 chevron-icon text-sky-800 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+
+                <!-- Button 2: Export Product (Accounting Tab & Hazardous) -->
+                <button
+                  type="button"
+                  data-cp-btn="export-product"
+                  onclick="toggleCartaPorteSection('export-product', this)"
+                  class="px-3 py-2 rounded-xl bg-[#ECFDF5] hover:bg-emerald-100/60 border-2 border-emerald-200/90 hover:border-emerald-300 flex items-center justify-between gap-2 cursor-pointer select-none shadow-2xs transition-all text-left w-full min-w-0"
+                  title="Click to expand/collapse Export Product fields (Accounting tab &amp; Hazardous)"
+                >
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="inline-flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#714B67] text-white shrink-0 whitespace-nowrap">📦 Product</span>
+                    <span class="text-[10.5px] font-semibold text-emerald-800 truncate">Export Fields</span>
+                  </div>
+                  <svg class="w-3.5 h-3.5 chevron-icon text-emerald-800 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                </button>
+              </div>
+
+              <!-- Drawer 1: Foreign Receiver -->
+              <div data-cp-drawer="export-receiver" class="card-drawer">
+                <div class="card-drawer-inner">
+                  <div class="mt-2.5 rounded-2xl bg-[#F0F9FF] border-2 border-sky-200/90 overflow-hidden shadow-2xs">
+                    <div class="px-3.5 py-2 border-b border-sky-200/70 flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#714B67] text-white">👥 Receiver · Foreign Client</span>
+                        <span class="text-[11px] font-semibold text-sky-800">Export Contact Changes</span>
+                      </div>
+                      <button type="button" onclick="toggleCartaPorteSection('export-receiver', this)" class="text-[10.5px] font-semibold text-sky-800 hover:text-sky-950 bg-white border border-sky-200 px-2 py-0.5 rounded-md cursor-pointer">Collapse ✕</button>
+                    </div>
+                    <div class="p-3">
+                      <div class="bg-white border border-sky-200 rounded-xl p-3 space-y-1.5 text-left">
+                        <label class="flex items-start gap-1.5 cursor-pointer select-none text-[10.5px] text-[#334155] leading-snug"><input type="checkbox" class="mt-0.5 h-3 w-3 rounded border-gray-300 accent-[#008481] shrink-0 cursor-pointer" onclick="event.stopPropagation()" /><span><strong>Fiscal Position:</strong> Set to <strong>Foreign Client</strong> <span class="text-[#6C757D]">(instead of Fiscal Regime)</span></span></label>
+                        <label class="flex items-start gap-1.5 cursor-pointer select-none text-[10.5px] text-[#334155] leading-snug"><input type="checkbox" class="mt-0.5 h-3 w-3 rounded border-gray-300 accent-[#008481] shrink-0 cursor-pointer" onclick="event.stopPropagation()" /><span><strong>Country:</strong> Must be a <strong>different country to Mexico</strong></span></label>
+                        <label class="flex items-start gap-1.5 cursor-pointer select-none text-[10.5px] text-[#334155] leading-snug"><input type="checkbox" class="mt-0.5 h-3 w-3 rounded border-gray-300 accent-[#008481] shrink-0 cursor-pointer" onclick="event.stopPropagation()" /><span><strong>RFC:</strong> Must be the <strong>ID from their corresponding country</strong></span></label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Drawer 2: Export Product -->
+              <div data-cp-drawer="export-product" class="card-drawer">
+                <div class="card-drawer-inner">
+                  <div class="mt-2.5 rounded-2xl bg-[#ECFDF5] border-2 border-emerald-200/90 overflow-hidden shadow-2xs">
+                    <div class="px-3.5 py-2 border-b border-emerald-200/70 flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#714B67] text-white">📦 Product · Export Setup</span>
+                        <span class="text-[11px] font-semibold text-emerald-800">General &amp; Accounting Tab</span>
+                      </div>
+                      <button type="button" onclick="toggleCartaPorteSection('export-product', this)" class="text-[10.5px] font-semibold text-emerald-800 hover:text-emerald-950 bg-white border border-emerald-200 px-2 py-0.5 rounded-md cursor-pointer">Collapse ✕</button>
+                    </div>
+                    <div class="p-3 space-y-2.5">
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <!-- General Product -->
+                        <div class="bg-white border border-emerald-200 rounded-xl p-2.5 space-y-1.5 text-left">
+                          <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 border-b border-emerald-100 pb-1">Product Form</div>
+                          <label class="flex items-start gap-1.5 cursor-pointer select-none text-[10.5px] text-[#334155] leading-snug"><input type="checkbox" class="mt-0.5 h-3 w-3 rounded border-gray-300 accent-[#008481] shrink-0 cursor-pointer" onclick="event.stopPropagation()" /><span><strong>Category</strong> (Product Category)</span></label>
+                          <label class="flex items-start gap-1.5 cursor-pointer select-none text-[10.5px] text-[#334155] leading-snug"><input type="checkbox" class="mt-0.5 h-3 w-3 rounded border-gray-300 accent-[#008481] shrink-0 cursor-pointer" onclick="event.stopPropagation()" /><span><strong>Internal Reference</strong></span></label>
+                        </div>
+
+                        <!-- Accounting Tab -->
+                        <div class="bg-white border border-emerald-200 rounded-xl p-2.5 space-y-1.5 text-left">
+                          <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 border-b border-emerald-100 pb-1">Accounting Tab (UNSPSC)</div>
+                          <label class="flex items-start gap-1.5 cursor-pointer select-none text-[10.5px] text-[#334155] leading-snug"><input type="checkbox" class="mt-0.5 h-3 w-3 rounded border-gray-300 accent-[#008481] shrink-0 cursor-pointer" onclick="event.stopPropagation()" /><span><strong>Material Type</strong></span></label>
+                          <label class="flex items-start gap-1.5 cursor-pointer select-none text-[10.5px] text-[#334155] leading-snug"><input type="checkbox" class="mt-0.5 h-3 w-3 rounded border-gray-300 accent-[#008481] shrink-0 cursor-pointer" onclick="event.stopPropagation()" /><span><span class="underline decoration-dotted decoration-[#008481] text-[#008481] font-bold cursor-help hover:text-[#004D4B] inline-flex items-center gap-0.5" onmouseenter="showMxCartaPorteExportProductScreenshot(this)" onmouseleave="hideMxCartaPorteExportProductScreenshot()" onclick="event.preventDefault(); event.stopPropagation()" title="Hover to view Accounting tab fields">Tariff Fraction 📸</span></span></label>
+                          <label class="flex items-start gap-1.5 cursor-pointer select-none text-[10.5px] text-[#334155] leading-snug"><input type="checkbox" class="mt-0.5 h-3 w-3 rounded border-gray-300 accent-[#008481] shrink-0 cursor-pointer" onclick="event.stopPropagation()" /><span><span class="underline decoration-dotted decoration-[#008481] text-[#008481] font-bold cursor-help hover:text-[#004D4B] inline-flex items-center gap-0.5" onmouseenter="showMxCartaPorteExportProductScreenshot(this)" onmouseleave="hideMxCartaPorteExportProductScreenshot()" onclick="event.preventDefault(); event.stopPropagation()" title="Hover to view Accounting tab fields">UMT Aduana 📸</span></span></label>
+                        </div>
+                      </div>
+
+                      <!-- Conditional Dangerous Goods (UNSPSC Category) -->
+                      <div class="rounded-xl bg-[#FFFBEB] border border-[#D98324]/60 p-2.5 text-left space-y-1">
+                        <div class="text-[10px] font-bold text-[#78350F]">
+                          ☣️ If goods are dangerous (appears when selecting the <strong>UNSPSC Category</strong>):
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                          <label class="flex items-start gap-1.5 cursor-pointer select-none text-[10.5px] text-[#78350F] leading-snug"><input type="checkbox" class="mt-0.5 h-3 w-3 rounded border-amber-400 accent-[#D98324] shrink-0 cursor-pointer" onclick="event.stopPropagation()" /><span><strong>Hazardous Material Designation Code</strong></span></label>
+                          <label class="flex items-start gap-1.5 cursor-pointer select-none text-[10.5px] text-[#78350F] leading-snug"><input type="checkbox" class="mt-0.5 h-3 w-3 rounded border-amber-400 accent-[#D98324] shrink-0 cursor-pointer" onclick="event.stopPropagation()" /><span><strong>Packaging type for hazardous material</strong></span></label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Compact Transfer Flow Delta Note (Same Steps + Customs Fields with Hover Screenshot) -->
+            <div class="px-3 py-2.5 rounded-xl bg-[#FDE68A]/65 border border-[#D98324] text-[#78350F] text-[11px] leading-snug flex items-start gap-2">
+              <span class="text-sm shrink-0">⚠️</span>
+              <div>
+                <strong>Steps Note (Delivery Transfer):</strong> The flow steps are then <strong>exactly the same</strong> as the main Carta Porte card, except in the transfer (<strong>Additional Info</strong> tab) you must also add
+                <span
+                  class="underline decoration-dotted decoration-[#008481] text-[#00605e] font-bold cursor-help hover:text-[#004D4B] inline-flex items-center gap-0.5"
+                  onmouseenter="showMxCartaPorteExportTransferScreenshot(this)"
+                  onmouseleave="hideMxCartaPorteExportTransferScreenshot()"
+                  title="Hover to preview Customs Regime, Customs Document Type &amp; Customs Document Identification in the transfer"
+                >Customs regime, Customs document type &amp; Customs document identification 📸</span>.
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
       if (item.id === 'mx-flow-factoring-factoraje') {
         const arrowH = `<div class="hidden sm:flex items-center justify-center text-[#008481] font-bold select-none text-base px-0.5 shrink-0">→</div>`;
         const arrowV = `<div class="flex sm:hidden items-center justify-center text-[#008481] font-bold select-none text-sm py-1">↓</div>`;
@@ -10723,7 +10950,9 @@
         const isFlow  = item.category === "flow";
         const isError = item.category === "error";
 
-        const categoryLabel = item.id === 'cl-config-caf'
+        const categoryLabel = item.isMiniCard
+          ? "🧩 Mini Card · Export"
+          : item.id === 'cl-config-caf'
           ? "⚙️ CAF Sequence Setup"
           : item.id === 'ec-config-pos-sri'
             ? "⚙️ POS SRI Setup"
@@ -10733,7 +10962,9 @@
                 ? (isChile ? "⚠️ SII Error" : "⚠️ SAT Error")
                 : (isChile ? "📄 SII Setup" : "📄 Certificates / Config");
 
-        const categoryTagStyle = item.id === 'cl-config-caf'
+        const categoryTagStyle = item.isMiniCard
+          ? "bg-teal-50 text-[#008481] border-teal-300"
+          : item.id === 'cl-config-caf'
           ? "bg-blue-50 text-[#0039A6] border-blue-200"
           : item.id === 'ec-config-pos-sri'
             ? "bg-amber-50 text-amber-800 border-amber-300"
@@ -10753,7 +10984,7 @@
         const isExpanded = state.expandedIds.has(item.id);
 
         return `
-          <div class="bg-white border border-[#E2E8F0] ${borderStyle} rounded-2xl p-4 sm:p-5 shadow-2xs hover:shadow-md transition-shadow flex flex-col justify-between group">
+          <div class="${item.isMiniCard ? 'bg-[#F8FEFD] border border-dashed border-[#00A09D]/70 p-3.5 sm:p-4' : 'bg-white border border-[#E2E8F0] p-4 sm:p-5'} ${borderStyle} rounded-2xl shadow-2xs hover:shadow-md transition-shadow flex flex-col justify-between group">
 
             <!-- Clickable Card Header -->
             <div onclick="toggleCard('${item.id}', event)" class="cursor-pointer select-none space-y-2">
@@ -10830,7 +11061,7 @@
                   <!-- Slim Overview & Protocol Stack -->
                   <div class="space-y-1.5">
                     <!-- 1. Quick Overview Skim Box (Slim) -->
-                    ${item.id === 'mx-flow-payroll-nomina-cfdi' ? '' : item.id === 'mx-flow-factoring-factoraje' ? `
+                    ${(item.id === 'mx-flow-payroll-nomina-cfdi' || item.isMiniCard) ? '' : item.id === 'mx-flow-factoring-factoraje' ? `
                     <div data-stage="fctov" class="bg-[#E6F6F5]/60 hover:bg-[#E6F6F5] border border-teal-200 hover:border-[#008481]/50 px-3 py-1.5 rounded-lg flex items-center justify-between gap-2 text-xs leading-tight transition-all duration-150 cursor-help group/fctov" onmouseenter="showMexicoFactoringOverviewScreenshot(this)" onmouseleave="hideMexicoFactoringOverviewScreenshot()" onclick="openMexicoFactoringOverviewLightbox(); event.stopPropagation()" title="Hover to view 4-step Factoring Infographic diagram &bull; Click to enlarge">
                       <div class="flex items-center gap-2 flex-1 min-w-0">
                         <div class="flex items-center gap-1.5 text-[11px] font-bold text-[#004D4B] shrink-0">
@@ -10921,7 +11152,7 @@
                           </div>
                         </div>
                       </div>
-                    ` : (item.id === 'mx-flow-factoring-factoraje' || item.id === 'mx-flow-carta-porte') ? '' : item.id === 'mx-flow-payroll-nomina-cfdi' ? `
+                    ` : (item.id === 'mx-flow-factoring-factoraje' || item.id === 'mx-flow-carta-porte' || item.id === 'mx-flow-carta-porte-export') ? '' : item.id === 'mx-flow-payroll-nomina-cfdi' ? `
                       <div class="relative bg-[#F0FDFB] border-l-4 border-l-[#008481] border border-[#00A09D]/30 p-2.5 sm:px-3 sm:py-2 rounded-lg flex items-start justify-between gap-2.5 text-xs leading-snug shadow-2xs">
                         <div class="flex items-start gap-1.5 flex-1 min-w-0">
                           <svg class="w-3.5 h-3.5 text-[#008481] shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
@@ -11150,7 +11381,7 @@
 
       let bodyHtml = `
         <div class="space-y-1.5">
-          ${item.id === 'mx-flow-payroll-nomina-cfdi' ? '' : item.id === 'mx-flow-factoring-factoraje' ? `
+          ${(item.id === 'mx-flow-payroll-nomina-cfdi' || item.isMiniCard) ? '' : item.id === 'mx-flow-factoring-factoraje' ? `
           <div data-stage="fctov" class="bg-[#E6F6F5]/60 hover:bg-[#E6F6F5] border border-teal-200 hover:border-[#008481]/50 px-3 py-1.5 rounded-lg flex items-center justify-between gap-2 text-xs leading-tight transition-all duration-150 cursor-help group/fctov" onmouseenter="showMexicoFactoringOverviewScreenshot(this)" onmouseleave="hideMexicoFactoringOverviewScreenshot()" onclick="openMexicoFactoringOverviewLightbox(); event.stopPropagation()" title="Hover to view 4-step Factoring Infographic diagram &bull; Click to enlarge">
             <div class="flex items-center gap-2 flex-1 min-w-0">
               <div class="flex items-center gap-1.5 text-[11px] font-bold text-[#004D4B] shrink-0">
@@ -11248,7 +11479,7 @@
                 </div>
               </div>
             </div>
-          ` : (item.id === 'mx-flow-factoring-factoraje' || item.id === 'mx-flow-carta-porte') ? '' : item.id === 'mx-flow-payroll-nomina-cfdi' ? `
+          ` : (item.id === 'mx-flow-factoring-factoraje' || item.id === 'mx-flow-carta-porte' || item.id === 'mx-flow-carta-porte-export') ? '' : item.id === 'mx-flow-payroll-nomina-cfdi' ? `
             <div class="relative bg-[#F0FDFB] border-l-4 border-l-[#008481] border border-[#00A09D]/30 p-2.5 sm:px-3 sm:py-2 rounded-lg flex items-start justify-between gap-2.5 text-xs leading-snug shadow-2xs">
               <div class="flex items-start gap-1.5 flex-1 min-w-0">
                 <svg class="w-3.5 h-3.5 text-[#008481] shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
@@ -11945,6 +12176,8 @@
       hidePopover(document.getElementById("mxCartaPorteStep2ScreenshotPopover"));
       hidePopover(document.getElementById("mxCartaPorteStep3ScreenshotPopover"));
       hidePopover(document.getElementById("mxCartaPorteStep4ScreenshotPopover"));
+      hidePopover(document.getElementById("mxCartaPorteExportProductPopover"));
+      hidePopover(document.getElementById("mxCartaPorteExportTransferPopover"));
       hidePopover(document.getElementById("brazilCnpjScreenshotPopover"));
       hidePopover(document.getElementById("brazilApiIdScreenshotPopover"));
       [1, 2, 3, 4, 5].forEach(num => hidePopover(document.getElementById(`chileStep${num}ScreenshotPopover`)));
@@ -15232,6 +15465,54 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
           popover.classList.add("opacity-0", "scale-95", "hidden");
         }
         if (currentHoverStep === "mxCartaPorteStep4") currentHoverStep = null;
+      }, 70);
+    }
+
+    function showMxCartaPorteExportProductScreenshot(targetEl) {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf = null; }
+      hideAllChileStepScreenshots();
+      hideAllStepScreenshots("mxCartaPorteExportProductPopover");
+      const popover = document.getElementById("mxCartaPorteExportProductPopover");
+      if (!popover || !targetEl) return;
+      currentHoverStep = "mxCartaPorteExportProduct";
+      positionMxPosPopover(popover, targetEl);
+    }
+
+    function hideMxCartaPorteExportProductScreenshot() {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      stepHoverTimeout = setTimeout(() => {
+        const popover = document.getElementById("mxCartaPorteExportProductPopover");
+        if (popover) {
+          popover.style.display = "none";
+          popover.classList.remove("opacity-100", "scale-100");
+          popover.classList.add("opacity-0", "scale-95", "hidden");
+        }
+        if (currentHoverStep === "mxCartaPorteExportProduct") currentHoverStep = null;
+      }, 70);
+    }
+
+    function showMxCartaPorteExportTransferScreenshot(targetEl) {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf = null; }
+      hideAllChileStepScreenshots();
+      hideAllStepScreenshots("mxCartaPorteExportTransferPopover");
+      const popover = document.getElementById("mxCartaPorteExportTransferPopover");
+      if (!popover || !targetEl) return;
+      currentHoverStep = "mxCartaPorteExportTransfer";
+      positionMxPosPopover(popover, targetEl);
+    }
+
+    function hideMxCartaPorteExportTransferScreenshot() {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      stepHoverTimeout = setTimeout(() => {
+        const popover = document.getElementById("mxCartaPorteExportTransferPopover");
+        if (popover) {
+          popover.style.display = "none";
+          popover.classList.remove("opacity-100", "scale-100");
+          popover.classList.add("opacity-0", "scale-95", "hidden");
+        }
+        if (currentHoverStep === "mxCartaPorteExportTransfer") currentHoverStep = null;
       }, 70);
     }
 
