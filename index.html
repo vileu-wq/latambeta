@@ -2692,6 +2692,159 @@
                       </div>
 
             </div>
+
+            <!-- Argentina Configuration Content (Certificates Test Connections + Cute Web Service Buttons) -->
+            <div id="configContentArgentina" class="max-w-3xl mx-auto pt-3 hidden space-y-3" onmouseleave="hideArgentinaTestConnectionsScreenshot()">
+
+              <!-- Step 1: Configuration ‣ Test Connections (Hover Screenshot) -->
+              <div class="p-3 rounded-xl bg-sky-50/80 border-2 border-sky-200 flex items-start sm:items-center justify-between gap-3 flex-wrap sm:flex-nowrap shadow-2xs">
+                <div class="flex items-start gap-2.5 flex-1 min-w-0">
+                  <span class="w-6 h-6 rounded-full bg-sky-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">🔑</span>
+                  <div class="text-xs text-[#0C4A6E] leading-relaxed">
+                    <span class="font-bold text-[#0369A1]">Configuration ‣ Certificates &amp; Test Connections:</span>
+                    After uploading your <strong>certificate</strong> and <strong>private key</strong> in Accounting Configuration, click
+                    <span
+                      class="underline decoration-dotted decoration-[#008481] text-[#008481] font-bold cursor-help hover:text-[#004D4B] inline-flex items-center gap-0.5"
+                      onmouseenter="showArgentinaTestConnectionsScreenshot(this)"
+                      onmouseleave="hideArgentinaTestConnectionsScreenshot()"
+                      title="Hover to preview Odoo Warning dialog from Test Connections"
+                    >Test Connections 📸</span>
+                    to verify which ARCA/AFIP services are configured correctly (<code class="font-mono text-[10.5px] bg-white px-1 py-0.5 rounded border border-sky-200 text-sky-900">Connection is available</code>).
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onmouseenter="showArgentinaTestConnectionsScreenshot(this)"
+                  onmouseleave="hideArgentinaTestConnectionsScreenshot()"
+                  onclick="event.stopPropagation()"
+                  class="inline-flex items-center gap-1 text-[10.5px] font-bold px-2.5 py-1.5 rounded-lg bg-[#008481] hover:bg-[#006866] text-white cursor-help shrink-0 shadow-2xs transition-colors"
+                  title="Hover to preview Test Connections warning screenshot"
+                >
+                  <span>📸 Preview Test</span>
+                </button>
+              </div>
+
+              <!-- Step 2: 4 Cute Web Service Buttons -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-sky-800 px-0.5">
+                  <span class="flex items-center gap-1.5">
+                    <span>⚡</span>
+                    <span>AFIP / ARCA Services (Click a button to inspect):</span>
+                  </span>
+                  <span class="text-[10px] font-normal normal-case text-[#64748B]">4 Web Services</span>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  <!-- Cute Button 1: wsfe -->
+                  <button
+                    type="button"
+                    data-ar-svc="wsfe"
+                    onclick="toggleArgentinaService('wsfe', this)"
+                    class="ar-svc-btn group/ar1 px-3 py-2.5 rounded-2xl bg-sky-50 hover:bg-sky-100/80 border-2 border-sky-200 hover:border-sky-400 flex items-center justify-between gap-2 cursor-pointer select-none shadow-2xs hover:shadow-sm transition-all duration-150 text-left"
+                  >
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="w-8 h-8 rounded-xl bg-white border border-sky-200 text-base flex items-center justify-center shrink-0 shadow-2xs group-hover/ar1:scale-105 transition-transform">🧾</span>
+                      <div class="min-w-0">
+                        <span class="block font-mono text-xs font-extrabold text-sky-900 leading-tight">wsfe</span>
+                        <span class="block text-[10px] font-semibold text-sky-700 truncate">Main Invoicing</span>
+                      </div>
+                    </div>
+                    <svg class="w-3.5 h-3.5 chevron-icon text-sky-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                  </button>
+
+                  <!-- Cute Button 2: wsfex -->
+                  <button
+                    type="button"
+                    data-ar-svc="wsfex"
+                    onclick="toggleArgentinaService('wsfex', this)"
+                    class="ar-svc-btn group/ar2 px-3 py-2.5 rounded-2xl bg-teal-50 hover:bg-teal-100/80 border-2 border-teal-200 hover:border-[#00A09D] flex items-center justify-between gap-2 cursor-pointer select-none shadow-2xs hover:shadow-sm transition-all duration-150 text-left"
+                  >
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="w-8 h-8 rounded-xl bg-white border border-teal-200 text-base flex items-center justify-center shrink-0 shadow-2xs group-hover/ar2:scale-105 transition-transform">🌎</span>
+                      <div class="min-w-0">
+                        <span class="block font-mono text-xs font-extrabold text-[#004D4B] leading-tight">wsfex</span>
+                        <span class="block text-[10px] font-semibold text-[#008481] truncate">Exports</span>
+                      </div>
+                    </div>
+                    <svg class="w-3.5 h-3.5 chevron-icon text-[#008481] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                  </button>
+
+                  <!-- Cute Button 3: wsbfe -->
+                  <button
+                    type="button"
+                    data-ar-svc="wsbfe"
+                    onclick="toggleArgentinaService('wsbfe', this)"
+                    class="ar-svc-btn group/ar3 px-3 py-2.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100/80 border-2 border-indigo-200 hover:border-indigo-400 flex items-center justify-between gap-2 cursor-pointer select-none shadow-2xs hover:shadow-sm transition-all duration-150 text-left"
+                  >
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="w-8 h-8 rounded-xl bg-white border border-indigo-200 text-base flex items-center justify-center shrink-0 shadow-2xs group-hover/ar3:scale-105 transition-transform">🏭</span>
+                      <div class="min-w-0">
+                        <span class="block font-mono text-xs font-extrabold text-indigo-950 leading-tight">wsbfe</span>
+                        <span class="block text-[10px] font-semibold text-indigo-700 truncate">Fiscal Bonds</span>
+                      </div>
+                    </div>
+                    <svg class="w-3.5 h-3.5 chevron-icon text-indigo-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                  </button>
+
+                  <!-- Cute Button 4: wscdc -->
+                  <button
+                    type="button"
+                    data-ar-svc="wscdc"
+                    onclick="toggleArgentinaService('wscdc', this)"
+                    class="ar-svc-btn group/ar4 px-3 py-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100/80 border-2 border-amber-200 hover:border-amber-400 flex items-center justify-between gap-2 cursor-pointer select-none shadow-2xs hover:shadow-sm transition-all duration-150 text-left"
+                  >
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="w-8 h-8 rounded-xl bg-white border border-amber-200 text-base flex items-center justify-center shrink-0 shadow-2xs group-hover/ar4:scale-105 transition-transform">🔍</span>
+                      <div class="min-w-0">
+                        <span class="block font-mono text-xs font-extrabold text-amber-950 leading-tight">wscdc</span>
+                        <span class="block text-[10px] font-semibold text-amber-800 truncate">Vendor Check</span>
+                      </div>
+                    </div>
+                    <svg class="w-3.5 h-3.5 chevron-icon text-amber-800 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                  </button>
+                </div>
+
+                <!-- Smooth Expandable Detail Drawer for Selected Service -->
+                <div id="argServiceDrawer" class="card-drawer">
+                  <div class="card-drawer-inner">
+                    <div id="argServiceDetailCard" class="mt-2 rounded-2xl bg-sky-50/70 border-2 border-sky-200 p-3 flex items-start justify-between gap-3 shadow-2xs">
+                      <div class="flex items-start gap-2.5 min-w-0">
+                        <span id="argServiceIcon" class="w-9 h-9 rounded-xl bg-white border border-sky-200 text-lg flex items-center justify-center shrink-0 shadow-2xs">🧾</span>
+                        <div class="space-y-0.5 min-w-0">
+                          <div class="flex items-center gap-2 flex-wrap">
+                            <code id="argServiceCode" class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-sky-600 text-white">wsfe</code>
+                            <span id="argServiceTitle" class="text-xs font-bold text-[#0C4A6E]">Main Electronic Invoicing Service</span>
+                          </div>
+                          <p id="argServiceDesc" class="text-xs text-[#334155] leading-relaxed"></p>
+                        </div>
+                      </div>
+                      <button type="button" onclick="closeArgentinaService()" class="text-[10.5px] font-semibold text-sky-800 hover:text-sky-950 bg-white border border-sky-200 px-2 py-0.5 rounded-md cursor-pointer shrink-0">Close ✕</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Shareable Client Guide Link -->
+              <div class="pt-0.5">
+                <a
+                  href="https://drive.google.com/file/d/17OKX2lNWd1bjUt3NxfqcCKBkBh-Xlpo-/view"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white hover:bg-sky-50 border border-sky-200 text-sky-900 text-xs transition-colors group/ardoc shadow-2xs"
+                  title="Open shareable Google Drive client guide for Argentina localization"
+                >
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="text-sm shrink-0">📄</span>
+                    <span class="truncate"><strong>Shareable Client Guide:</strong> We can share this document if clients need it.</span>
+                  </div>
+                  <span class="font-bold text-[11px] text-sky-700 group-hover/ardoc:text-sky-900 shrink-0 flex items-center gap-1">
+                    <span>Open Document</span>
+                    <span class="group-hover/ardoc:translate-x-0.5 transition-transform">↗</span>
+                  </span>
+                </a>
+              </div>
+
+            </div>
           </div>
         </div>
       </div>
@@ -4351,6 +4504,41 @@
       <span class="flex items-center gap-1 font-medium">
         <span class="w-1.5 h-1.5 rounded-full bg-[#008481] animate-ping"></span>
         <span>Highlighted: <strong>Customs Regime</strong> &bull; <strong>Customs Document Type</strong> &bull; <strong>Customs Document ID</strong></span>
+      </span>
+      <span class="font-semibold text-[#008481]">Hover preview</span>
+    </div>
+  </div>
+
+  <!-- 📸 Argentina Test Connections Dialog Hover Popover (Hover-Only, Zero-Clipping) 📸 -->
+  <div
+    id="argTestConnectionsPopover"
+    data-popover-width="640"
+    class="fixed z-[95] pointer-events-none transition-all duration-200 opacity-0 scale-95 shadow-2xl rounded-2xl border-2 border-[#008481] bg-white p-3 hidden max-w-[660px]"
+    style="filter: drop-shadow(0 20px 25px rgba(0, 132, 129, 0.25));"
+  >
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-teal-100">
+      <div class="flex items-center gap-2">
+        <span class="text-base">📸</span>
+        <div>
+          <span class="font-bold text-xs text-[#004D4B] block leading-tight">Argentina Localization — Test Connections Check</span>
+          <span class="text-[10px] text-[#008481] block">Accounting ‣ Configuration ‣ Settings ‣ Argentinean Localization ‣ Test Connections</span>
+        </div>
+      </div>
+      <span class="bg-sky-50 text-sky-800 text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-sky-200 shrink-0 whitespace-nowrap">ARCA / AFIP ✓</span>
+    </div>
+
+    <div class="relative rounded-xl overflow-hidden border border-teal-100 bg-white shadow-inner">
+      <img
+        src="assets/odoo_ar_test_connections.png"
+        alt="Odoo Argentina Configuration - Test Connections and Odoo Warning Services Status"
+        class="w-full h-auto max-h-[360px] object-contain rounded-lg block"
+      />
+    </div>
+
+    <div class="mt-2 pt-2 border-t border-teal-100 flex items-center justify-between text-[10px] text-[#004D4B]">
+      <span class="flex items-center gap-1 font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#008481] animate-ping"></span>
+        <span>Highlighted: <strong>1. Test Connections</strong> &bull; <strong>2. wscdc, wsfe, wsfex, wsbfe availability</strong></span>
       </span>
       <span class="font-semibold text-[#008481]">Hover preview</span>
     </div>
@@ -8449,15 +8637,7 @@
       }
 
       renderPillarButtons();
-      if (c === 'ecuador') {
-        selectPillar('modes_env', true);
-      } else if (c === 'argentina') {
-        selectPillar('afip_wsfe', true);
-      } else if (c === 'colombia') {
-        selectPillar('dian_direct', true);
-      } else {
-        closePillarBanner();
-      }
+      closePillarBanner();
 
       // 4. Basic Configuration Visibility & Text (Mexico, Chile, Ecuador & Brazil Avalara Ticket Guide)
       const configPanelContainer = document.getElementById("configPanelContainer");
@@ -8469,12 +8649,13 @@
       const configCl = document.getElementById("configContentChile");
       const configEc = document.getElementById("configContentEcuador");
       const configBr = document.getElementById("configContentBrazil");
+      const configAr = document.getElementById("configContentArgentina");
       const configTitle = document.getElementById("configTitleText");
       const configBadge = document.getElementById("configCountryBadge");
       const configDesc = document.getElementById("configDescText");
       const configLink = document.getElementById("configDocsLink");
 
-      if (c === 'argentina' || c === 'colombia') {
+      if (c === 'colombia') {
         if (configPanelContainer) {
           configPanelContainer.classList.add("hidden");
           configPanelContainer.classList.remove("config-panel-avalara");
@@ -8539,6 +8720,7 @@
           if (configCl) configCl.classList.remove("hidden");
           if (configEc) configEc.classList.add("hidden");
           if (configBr) configBr.classList.add("hidden");
+          if (configAr) configAr.classList.add("hidden");
           if (configTitle) configTitle.textContent = "Basic Configuration: Electronic Invoicing";
           if (configBadge) {
             configBadge.textContent = "Chile (SII)";
@@ -8554,6 +8736,7 @@
           if (configCl) configCl.classList.add("hidden");
           if (configEc) configEc.classList.remove("hidden");
           if (configBr) configBr.classList.add("hidden");
+          if (configAr) configAr.classList.add("hidden");
           if (configTitle) configTitle.textContent = "Basic Configuration: Point of Sale (POS) & SRI";
           if (configBadge) {
             configBadge.textContent = "Ecuador (SRI)";
@@ -8569,6 +8752,7 @@
           if (configCl) configCl.classList.add("hidden");
           if (configEc) configEc.classList.add("hidden");
           if (configBr) configBr.classList.remove("hidden");
+          if (configAr) configAr.classList.add("hidden");
           if (configTitle) configTitle.textContent = "Avalara Ticket Creation";
           if (configBadge) {
             configBadge.textContent = "Brazil (Avalara / SEFAZ)";
@@ -8579,11 +8763,28 @@
             configLink.href = "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/brazil.html";
             configLink.title = "Open official Odoo Brazil Fiscal Localization documentation";
           }
+        } else if (c === 'argentina') {
+          if (configMx) configMx.classList.add("hidden");
+          if (configCl) configCl.classList.add("hidden");
+          if (configEc) configEc.classList.add("hidden");
+          if (configBr) configBr.classList.add("hidden");
+          if (configAr) configAr.classList.remove("hidden");
+          if (configTitle) configTitle.textContent = "Basic Configuration: Certificates & Web Services";
+          if (configBadge) {
+            configBadge.textContent = "Argentina (AFIP / ARCA)";
+            configBadge.className = "text-[10px] font-bold uppercase tracking-wider bg-sky-100 text-sky-800 border border-sky-200 px-2 py-0.5 rounded-full";
+          }
+          if (configDesc) { configDesc.className = "text-xs text-[#6C757D]"; configDesc.textContent = "Test Connections after uploading certificate & private key, and inspect AFIP/ARCA web services (wsfe, wsfex, wsbfe, wscdc)."; }
+          if (configLink) {
+            configLink.href = "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/argentina.html";
+            configLink.title = "Open official Odoo Argentina Fiscal Localization documentation";
+          }
         } else {
           if (configMx) configMx.classList.remove("hidden");
           if (configCl) configCl.classList.add("hidden");
           if (configEc) configEc.classList.add("hidden");
           if (configBr) configBr.classList.add("hidden");
+          if (configAr) configAr.classList.add("hidden");
           if (configTitle) configTitle.textContent = "Basic Configuration";
           if (configBadge) {
             configBadge.textContent = "Mexico (SAT)";
@@ -8604,6 +8805,7 @@
       const topPanelsGrid = document.getElementById("topPanelsGrid");
       const mxErrorsPanel = document.getElementById("mxErrorsPanelContainer");
       resetMexicoConfigChoice();
+      closeArgentinaService();
       closeConfigDrawer();
       closeMxErrorsDrawer();
       if (mxErrorsPanel) {
@@ -12178,6 +12380,7 @@
       hidePopover(document.getElementById("mxCartaPorteStep4ScreenshotPopover"));
       hidePopover(document.getElementById("mxCartaPorteExportProductPopover"));
       hidePopover(document.getElementById("mxCartaPorteExportTransferPopover"));
+      hidePopover(document.getElementById("argTestConnectionsPopover"));
       hidePopover(document.getElementById("brazilCnpjScreenshotPopover"));
       hidePopover(document.getElementById("brazilApiIdScreenshotPopover"));
       [1, 2, 3, 4, 5].forEach(num => hidePopover(document.getElementById(`chileStep${num}ScreenshotPopover`)));
@@ -15516,6 +15719,125 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       }, 70);
     }
 
+    // 🇦🇷 Argentina Test Connections Hover Popover & Cute Service Buttons 🇦🇷
+    const ARGENTINA_SERVICES_DATA = {
+      wsfe: {
+        icon: "🧾",
+        code: "wsfe",
+        title: "Main Electronic Invoicing Service",
+        desc: "Authorizes domestic electronic invoices, credit notes, and debit notes within Argentina.",
+        cardCls: "mt-2 rounded-2xl bg-sky-50/75 border-2 border-sky-300 p-3 flex items-start justify-between gap-3 shadow-2xs",
+        codeCls: "font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-sky-600 text-white",
+        titleCls: "text-xs font-bold text-[#0C4A6E]"
+      },
+      wsfex: {
+        icon: "🌎",
+        code: "wsfex",
+        title: "Export Invoicing Service",
+        desc: "Used to authorize export documents for invoices, credit notes, and debit notes for goods shipped outside of Argentina.",
+        cardCls: "mt-2 rounded-2xl bg-teal-50/75 border-2 border-[#00A09D]/60 p-3 flex items-start justify-between gap-3 shadow-2xs",
+        codeCls: "font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-[#008481] text-white",
+        titleCls: "text-xs font-bold text-[#004D4B]"
+      },
+      wsbfe: {
+        icon: "🏭",
+        code: "wsbfe",
+        title: "Fiscal / Tax Bond Invoicing Service",
+        desc: "Used by manufacturers to authorize invoices tied to tax or fiscal bonds.",
+        cardCls: "mt-2 rounded-2xl bg-indigo-50/75 border-2 border-indigo-300 p-3 flex items-start justify-between gap-3 shadow-2xs",
+        codeCls: "font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-indigo-600 text-white",
+        titleCls: "text-xs font-bold text-indigo-950"
+      },
+      wscdc: {
+        icon: "🔍",
+        code: "wscdc",
+        title: "Supplier Invoice Validation Tool",
+        desc: "Validation tool used to check supplier invoices in ARCA/AFIP before paying them or claiming tax.",
+        cardCls: "mt-2 rounded-2xl bg-amber-50/80 border-2 border-amber-300 p-3 flex items-start justify-between gap-3 shadow-2xs",
+        codeCls: "font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-amber-600 text-white",
+        titleCls: "text-xs font-bold text-amber-950"
+      }
+    };
+
+    let activeArgentinaService = null;
+
+    function closeArgentinaService() {
+      activeArgentinaService = null;
+      const drawer = document.getElementById("argServiceDrawer");
+      if (drawer) drawer.classList.remove("open");
+      document.querySelectorAll("#configContentArgentina .ar-svc-btn").forEach(btn => {
+        btn.classList.remove("ring-2", "ring-[#0284C7]/40", "ring-offset-1", "shadow-md");
+        const ch = btn.querySelector(".chevron-icon");
+        if (ch) ch.classList.remove("open");
+      });
+    }
+
+    function toggleArgentinaService(svcKey, btnEl) {
+      const drawer = document.getElementById("argServiceDrawer");
+      const info = ARGENTINA_SERVICES_DATA[svcKey];
+      if (!drawer || !info) return;
+
+      if (activeArgentinaService === svcKey && drawer.classList.contains("open")) {
+        closeArgentinaService();
+        return;
+      }
+
+      activeArgentinaService = svcKey;
+      const card = document.getElementById("argServiceDetailCard");
+      const iconEl = document.getElementById("argServiceIcon");
+      const codeEl = document.getElementById("argServiceCode");
+      const titleEl = document.getElementById("argServiceTitle");
+      const descEl = document.getElementById("argServiceDesc");
+
+      if (card) card.className = info.cardCls;
+      if (iconEl) iconEl.textContent = info.icon;
+      if (codeEl) {
+        codeEl.textContent = info.code;
+        codeEl.className = info.codeCls;
+      }
+      if (titleEl) {
+        titleEl.textContent = info.title;
+        titleEl.className = info.titleCls;
+      }
+      if (descEl) descEl.textContent = info.desc;
+
+      drawer.classList.add("open");
+
+      document.querySelectorAll("#configContentArgentina .ar-svc-btn").forEach(btn => {
+        const isCurrent = btn.getAttribute("data-ar-svc") === svcKey;
+        const ch = btn.querySelector(".chevron-icon");
+        btn.classList.toggle("ring-2", isCurrent);
+        btn.classList.toggle("ring-[#0284C7]/40", isCurrent);
+        btn.classList.toggle("ring-offset-1", isCurrent);
+        btn.classList.toggle("shadow-md", isCurrent);
+        if (ch) ch.classList.toggle("open", isCurrent);
+      });
+    }
+
+    function showArgentinaTestConnectionsScreenshot(targetEl) {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf = null; }
+      hideAllChileStepScreenshots();
+      hideAllStepScreenshots("argTestConnectionsPopover");
+      const popover = document.getElementById("argTestConnectionsPopover");
+      if (!popover || !targetEl) return;
+      currentHoverStep = "argTestConnections";
+      positionMxPosPopover(popover, targetEl);
+    }
+
+    function hideArgentinaTestConnectionsScreenshot() {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      stepHoverTimeout = setTimeout(() => {
+        const popover = document.getElementById("argTestConnectionsPopover");
+        if (popover) {
+          popover.style.display = "none";
+          popover.classList.remove("opacity-100", "scale-100");
+          popover.classList.add("opacity-0", "scale-95", "hidden");
+        }
+        if (currentHoverStep === "argTestConnections") currentHoverStep = null;
+      }, 70);
+    }
+
     function setMxCartaPorteStep4View(tab) {
       const img = document.getElementById("lightboxImgMxCartaPorteStep4");
       const cap = document.getElementById("mxCartaPorteStep4ModalCaption");
@@ -15916,6 +16238,7 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
         container.classList.add("config-panel-collapsed");
       }
       resetMexicoConfigChoice();
+      closeArgentinaService();
     }
 
     function closeMxErrorsDrawer() {
