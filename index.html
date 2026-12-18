@@ -458,6 +458,36 @@
           Select Localization Country
         </h1>
 
+        <!-- Global Dashboard Search Bar (Across All Countries, Cards, Errors & Configs) -->
+        <div class="max-w-2xl mx-auto pt-2 text-left">
+          <div class="relative flex items-center">
+            <svg class="w-4 h-4 text-[#714B67] absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <input
+              type="text"
+              id="dashboardSearchInput"
+              oninput="handleDashboardSearch()"
+              onkeydown="handleDashboardSearchKeydown(event)"
+              placeholder="Search any keyword across all hubs (e.g., Carta Porte, DTE 52, Acuse de Recibo, CFDI40171, Avalara, wsfe, CNPJ)..."
+              autocomplete="off"
+              class="w-full pl-10 pr-20 py-2.5 text-xs sm:text-sm bg-[#F8F9FA] focus:bg-white border-2 border-[#714B67]/25 focus:border-[#714B67] rounded-xl text-[#212529] placeholder:text-[#6C757D]/80 outline-none shadow-2xs transition-all"
+            />
+            <button
+              type="button"
+              id="dashboardSearchClearBtn"
+              onclick="clearDashboardSearch()"
+              class="hidden absolute right-2.5 px-2 py-0.5 rounded-md bg-gray-200/80 hover:bg-gray-300 text-[#495057] text-[11px] font-semibold transition-colors cursor-pointer"
+              title="Clear search (Esc)"
+            >
+              Clear ✕
+            </button>
+          </div>
+
+          <!-- Instant Cross-Hub Search Results Panel -->
+          <div id="dashboardSearchResults" class="hidden mt-2.5 bg-white border-2 border-[#714B67]/25 rounded-xl shadow-lg overflow-hidden text-left"></div>
+        </div>
+
         <!-- Quick Summary Metrics -->
         <div class="pt-2 flex items-center justify-center text-[11px] text-[#495057] border-t border-[#F1F3F5] max-w-sm mx-auto">
           <div class="flex items-center gap-3 font-semibold">
@@ -11961,7 +11991,7 @@
         const isExpanded = state.expandedIds.has(item.id);
 
         return `
-          <div class="${item.isMiniCard ? 'bg-[#F8FEFD] border border-dashed border-[#00A09D]/70 p-3.5 sm:p-4' : 'bg-white border border-[#E2E8F0] p-4 sm:p-5'} ${borderStyle} rounded-2xl shadow-2xs hover:shadow-md transition-shadow flex flex-col justify-between group">
+          <div id="card-${item.id}" class="${item.isMiniCard ? 'bg-[#F8FEFD] border border-dashed border-[#00A09D]/70 p-3.5 sm:p-4' : 'bg-white border border-[#E2E8F0] p-4 sm:p-5'} ${borderStyle} rounded-2xl shadow-2xs hover:shadow-md transition-shadow flex flex-col justify-between group">
 
             <!-- Clickable Card Header -->
             <div onclick="toggleCard('${item.id}', event)" class="cursor-pointer select-none space-y-2">
@@ -17243,6 +17273,438 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       }
     }
 
+    // ────────────────────────────────────────────────
+    // GLOBAL DASHBOARD SEARCH ACROSS ALL HUBS, CARDS, ERRORS & CONFIGS
+    // ────────────────────────────────────────────────
+    const DASH_COUNTRY_META = {
+      mexico:    { name: "Mexico", flag: "🇲🇽", pill: "bg-emerald-50 text-[#006847] border-emerald-200" },
+      chile:     { name: "Chile", flag: "🇨🇱", pill: "bg-blue-50 text-[#0039A6] border-blue-200" },
+      ecuador:   { name: "Ecuador", flag: "🇪🇨", pill: "bg-amber-50 text-amber-800 border-amber-300" },
+      argentina: { name: "Argentina", flag: "🇦🇷", pill: "bg-sky-50 text-sky-800 border-sky-200" },
+      colombia:  { name: "Colombia", flag: "🇨🇴", pill: "bg-emerald-50 text-emerald-800 border-emerald-200" },
+      brazil:    { name: "Brazil", flag: "🇧🇷", pill: "bg-green-50 text-green-800 border-green-200" },
+      peru:      { name: "Peru", flag: "🇵🇪", pill: "bg-amber-50 text-amber-800 border-amber-200" },
+      uruguay:   { name: "Uruguay", flag: "🇺🇾", pill: "bg-amber-50 text-amber-800 border-amber-200" },
+      guatemala: { name: "Guatemala", flag: "🇬🇹", pill: "bg-amber-50 text-amber-800 border-amber-200" },
+      dominican: { name: "Dominican Republic", flag: "🇩🇴", pill: "bg-amber-50 text-amber-800 border-amber-200" },
+      panama:    { name: "Panama", flag: "🇵🇦", pill: "bg-amber-50 text-amber-800 border-amber-200" }
+    };
+
+    let currentDashboardMatches = [];
+
+    function normalizeDashSearchText(str) {
+      return String(str || "")
+        .replace(/<[^>]+>/g, " ")
+        .replace(/&nbsp;|&amp;|&lt;|&gt;|&quot;|&#39;|&bull;|&rarr;/g, " ")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
+    }
+
+    function escapeDashHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function buildDashboardSearchCatalog() {
+      const catalog = [];
+
+      // 1. All Flow & Topic Cards across Mexico, Chile, Ecuador
+      (state.items || []).forEach(item => {
+        const meta = DASH_COUNTRY_META[item.country] || { name: item.country };
+        const stepsPlain = (item.steps || []).map(s => s.replace(/<[^>]+>/g, " ")).join(" ");
+        const extraMap = {
+          "cl-config-dte-incoming-email": "incoming dte email server acuse de recibo acknowledgment of receipt gmail ssl tls mail contacto empresas accept document xml vendor bill intercambio",
+          "cl-flow-dte52-delivery-guide": "delivery guide guia de despacho 52 caf departure date arrival date internal transfers bodegas 6300696",
+          "mx-flow-carta-porte": "carta porte waybill trasladado fleet freight vehicle trailer driver operator intermediary hazardous colony code",
+          "mx-flow-carta-porte-export": "carta porte export exportacion foreign client tariff fraction umt aduana customs regime document hazardous material",
+          "mx-flow-factoring-factoraje": "factoraje factoring third party financial entity select invoices distribute",
+          "ec-config-pos-sri": "ecuador pos point of sale sri payment method test"
+        };
+        const rawPool = [
+          meta.name,
+          item.title,
+          item.tldr,
+          item.module,
+          item.flowType || "",
+          item.flowSubtitle || "",
+          item.scope || "",
+          stepsPlain,
+          extraMap[item.id] || ""
+        ].join(" ");
+        catalog.push({
+          kind: "flow",
+          country: item.country,
+          badgeLabel: "🔄 Flow Card",
+          badgeCls: "bg-teal-50 text-[#008481] border-teal-200",
+          title: item.title,
+          snippet: item.tldr || item.module || "",
+          titleNorm: normalizeDashSearchText(item.title),
+          searchNorm: normalizeDashSearchText(rawPool),
+          action: { type: "flow", country: item.country, id: item.id }
+        });
+      });
+
+      // 2. All Mexican Common SAT & PAC Errors (EN + ES)
+      (typeof MEXICO_COMMON_ERRORS !== "undefined" ? MEXICO_COMMON_ERRORS : []).forEach(err => {
+        const rawPool = [
+          "mexico sat pac common error",
+          err.code,
+          err.secondaryCode || "",
+          ...(err.keywords || []),
+          err.en.title, err.en.message, err.en.cause, err.en.resolution,
+          err.es.title, err.es.message, err.es.cause, err.es.resolution
+        ].join(" ");
+        catalog.push({
+          kind: "error",
+          country: "mexico",
+          badgeLabel: "⚠️ Common Error",
+          badgeCls: "bg-amber-50 text-[#92400E] border-amber-300",
+          title: `${err.code} — ${err.en.title}`,
+          snippet: (err.en.cause || "").replace(/<[^>]+>/g, " "),
+          titleNorm: normalizeDashSearchText(`${err.code} ${err.en.title} ${err.es.title}`),
+          searchNorm: normalizeDashSearchText(rawPool),
+          action: { type: "mx_error", country: "mexico", id: err.id, code: err.code }
+        });
+      });
+
+      // 3. Unique Characteristics across all 6 active hubs
+      const pillarSets = [
+        { country: "mexico", data: typeof PILLARS_DATA !== "undefined" ? PILLARS_DATA : {} },
+        { country: "chile", data: typeof PILLARS_DATA_CHILE !== "undefined" ? PILLARS_DATA_CHILE : {} },
+        { country: "ecuador", data: typeof PILLARS_DATA_ECUADOR !== "undefined" ? PILLARS_DATA_ECUADOR : {} },
+        { country: "argentina", data: typeof PILLARS_DATA_ARGENTINA !== "undefined" ? PILLARS_DATA_ARGENTINA : {} },
+        { country: "colombia", data: typeof PILLARS_DATA_COLOMBIA !== "undefined" ? PILLARS_DATA_COLOMBIA : {} },
+        { country: "brazil", data: typeof PILLARS_DATA_BRAZIL !== "undefined" ? PILLARS_DATA_BRAZIL : {} }
+      ];
+      pillarSets.forEach(group => {
+        const cName = (DASH_COUNTRY_META[group.country] || {}).name || group.country;
+        Object.entries(group.data).forEach(([key, p]) => {
+          const whatPlain = (p.what || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+          const whyPlain = (p.why || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+          catalog.push({
+            kind: "pillar",
+            country: group.country,
+            badgeLabel: "✨ Unique Characteristic",
+            badgeCls: "bg-indigo-50 text-indigo-800 border-indigo-200",
+            title: `${p.title} (${p.badge || "Key Feature"})`,
+            snippet: whatPlain,
+            titleNorm: normalizeDashSearchText(`${p.title} ${p.badge || ""} ${key}`),
+            searchNorm: normalizeDashSearchText(`${cName} unique characteristic ${p.title} ${p.badge || ""} ${whatPlain} ${whyPlain}`),
+            action: { type: "pillar", country: group.country, key }
+          });
+        });
+      });
+
+      // 4. Basic Configuration, Avalara Ticket & Argentina Web Services (indexed live from DOM)
+      const configEntries = [
+        {
+          country: "mexico",
+          elId: "invoicingConfigCard",
+          sub: "invoicing",
+          badgeLabel: "⚙️ Invoicing Config",
+          badgeCls: "bg-[#F4EFF2] text-[#714B67] border-[#714B67]/25",
+          title: "Mexico Basic Configuration: Invoicing (CFDI 4.0 & CSD)",
+          snippet: "CSD certificates (.cer/.key), RFC, Fiscal Regime, Postal Code, Test Credentials (EKU9003173C9), and SAT PAC setup."
+        },
+        {
+          country: "mexico",
+          elId: "payrollConfigCard",
+          sub: "payroll",
+          badgeLabel: "⚙️ Payroll Config",
+          badgeCls: "bg-teal-50 text-[#008481] border-teal-200",
+          title: "Mexico Basic Configuration: Payroll (Nómina CFDI 1.2)",
+          snippet: "Employer Registration, CURP, INFONAVIT / FONACOT fields, Risk Class, and Payroll CFDIs."
+        },
+        {
+          country: "chile",
+          elId: "configContentChile",
+          sub: "chile_invoicing",
+          badgeLabel: "⚙️ Chile Config",
+          badgeCls: "bg-blue-50 text-[#0039A6] border-blue-200",
+          title: "Chile Basic Configuration: Certificates, Sales Journal, SII Modes & CAFs",
+          snippet: "Company RUT, Giro, Contact Taxpayer Type & DTE Email, Sales Journal (Online vs Manual & Use Documents), Digital Certificate, Demo CAFs, SII Resolution & Email Alias."
+        },
+        {
+          country: "ecuador",
+          elId: "configContentEcuador",
+          sub: "ecuador_pos",
+          badgeLabel: "⚙️ Ecuador Config",
+          badgeCls: "bg-amber-50 text-amber-800 border-amber-300",
+          title: "Ecuador Basic Configuration: SRI Certificates, POS & Environments",
+          snippet: "Company RUC, SRI electronic signature (.p12), SRI Test vs Production mode, and POS SRI payment methods."
+        },
+        {
+          country: "brazil",
+          elId: "configContentBrazil",
+          sub: "brazil_avalara",
+          badgeLabel: "🎫 Avalara Ticket",
+          badgeCls: "bg-green-50 text-green-800 border-green-300",
+          title: "Brazil: Avalara Ticket Creation Template & Escalation Guide",
+          snippet: "CNPJ, ID da API (developer mode), Tetra_BSA, Ambiente (Produção/Sandbox), NF-e/NFC-e/NFS-e, Prefeitura, interactive template & screenshot attachments."
+        },
+        {
+          country: "argentina",
+          elId: "configContentArgentina",
+          sub: "arg_config",
+          badgeLabel: "⚙️ Argentina Config",
+          badgeCls: "bg-sky-50 text-sky-800 border-sky-200",
+          title: "Argentina Basic Configuration: Certificates, Test Connections & AFIP/ARCA",
+          snippet: "Certificate & private key upload, Test Connections preview, WSFE / WSFEX / WSBFE / WSCDC services, and client guide link."
+        }
+      ];
+      configEntries.forEach(cfg => {
+        const el = document.getElementById(cfg.elId);
+        const domText = el ? el.textContent : "";
+        const cName = (DASH_COUNTRY_META[cfg.country] || {}).name || cfg.country;
+        catalog.push({
+          kind: "config",
+          country: cfg.country,
+          badgeLabel: cfg.badgeLabel,
+          badgeCls: cfg.badgeCls,
+          title: cfg.title,
+          snippet: cfg.snippet,
+          titleNorm: normalizeDashSearchText(cfg.title),
+          searchNorm: normalizeDashSearchText(`${cName} basic configuration ${cfg.title} ${cfg.snippet} ${domText}`),
+          action: { type: "config", country: cfg.country, sub: cfg.sub, elId: cfg.elId }
+        });
+      });
+
+      // Individual Argentina Web Services (wsfe, wsfex, wsbfe, wscdc)
+      if (typeof ARGENTINA_SERVICES_DATA !== "undefined") {
+        Object.entries(ARGENTINA_SERVICES_DATA).forEach(([svcKey, svc]) => {
+          catalog.push({
+            kind: "config",
+            country: "argentina",
+            badgeLabel: `🧾 ARCA ${svc.code}`,
+            badgeCls: "bg-sky-50 text-sky-800 border-sky-200",
+            title: `Argentina Web Service: ${svc.code} — ${svc.title}`,
+            snippet: svc.desc,
+            titleNorm: normalizeDashSearchText(`${svc.code} ${svc.title} argentina`),
+            searchNorm: normalizeDashSearchText(`argentina afip arca test connections ${svc.code} ${svc.title} ${svc.desc}`),
+            action: { type: "config", country: "argentina", sub: "arg_service", key: svcKey, elId: "argServiceDetailCard" }
+          });
+        });
+      }
+
+      // 5. All Country Cards & Coming Soon Countries
+      const activeCountries = new Set(["mexico", "chile", "ecuador", "argentina", "colombia", "brazil"]);
+      Object.entries(DASH_COUNTRY_META).forEach(([cKey, meta]) => {
+        const cardEl = document.getElementById(`dashboardCard-${cKey}`);
+        const cardText = cardEl ? cardEl.textContent : "";
+        const isActive = activeCountries.has(cKey);
+        catalog.push({
+          kind: "country",
+          country: cKey,
+          badgeLabel: isActive ? "🌍 Open Hub" : "🕒 Coming Soon",
+          badgeCls: isActive ? "bg-emerald-50 text-emerald-700 border-emerald-200" : "bg-amber-50 text-amber-800 border-amber-200",
+          title: `${meta.flag} ${meta.name} ${isActive ? "Knowledge Hub" : "Localization Preview (Coming Soon)"}`,
+          snippet: cardText.replace(/\s+/g, " ").trim().slice(0, 140),
+          titleNorm: normalizeDashSearchText(`${meta.name} ${cKey}`),
+          searchNorm: normalizeDashSearchText(`${meta.name} ${cKey} ${cardText}`),
+          action: { type: "country", country: cKey, isComingSoon: !isActive }
+        });
+      });
+
+      return catalog;
+    }
+
+    function clearDashboardSearch() {
+      const input = document.getElementById("dashboardSearchInput");
+      const clearBtn = document.getElementById("dashboardSearchClearBtn");
+      const resultsEl = document.getElementById("dashboardSearchResults");
+      if (input) input.value = "";
+      if (clearBtn) clearBtn.classList.add("hidden");
+      if (resultsEl) {
+        resultsEl.innerHTML = "";
+        resultsEl.classList.add("hidden");
+      }
+      currentDashboardMatches = [];
+    }
+
+    function handleDashboardSearchKeydown(event) {
+      if (event.key === "Escape") {
+        clearDashboardSearch();
+      } else if (event.key === "Enter" && currentDashboardMatches.length > 0) {
+        event.preventDefault();
+        jumpToDashboardResult(0);
+      }
+    }
+
+    function handleDashboardSearch() {
+      const input = document.getElementById("dashboardSearchInput");
+      const clearBtn = document.getElementById("dashboardSearchClearBtn");
+      const resultsEl = document.getElementById("dashboardSearchResults");
+      if (!input || !resultsEl) return;
+
+      const rawQuery = input.value || "";
+      const normQuery = normalizeDashSearchText(rawQuery);
+      if (clearBtn) clearBtn.classList.toggle("hidden", normQuery.length === 0);
+
+      if (!normQuery) {
+        resultsEl.classList.add("hidden");
+        resultsEl.innerHTML = "";
+        currentDashboardMatches = [];
+        return;
+      }
+
+      const tokens = normQuery.split(" ").filter(Boolean);
+      const catalog = buildDashboardSearchCatalog();
+      const matched = catalog
+        .filter(entry => tokens.every(tok => entry.searchNorm.includes(tok)))
+        .map(entry => {
+          let score = 0;
+          if (entry.titleNorm.includes(normQuery)) score += 60;
+          if (tokens.every(tok => entry.titleNorm.includes(tok))) score += 30;
+          if (entry.kind === "flow" || entry.kind === "error") score += 15;
+          else if (entry.kind === "config") score += 10;
+          else if (entry.kind === "pillar") score += 5;
+          return { entry, score };
+        })
+        .sort((a, b) => b.score - a.score)
+        .map(x => x.entry);
+
+      currentDashboardMatches = matched;
+      const shown = matched.slice(0, 25);
+
+      if (shown.length === 0) {
+        resultsEl.innerHTML = `
+          <div class="p-4 text-center text-xs text-[#6C757D]">
+            No matching cards found for <strong>"${escapeDashHtml(rawQuery)}"</strong> across the LATAM Hub. Try another keyword like <em>Carta Porte</em>, <em>DTE 52</em>, <em>CFDI</em>, <em>Acuse</em>, <em>wsfe</em>, or <em>Avalara</em>.
+          </div>
+        `;
+        resultsEl.classList.remove("hidden");
+        return;
+      }
+
+      const rowsHtml = shown.map((item, idx) => {
+        const meta = DASH_COUNTRY_META[item.country] || { name: item.country, flag: "🌍", pill: "bg-gray-50 text-gray-700 border-gray-200" };
+        return `
+          <button
+            type="button"
+            onclick="jumpToDashboardResult(${idx})"
+            class="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-[#FAF7F9] border-b border-[#F1F3F5] last:border-b-0 transition-colors cursor-pointer group"
+          >
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${meta.pill}">${meta.flag} ${meta.name}</span>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded border ${item.badgeCls}">${item.badgeLabel}</span>
+              </div>
+              <div class="text-xs sm:text-[13px] font-bold text-[#212529] group-hover:text-[#714B67] truncate">${escapeDashHtml(item.title)}</div>
+              ${item.snippet ? `<div class="text-[11px] text-[#6C757D] truncate">${escapeDashHtml(item.snippet)}</div>` : ""}
+            </div>
+            <span class="shrink-0 text-[11px] font-bold text-[#714B67] bg-[#F4EFF2] group-hover:bg-[#714B67] group-hover:text-white px-2.5 py-1 rounded-lg transition-colors">
+              Go →
+            </span>
+          </button>
+        `;
+      }).join("");
+
+      resultsEl.innerHTML = `
+        <div class="px-3.5 py-2 bg-[#FAF7F9] border-b border-[#E9ECEF] flex items-center justify-between text-[11px] text-[#495057]">
+          <span class="font-bold text-[#714B67]">${matched.length} ${matched.length === 1 ? "result" : "results"} found across LATAM Hub${matched.length > 25 ? " (showing top 25)" : ""}</span>
+          <span class="text-[#6C757D] hidden sm:inline">Click any item or press <strong>Enter</strong> to open</span>
+        </div>
+        <div class="max-h-[360px] overflow-y-auto divide-y divide-[#F1F3F5]">
+          ${rowsHtml}
+        </div>
+      `;
+      resultsEl.classList.remove("hidden");
+    }
+
+    function flashScrollTarget(el) {
+      if (!el) return;
+      setTimeout(() => {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.add("ring-4", "ring-[#714B67]/45", "transition-all");
+        setTimeout(() => {
+          el.classList.remove("ring-4", "ring-[#714B67]/45");
+        }, 1800);
+      }, 90);
+    }
+
+    function jumpToDashboardResult(idx) {
+      const item = currentDashboardMatches[idx];
+      if (!item || !item.action) return;
+      const act = item.action;
+
+      if (act.type === "country" && act.isComingSoon) {
+        expandDashboardCountry(act.country);
+        flashScrollTarget(document.getElementById(`dashboardCard-${act.country}`));
+        return;
+      }
+
+      clearDashboardSearch();
+      setCountry(act.country);
+
+      if (act.type === "country") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      if (act.type === "flow") {
+        state.category = "all";
+        state.showAllCards = true;
+        state.expandedIds.add(act.id);
+        renderFilters();
+        renderCards();
+        flashScrollTarget(document.getElementById(`card-${act.id}`));
+        return;
+      }
+
+      if (act.type === "mx_error") {
+        const drawer = document.getElementById("mxErrorsDrawer");
+        if (drawer && !drawer.classList.contains("open")) {
+          toggleMxErrorsDrawer();
+        }
+        const errSearchInput = document.getElementById("mxErrorsSearchInput");
+        if (errSearchInput) errSearchInput.value = "";
+        mxErrorState.expandedIds.add(act.id);
+        renderMxCommonErrors();
+        flashScrollTarget(document.getElementById(`mx-err-card-panel-${act.id}`) || document.getElementById("mxErrorsPanelContainer"));
+        return;
+      }
+
+      if (act.type === "pillar") {
+        selectPillar(act.key, true);
+        flashScrollTarget(document.getElementById("pillarBannerContainer"));
+        return;
+      }
+
+      if (act.type === "config") {
+        const configDrawer = document.getElementById("configDrawer");
+        if (act.sub === "brazil_avalara") {
+          openBrazilConfigGuide();
+          flashScrollTarget(document.getElementById("configContentBrazil") || document.getElementById("configPanelContainer"));
+          return;
+        }
+        if (configDrawer && !configDrawer.classList.contains("open")) {
+          toggleConfigDrawer();
+        }
+        if (act.sub === "invoicing") {
+          const invDrawer = document.getElementById("invoicingDrawer");
+          if (invDrawer && !invDrawer.classList.contains("open")) toggleInvoicingConfig();
+        } else if (act.sub === "payroll") {
+          const payDrawer = document.getElementById("payrollDrawer");
+          if (payDrawer && !payDrawer.classList.contains("open")) togglePayrollConfig();
+        } else if (act.sub === "chile_invoicing") {
+          const clDrawer = document.getElementById("chileInvoicingDrawer");
+          if (clDrawer && !clDrawer.classList.contains("open")) toggleChileInvoicingConfig();
+        } else if (act.sub === "ecuador_pos") {
+          const ecDrawer = document.getElementById("ecuadorPosDrawer");
+          if (ecDrawer && !ecDrawer.classList.contains("open")) toggleEcuadorPosConfig();
+        } else if (act.sub === "arg_service" && act.key) {
+          if (activeArgentinaService !== act.key) toggleArgentinaService(act.key, null);
+        }
+        flashScrollTarget(document.getElementById(act.elId) || document.getElementById("configPanelContainer"));
+      }
+    }
+
     // General aliases for compatibility
     const showScreenshotHover = showStep1Screenshot;
     const hideScreenshotHover = hideStep1Screenshot;
@@ -17596,7 +18058,7 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       }
 
       return `
-        <div class="col-span-full bg-white border-2 border-amber-300/90 rounded-2xl shadow-xs overflow-hidden transition-all">
+        <div id="mx-err-card-${context}-${err.id}" class="col-span-full bg-white border-2 border-amber-300/90 rounded-2xl shadow-xs overflow-hidden transition-all">
           <!-- Expanded Header (Title revealed only when expanded) -->
           <div
             onclick="toggleMxErrorItem('${err.id}', '${context}')"
