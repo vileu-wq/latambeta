@@ -2055,7 +2055,7 @@
                             <div class="text-xs text-[#343A40] leading-snug flex-1 min-w-0">
                               <div class="flex items-center justify-between gap-2 flex-wrap sm:flex-nowrap">
                                 <div class="flex items-center gap-1.5 min-w-0">
-                                  <span class="font-semibold text-[#212529] truncate">Configure Contact Profiles: Giro &amp; <span class="underline decoration-dotted decoration-[#0039A6] text-[#0039A6] cursor-help hover:text-blue-800 transition-colors inline-flex items-center gap-0.5" onmouseenter="showChileDteEmailScreenshot(this)" onmouseleave="hideChileDteEmailScreenshot()" onclick="openChileDteEmailLightbox()" title="Hover to preview DTE Email screenshot • Click to enlarge"><span>DTE Email</span><span class="text-[9px] font-mono text-[#0039A6] bg-blue-50 px-1 rounded border border-blue-200">📸</span></span></span>
+                                  <span class="font-semibold text-[#212529] truncate">Configure Contact Profiles: Taxpayer Type, Giro &amp; <span class="underline decoration-dotted decoration-[#0039A6] text-[#0039A6] cursor-help hover:text-blue-800 transition-colors inline-flex items-center gap-0.5" onmouseenter="showChileDteEmailScreenshot(this)" onmouseleave="hideChileDteEmailScreenshot()" onclick="openChileDteEmailLightbox()" title="Hover to preview DTE Email screenshot • Click to enlarge"><span>DTE Email</span><span class="text-[9px] font-mono text-[#0039A6] bg-blue-50 px-1 rounded border border-blue-200">📸</span></span></span>
                                   <span class="text-[9px] font-bold uppercase tracking-wider bg-[#0039A6]/15 text-[#0039A6] border border-[#0039A6]/30 px-1.5 py-0.5 rounded-full shrink-0">Chile Specific 🇨🇱</span>
                                 </div>
 
@@ -2101,11 +2101,11 @@
                                       <div>
                                         <strong class="text-[#38BDF8] block">👤 Contact Profile Requirement:</strong>
                                         <p class="text-slate-300 leading-snug text-[10px]">
-                                          In Contacts (Clientes), each partner must have their <strong>RUT</strong>, official <strong>Giro</strong>, and a configured <span class="underline decoration-dotted decoration-[#38BDF8] text-[#38BDF8] cursor-help hover:text-white transition-colors inline-flex items-center gap-0.5" onmouseenter="showChileDteEmailScreenshot(this)" onmouseleave="hideChileDteEmailScreenshot()" onclick="openChileDteEmailLightbox()" title="Hover to preview DTE Email screenshot • Click to enlarge"><span>DTE Email</span> (<code class="text-[#38BDF8] bg-white/10 px-1 rounded">dte_email</code>) 📸</span>.
+                                          In Contacts (Clientes), each partner must have their <strong>Taxpayer Type</strong>, <strong>RUT</strong>, official <strong>Giro</strong>, and a configured <span class="underline decoration-dotted decoration-[#38BDF8] text-[#38BDF8] cursor-help hover:text-white transition-colors inline-flex items-center gap-0.5" onmouseenter="showChileDteEmailScreenshot(this)" onmouseleave="hideChileDteEmailScreenshot()" onclick="openChileDteEmailLightbox()" title="Hover to preview DTE Email screenshot • Click to enlarge"><span>DTE Email</span> (<code class="text-[#38BDF8] bg-white/10 px-1 rounded">dte_email</code>) 📸</span>.
                                         </p>
                                       </div>
                                       <div class="bg-amber-400/20 border border-amber-300/30 rounded p-1.5 text-[10px] text-amber-200 leading-snug">
-                                        ⚠️ <strong>Crucial Rule:</strong> The contact's DTE email is required for B2B electronic document dispatch and automated SII acknowledgment exchange.
+                                        ⚠️ <strong>DTE Email Info:</strong> This is the email registered with the client's tax portal (meaning they are registered in their tax portal, so it is normal for the company to ask them for it). Required for B2B DTE exchange &amp; SII acknowledgments.
                                       </div>
                                       <div class="pt-1 border-t border-white/10 flex justify-end">
                                         <a
@@ -2122,24 +2122,45 @@
                                   </div>
                                 </div>
                               </div>
-                              <span class="block text-[11px] text-[#6C757D] mt-0.5">In <em>Contacts (Clientes)</em>, each partner record must have their <strong>RUT</strong>, official <strong>Giro</strong> (activity description), and configured <span class="underline decoration-dotted decoration-[#0039A6] text-[#0039A6] font-semibold cursor-help hover:text-blue-800 transition-colors inline-flex items-center gap-0.5" onmouseenter="showChileDteEmailScreenshot(this)" onmouseleave="hideChileDteEmailScreenshot()" onclick="openChileDteEmailLightbox()" title="Hover to preview DTE Email screenshot • Click to enlarge"><span>DTE Email</span> (<code class="font-mono text-[10px] bg-blue-50 text-[#0039A6] px-1 py-0.5 rounded font-bold">dte_email</code>) 📸</span> to receive electronic documents.</span>
+                              <span class="block text-[11px] text-[#6C757D] mt-0.5">In <em>Contacts (Clientes)</em>, each partner record must have their <strong>Taxpayer Type</strong>, <strong>RUT</strong>, official <strong>Giro</strong> (activity description), and configured <span class="underline decoration-dotted decoration-[#0039A6] text-[#0039A6] font-semibold cursor-help hover:text-blue-800 transition-colors inline-flex items-center gap-0.5" onmouseenter="showChileDteEmailScreenshot(this)" onmouseleave="hideChileDteEmailScreenshot()" onclick="openChileDteEmailLightbox()" title="Hover to preview DTE Email screenshot • Click to enlarge"><span>DTE Email</span> (<code class="font-mono text-[10px] bg-blue-50 text-[#0039A6] px-1 py-0.5 rounded font-bold">dte_email</code>) 📸</span> to receive electronic documents. <span class="text-[#0039A6] font-medium">(<strong>DTE Email:</strong> this is the email registered with their SII tax portal, confirming they are registered there &mdash; it is normal for the company to ask the client for it.)</span></span>
                             </div>
                           </li>
 
-                          <!-- Step 4: Digital Certificate -->
+                          <!-- Step 4: Sales Journal (Online vs Manual & Use Documents) -->
+                          <li class="flex items-start gap-2 bg-[#F0FDFB] p-2.5 sm:p-3 rounded-lg border-2 border-[#00A09D]/60 shadow-2xs">
+                            <span class="flex items-center justify-center w-5 h-5 rounded-full bg-[#008481] text-white text-[10px] font-bold shrink-0 mt-0.5">4</span>
+                            <div class="text-xs text-[#004D4B] leading-snug flex-1 min-w-0">
+                              <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="font-bold text-[#004D4B]">Sales Journal: Confirm Whether Invoices Are Sent from Odoo or Manually</span>
+                                <span class="text-[9.5px] font-mono font-bold px-1.5 py-0.5 rounded bg-white text-[#008481] border border-[#00A09D]/40 shrink-0">Key Check · Sent from Odoo?</span>
+                              </div>
+                              <span class="block text-[11px] text-[#00605e] mt-1">In the <strong>Sales</strong> journal (<em>Accounting ‣ Configuration ‣ Journals</em>), if <strong>Point Of Sale Type</strong> is set to <span class="underline decoration-dotted decoration-[#008481] text-[#008481] font-bold cursor-help hover:text-[#004D4B] inline-flex items-center gap-0.5" onmouseenter="showChileSalesJournalScreenshot(this)" onmouseleave="hideChileSalesJournalScreenshot()" title="Hover to view Sales Journal screenshot">Online 📸</span>, Odoo will send all documents to the SII. If set to <strong>Manual</strong>, the client will upload their documents manually outside of Odoo. The tickbox for <strong>Use Documents?</strong> must also be ticked.</span>
+                            </div>
+                          </li>
+
+                          <!-- Step 5: Digital Certificate -->
                           <li class="flex items-start gap-2 bg-white p-2.5 rounded-lg border border-[#0039A6]/20 shadow-2xs">
-                            <span class="flex items-center justify-center w-5 h-5 rounded-full bg-[#0039A6] text-white text-[10px] font-bold shrink-0 mt-0.5">4</span>
+                            <span class="flex items-center justify-center w-5 h-5 rounded-full bg-[#0039A6] text-white text-[10px] font-bold shrink-0 mt-0.5">5</span>
                             <div class="text-xs text-[#343A40] leading-snug">
                               <span class="font-semibold text-[#212529]">Upload Digital Certificate (<code class="font-mono text-[10px]">.pfx</code> / <code class="font-mono text-[10px]">.p12</code>)</span>
                               <span class="block text-[11px] text-[#6C757D] mt-0.5">In Accounting &rarr; Configuration &rarr; Settings &rarr; Chile Localization, upload the authorized taxpayer's personal certificate and enter the password. This digitally signs every XML envelope (<em>EnvioDTE</em>).</span>
                             </div>
                           </li>
 
-                          <!-- Step 5: 3 Types of SII Web Services Environments (Expandable) -->
+                          <!-- Step 6: Load Demo CAF Information / Configure CAFs -->
+                          <li class="flex items-start gap-2 bg-white p-2.5 rounded-lg border border-[#0039A6]/20 shadow-2xs">
+                            <span class="flex items-center justify-center w-5 h-5 rounded-full bg-[#0039A6] text-white text-[10px] font-bold shrink-0 mt-0.5">6</span>
+                            <div class="text-xs text-[#343A40] leading-snug flex-1 min-w-0">
+                              <span class="font-semibold text-[#212529]">Load Demo CAF Information (Testing) / Upload CAFs</span>
+                              <span class="block text-[11px] text-[#6C757D] mt-0.5">In test environments on <strong>Odoo v20</strong>, default test CAFs are built-in automatically (no generation required). On <strong>Odoo 19.4 and earlier</strong>, go to <em>Accounting ‣ Configuration ‣ Type of document</em>, open the document type (e.g. <code class="font-mono text-[10px] bg-blue-50 text-[#0039A6] px-1 py-0.5 rounded font-bold">(33) Electronic Invoice</code>), and click <span class="underline decoration-dotted decoration-[#0039A6] text-[#0039A6] font-bold cursor-pointer hover:text-blue-800 inline-flex items-center gap-0.5" onmouseenter="showChileStep2Screenshot(this)" onmouseleave="hideChileStep2Screenshot()" onclick="openChileStep2Lightbox(); event.stopPropagation()" title="Hover to preview Create Demo CAF File • Click to enlarge"><strong>'Create Demo CAF File'</strong> 📸</span> <em>(available only when no CAFs exist)</em>.</span>
+                            </div>
+                          </li>
+
+                          <!-- Step 7: 3 Types of SII Web Services Environments (Expandable) -->
                           <li class="bg-[#F9FBFF] p-3 sm:p-3.5 rounded-xl border-2 border-[#0039A6]/30 shadow-2xs">
                             <div class="flex items-start justify-between gap-2.5 cursor-pointer select-none" onclick="toggleSiiConnectionModes()">
                               <div class="flex items-start gap-2.5">
-                                <span class="flex items-center justify-center w-5 h-5 rounded-full bg-[#0039A6] text-white text-[10px] font-bold shrink-0 mt-0.5">5</span>
+                                <span class="flex items-center justify-center w-5 h-5 rounded-full bg-[#0039A6] text-white text-[10px] font-bold shrink-0 mt-0.5">7</span>
                                 <div>
                                   <div class="flex items-center gap-2 flex-wrap">
                                     <span class="font-bold text-[#0039A6] text-xs sm:text-sm">Select the SII Web Services Environment</span>
@@ -2148,7 +2169,7 @@
                                       <span>🔄</span> TEST ➔ DEMO Flow Testing
                                     </span>
                                   </div>
-                                  <span class="block text-[11px] text-[#6C757D] mt-0.5">In <em>Accounting ‣ Configuration ‣ Settings ‣ Chile Localization</em> under <strong>Electronic invoice data</strong>. You can freely change from <strong>TEST mode back to DEMO mode</strong> at any time to test flows without external SII dependencies.</span>
+                                  <span class="block text-[11px] text-[#6C757D] mt-0.5">In <em>Accounting ‣ Configuration ‣ Settings ‣ Chile Localization</em> under <strong>Electronic invoice data</strong>. You can freely change from <strong>TEST mode back to DEMO mode</strong> at any time to test flows without external SII dependencies. Client must also fill in <span class="underline decoration-dotted decoration-[#0039A6] text-[#0039A6] font-bold cursor-help hover:text-blue-800 inline-flex items-center gap-0.5" onmouseenter="showChileSiiLocalizationFieldsScreenshot(this)" onmouseleave="hideChileSiiLocalizationFieldsScreenshot()" onclick="event.stopPropagation()" title="Hover to view required Chilean Localization fields">Email Alias, SII Resolution Nº, SII Resolution Date &amp; SII Office 📸</span>.</span>
                                 </div>
                               </div>
                               <div class="flex items-center gap-1.5 text-[11px] font-semibold text-[#0039A6] bg-white hover:bg-[#F0F5FF] border border-[#0039A6]/30 px-2.5 py-1 rounded-lg transition-colors shadow-2xs shrink-0">
@@ -2212,53 +2233,8 @@
                                       <span>You can change from <strong>TEST mode back to DEMO mode</strong> at any stage of testing. This lets you simulate and validate complete business flows (invoices, delivery guides, credit notes, and payments) without needing test certificates, active SII CAFs, or an active connection to the tax authority.</span>
                                     </div>
                                   </div>
-
-                                  <!-- Special Dedicated Notice: Changing from TEST mode back to DEMO mode to test flows -->
-                                  <div class="p-3 rounded-xl bg-[#EFF6FF] border-2 border-[#0039A6]/35 shadow-2xs space-y-2 mt-2.5">
-                                    <div class="flex items-center justify-between flex-wrap gap-2 pb-1.5 border-b border-[#0039A6]/15">
-                                      <div class="flex items-center gap-2 font-bold text-[#0039A6] text-xs">
-                                        <span class="p-1 rounded-md bg-[#0039A6] text-white text-[11px] leading-none">🔄</span>
-                                        <span>Flow Testing: Changing from TEST Mode back to DEMO Mode</span>
-                                      </div>
-                                      <span class="text-[9.5px] font-mono font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded border border-amber-300 shadow-2xs">
-                                        TEST ➔ DEMO Mode
-                                      </span>
-                                    </div>
-                                    <p class="text-[11px] text-[#1E3A8A] leading-relaxed">
-                                      In Odoo Chile localization, when working in a test database or sandbox, <strong>you can change from TEST mode back to DEMO mode at any time to test complete business flows</strong>:
-                                    </p>
-                                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-0.5">
-                                      <div class="bg-white/90 p-2.5 rounded-lg border border-[#0039A6]/20 shadow-2xs">
-                                        <span class="text-[10px] font-bold text-[#0039A6] uppercase tracking-wider block">1. Where to Change</span>
-                                        <p class="text-[10.5px] text-[#334155] mt-1 leading-snug">
-                                          Go to <em>Accounting ‣ Configuration ‣ Settings ‣ Chile Localization</em>. Under <strong>Electronic invoice data</strong>, switch the environment dropdown back to <strong>SII - Demo Mode</strong> and click <strong>Save</strong>.
-                                        </p>
-                                      </div>
-                                      <div class="bg-white/90 p-2.5 rounded-lg border border-[#0039A6]/20 shadow-2xs">
-                                        <span class="text-[10px] font-bold text-[#0039A6] uppercase tracking-wider block">2. Why Switch to Demo</span>
-                                        <p class="text-[10.5px] text-[#334155] mt-1 leading-snug">
-                                          In <strong>TEST mode</strong>, Odoo sends real XML requests to the SII test server (which requires valid test CAFs &amp; certificates). In <strong>DEMO mode</strong>, external calls are bypassed and DTEs are auto-accepted instantly.
-                                        </p>
-                                      </div>
-                                      <div class="bg-white/90 p-2.5 rounded-lg border border-[#0039A6]/20 shadow-2xs">
-                                        <span class="text-[10px] font-bold text-[#0039A6] uppercase tracking-wider block">3. What You Can Test</span>
-                                        <p class="text-[10.5px] text-[#334155] mt-1 leading-snug">
-                                          Test entire end-to-end flows: customer invoices (DTE 33), boletas (DTE 39), delivery guides (DTE 52), credit notes (DTE 61), PDF printing with TED barcode stamp, and payment reconciliation without blocking.
-                                        </p>
-                                      </div>
-                                    </div>
-                                  </div>
                                 </div>
                               </div>
-                            </div>
-                          </li>
-
-                          <!-- Step 6: Intercambio Email -->
-                          <li class="flex items-start gap-2 bg-white p-2.5 rounded-lg border border-[#0039A6]/20 shadow-2xs">
-                            <span class="flex items-center justify-center w-5 h-5 rounded-full bg-[#0039A6] text-white text-[10px] font-bold shrink-0 mt-0.5">6</span>
-                            <div class="text-xs text-[#343A40] leading-snug">
-                              <span class="font-semibold text-[#212529]">Customer Intercambio Email Server</span>
-                              <span class="block text-[11px] text-[#6C757D] mt-0.5">Configure incoming and outgoing mail server dedicated to B2B DTE exchange (<code class="font-mono text-[10px]">envio_dte@empresa.cl</code>) to dispatch EnvioDTE XML envelopes and receive buyer receipts automatically.</span>
                             </div>
                           </li>
                         </ul>
@@ -4741,6 +4717,227 @@
     </div>
   </div>
 
+  <!-- 📓 Chile Sales Journal (Online vs Manual & Use Documents) Hover Popover 📓 -->
+  <div
+    id="chileSalesJournalPopover"
+    data-popover-width="640"
+    class="fixed z-[95] pointer-events-none transition-all duration-200 opacity-0 scale-95 shadow-2xl rounded-2xl border-2 border-[#0039A6] bg-white p-3 hidden max-w-[660px]"
+    style="filter: drop-shadow(0 20px 25px rgba(0, 57, 166, 0.25));"
+  >
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-blue-100">
+      <div class="flex items-center gap-2">
+        <span class="text-base">📸</span>
+        <div>
+          <span class="font-bold text-xs text-[#002B80] block leading-tight">Sales Journal — Point Of Sale Type (Online) &amp; Use Documents?</span>
+          <span class="text-[10px] text-[#0039A6] block">Accounting ‣ Configuration ‣ Journals ‣ Sales</span>
+        </div>
+      </div>
+      <span class="bg-blue-50 text-[#0039A6] text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-blue-200 shrink-0 whitespace-nowrap">Sales Journal ✓</span>
+    </div>
+
+    <div class="relative rounded-xl overflow-hidden border border-blue-100 bg-white shadow-inner">
+      <img
+        src="assets/odoo_chile_sales_journal_online.png"
+        alt="Odoo Chile Sales Journal - Point Of Sale Type Online and Use Documents Checkbox Highlighted"
+        class="w-full h-auto max-h-[360px] object-contain rounded-lg block"
+      />
+    </div>
+
+    <div class="mt-2 pt-2 border-t border-blue-100 flex items-center justify-between text-[10px] text-[#002B80]">
+      <span class="flex items-center gap-1 font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#0039A6] animate-ping"></span>
+        <span><strong>Online:</strong> Odoo sends to SII &bull; <strong>Manual:</strong> Upload outside Odoo &bull; <strong>Use Documents? ✓</strong></span>
+      </span>
+      <span class="font-semibold text-[#0039A6]">Hover preview</span>
+    </div>
+  </div>
+
+  <!-- 📋 Chile Localization Mandatory Fields (SII Office, Resolution N°/Date, Email Alias) Hover Popover 📋 -->
+  <div
+    id="chileSiiLocalizationFieldsPopover"
+    data-popover-width="640"
+    class="fixed z-[95] pointer-events-none transition-all duration-200 opacity-0 scale-95 shadow-2xl rounded-2xl border-2 border-[#008481] bg-white p-3 hidden max-w-[660px]"
+    style="filter: drop-shadow(0 20px 25px rgba(0, 132, 129, 0.25));"
+  >
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-teal-100">
+      <div class="flex items-center gap-2">
+        <span class="text-base">📸</span>
+        <div>
+          <span class="font-bold text-xs text-[#004D4B] block leading-tight">Chilean Localization — Mandatory Settings Fields</span>
+          <span class="text-[10px] text-[#008481] block">Accounting ‣ Configuration ‣ Settings ‣ Chilean Localization</span>
+        </div>
+      </div>
+      <span class="bg-teal-50 text-[#008481] text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-teal-200 shrink-0 whitespace-nowrap">4 Fields + SII Modes ✓</span>
+    </div>
+
+    <div class="relative rounded-xl overflow-hidden border border-teal-100 bg-white shadow-inner">
+      <img
+        src="assets/odoo_chile_sii_localization_fields.jpg"
+        alt="Odoo Chilean Localization - SII Office, SII Modes, SII Resolution N°, SII Resolution Date, and Email Alias Highlighted"
+        class="w-full h-auto max-h-[380px] object-contain rounded-lg block"
+      />
+    </div>
+
+    <div class="mt-2 pt-2 border-t border-teal-100 flex items-center justify-between text-[10px] text-[#004D4B]">
+      <span class="flex items-center gap-1 font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#008481] animate-ping"></span>
+        <span>Required: <strong>1. SII Office</strong> &bull; <strong>2. SII Resolution Nº</strong> &bull; <strong>3. Resolution Date</strong> &bull; <strong>4. Email Alias</strong></span>
+      </span>
+      <span class="font-semibold text-[#008481]">Hover preview</span>
+    </div>
+  </div>
+
+  <!-- 📬 Chile Incoming DTE Email Workflow Infographic Hover Popover 📬 -->
+  <div
+    id="chileDteEmailWorkflowPopover"
+    data-popover-width="680"
+    class="fixed z-[95] pointer-events-none transition-all duration-200 opacity-0 scale-95 shadow-2xl rounded-2xl border-2 border-[#008481] bg-white p-3 hidden max-w-[700px]"
+    style="filter: drop-shadow(0 20px 25px rgba(0, 132, 129, 0.25));"
+  >
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-teal-100">
+      <div class="flex items-center gap-2">
+        <span class="text-base">📊</span>
+        <div>
+          <span class="font-bold text-xs text-[#004D4B] block leading-tight">Electronic Invoicing Workflow (DTE / SII)</span>
+          <span class="text-[10px] text-[#008481] block">Issuer (Odoo) ↔ Tax Authority (SII) ↔ Receiver (Customer)</span>
+        </div>
+      </div>
+      <span class="bg-teal-50 text-[#008481] text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-teal-200 shrink-0 whitespace-nowrap">DTE Email Workflow ✓</span>
+    </div>
+
+    <div class="relative rounded-xl overflow-hidden border border-teal-100 bg-white shadow-inner">
+      <img
+        src="assets/odoo_chile_dte_email_workflow.jpg"
+        alt="Electronic Invoicing Workflow (DTE / SII) - Issuer, SII, and Receiver Acuse de Recibo Process in Odoo"
+        class="w-full h-auto max-h-[420px] object-contain rounded-lg block"
+      />
+    </div>
+
+    <div class="mt-2 pt-2 border-t border-teal-100 flex items-center justify-between text-[10px] text-[#004D4B]">
+      <span class="flex items-center gap-1 font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#008481] animate-ping"></span>
+        <span>Includes <strong>Steps 7 &amp; 8:</strong> Process Received XML, Acknowledgment of Receipt &amp; Accepted/Rejected</span>
+      </span>
+      <span class="font-semibold text-[#008481]">Hover preview</span>
+    </div>
+  </div>
+
+  <!-- 📸 Chile Incoming DTE Email Step 1 Screenshot Hover Popover 📸 -->
+  <div
+    id="chileDteEmailStep1Popover"
+    data-popover-width="680"
+    class="fixed z-[95] pointer-events-none transition-all duration-200 opacity-0 scale-95 shadow-2xl rounded-2xl border-2 border-[#008481] bg-white p-3 hidden max-w-[700px]"
+    style="filter: drop-shadow(0 20px 25px rgba(0, 132, 129, 0.25));"
+  >
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-teal-100">
+      <div class="flex items-center gap-2">
+        <span class="text-base">📸</span>
+        <div>
+          <span class="font-bold text-xs text-[#004D4B] block leading-tight">Step 1: Configuration ‣ Accounting ‣ Configure DTE Incoming Email</span>
+          <span class="text-[10px] text-[#008481] block">Settings ‣ Accounting ‣ Chilean Localization ‣ Email Box Electronic Invoicing</span>
+        </div>
+      </div>
+      <span class="bg-teal-50 text-[#008481] text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-teal-200 shrink-0 whitespace-nowrap">Step 1 ✓</span>
+    </div>
+
+    <div class="relative rounded-xl overflow-hidden border border-teal-100 bg-white shadow-inner">
+      <img
+        src="assets/odoo_chile_dte_email_step1.jpg"
+        alt="Odoo Settings - Accounting - Configure DTE Incoming Email Highlighted"
+        class="w-full h-auto max-h-[400px] object-contain rounded-lg block"
+      />
+    </div>
+
+    <div class="mt-2 pt-2 border-t border-teal-100 flex items-center justify-between text-[10px] text-[#004D4B]">
+      <span class="flex items-center gap-1 font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#008481] animate-ping"></span>
+        <span><strong>1. Configuration (Settings)</strong> &bull; <strong>2. Accounting</strong> &bull; <strong>3. Configure DTE Incoming Email</strong></span>
+      </span>
+      <span class="font-semibold text-[#008481]">Hover preview</span>
+    </div>
+  </div>
+
+  <!-- 📸 Chile Incoming DTE Email Step 2 Screenshot Hover Popover 📸 -->
+  <div
+    id="chileDteEmailStep2Popover"
+    data-popover-width="680"
+    class="fixed z-[95] pointer-events-none transition-all duration-200 opacity-0 scale-95 shadow-2xl rounded-2xl border-2 border-[#008481] bg-white p-3 hidden max-w-[700px]"
+    style="filter: drop-shadow(0 20px 25px rgba(0, 132, 129, 0.25));"
+  >
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-teal-100">
+      <div class="flex items-center gap-2">
+        <span class="text-base">📸</span>
+        <div>
+          <span class="font-bold text-xs text-[#004D4B] block leading-tight">Step 2: New Incoming Mail Server (DTE Server &amp; SSL/TLS)</span>
+          <span class="text-[10px] text-[#008481] block">Select DTE server &amp; SSL/TLS &bull; Gmail recommended &bull; Match SII 'Mail contacto Empresas'</span>
+        </div>
+      </div>
+      <span class="bg-teal-50 text-[#008481] text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-teal-200 shrink-0 whitespace-nowrap">Step 2 ✓</span>
+    </div>
+
+    <div class="relative rounded-xl overflow-hidden border border-teal-100 bg-white shadow-inner">
+      <img
+        src="assets/odoo_chile_dte_email_step2.png"
+        alt="Odoo Incoming Mail Server - DTE server, SSL/TLS, Gmail OAuth, and Username Matching SII Mail contacto Empresas Highlighted"
+        class="w-full h-auto max-h-[400px] object-contain rounded-lg block"
+      />
+    </div>
+
+    <div class="mt-2 pt-2 border-t border-teal-100 flex items-center justify-between text-[10px] text-[#004D4B]">
+      <span class="flex items-center gap-1 font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#008481] animate-ping"></span>
+        <span>Tick <strong>DTE server</strong> &amp; <strong>SSL/TLS</strong> &bull; Match <strong>Mail contacto Empresas</strong> in SII</span>
+      </span>
+      <span class="font-semibold text-[#008481]">Hover preview</span>
+    </div>
+  </div>
+
+  <!-- 📸 Chile Incoming DTE Email Step 3 Screenshot Hover Popover (Both Screenshots) 📸 -->
+  <div
+    id="chileDteEmailStep3Popover"
+    data-popover-width="680"
+    class="fixed z-[95] pointer-events-none transition-all duration-200 opacity-0 scale-95 shadow-2xl rounded-2xl border-2 border-[#008481] bg-white p-3 hidden max-w-[700px]"
+    style="filter: drop-shadow(0 20px 25px rgba(0, 132, 129, 0.25));"
+  >
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-teal-100">
+      <div class="flex items-center gap-2">
+        <span class="text-base">📸</span>
+        <div>
+          <span class="font-bold text-xs text-[#004D4B] block leading-tight">Step 3: Vendor Bill ‣ Accept Document &amp; Generated XML</span>
+          <span class="text-[10px] text-[#008481] block">Click 'Accept Document' ‣ Sends Acknowledgment of Receipt &amp; Generates XML</span>
+        </div>
+      </div>
+      <span class="bg-teal-50 text-[#008481] text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-teal-200 shrink-0 whitespace-nowrap">Acuse + XML ✓</span>
+    </div>
+
+    <div class="space-y-2">
+      <div class="rounded-lg overflow-hidden border border-teal-100 bg-white shadow-inner p-1">
+        <span class="block text-[9.5px] font-mono font-bold text-[#008481] mb-0.5">1. Click 'Accept Document' on the Vendor Bill</span>
+        <img
+          src="assets/odoo_chile_dte_email_step3_accept.png"
+          alt="Odoo Vendor Bill - Accept Document Button Highlighted"
+          class="w-full h-auto max-h-[200px] object-contain rounded mx-auto block"
+        />
+      </div>
+      <div class="rounded-lg overflow-hidden border border-teal-100 bg-white shadow-inner p-1">
+        <span class="block text-[9.5px] font-mono font-bold text-[#008481] mb-0.5">2. Acknowledgment Email Sent &amp; Generated XML (RespuestaDTE)</span>
+        <img
+          src="assets/odoo_chile_dte_email_step3_xml.png"
+          alt="Odoo Vendor Bill - DTE Accept status Accepted, Acknowledgment Email, and Generated XML Highlighted"
+          class="w-full h-auto max-h-[200px] object-contain rounded mx-auto block"
+        />
+      </div>
+    </div>
+
+    <div class="mt-2 pt-2 border-t border-teal-100 flex items-center justify-between text-[10px] text-[#004D4B]">
+      <span class="flex items-center gap-1 font-medium">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#008481] animate-ping"></span>
+        <span>Sends acknowledgment of receipt email &amp; attaches <code>DTE_accepted_...xml</code></span>
+      </span>
+      <span class="font-semibold text-[#008481]">Hover preview</span>
+    </div>
+  </div>
+
   <!-- 🔍 Chile DTE 52 Interactive 3-Tab Lightbox Modal 🔍 -->
   <div
     id="chileDte52LightboxModal"
@@ -6890,11 +7087,11 @@
       },
       intercambio: {
         icon: "📬",
-        title: "Intercambio B2B & 8-Day Rule",
-        badge: "Commercial Acceptance",
-        what: "<span class=\"block\">When you confirm a B2B invoice, Odoo automatically emails the signed XML to the buyer's official <strong>SII exchange email</strong>.</span><span class=\"block mt-1.5\">This lets both companies track commercial approval directly.</span>",
-        whyLabel: "How buyer approval works in Chile:",
-        why: "<span class=\"block\">• Buyers have <strong>8 calendar days</strong> to accept or dispute an invoice.</span><span class=\"block mt-1.5\">• If they don't respond in 8 days, it is automatically accepted by law (<strong>Tacit Acceptance</strong>) and becomes legally payable.</span>"
+        title: "Intercambio B2B & 8-Day Rule (Acuse de Recibo)",
+        badge: "Acuse de Recibo (Acknowledgment of Receipt)",
+        what: "<span class=\"block\">When you confirm a B2B invoice, Odoo automatically emails the signed XML to the buyer's official <strong>SII exchange email</strong>.</span><span class=\"block mt-1.5\">This lets both companies track commercial approval and the <strong>Acuse de Recibo (acknowledgment of receipt)</strong> directly.</span>",
+        whyLabel: "How Acuse de Recibo & the 8-day rule work in Chile:",
+        why: "<span class=\"block\">• The 8-day window refers to the <strong>Acuse de Recibo (acknowledgment of receipt)</strong>: buyers have <strong>8 calendar days</strong> to accept, acknowledge receipt, or dispute an invoice.</span><span class=\"block mt-1.5\">• If they don't respond within 8 days, it receives automatic <strong>Acuse de Recibo / Tacit Acceptance</strong> by law and becomes legally payable.</span>"
       },
       cruzados: {
         icon: "🔗",
@@ -7752,6 +7949,30 @@
         videoDisclaimer: "Note on this video: The video is quite old; however, the flow from the Sales Order is more or less the same. The differences are the new fields shown in the flow above (Delivery Guide Number, Confirm, Departure Date, and Arrival Date).",
         docsUrl: "https://www.odoo.com/documentation/18.0/es_419/applications/finance/fiscal_localizations/chile.html?highlight=dte#delivery-guide",
         forumUrl: "https://www.odoo.com/es/forum/ayuda-1?search=Guia+de+despacho+l10n_cl&order=name+asc&filters=all&sorting=last_activity_date+desc"
+      },
+      {
+        id: "cl-config-dte-incoming-email",
+        country: "chile",
+        category: "flow",
+        title: "Incoming DTE Email Server (Acuse de Recibo / Acknowledgment of Receipt)",
+        module: "l10n_cl_edi (DTE Email Server)",
+        flowType: "B2B DTE Exchange",
+        scope: "Vendor Bills & Acuse de Recibo",
+        versionNotice: "Available in Odoo v17.0, v18.0 and above",
+        tldr: "Allows Odoo to automatically receive supplier DTE XML documents via email to create vendor bills, and handle B2B acknowledgment of receipt (Acuse de Recibo) along with Accepted/Rejected commercial responses.",
+        steps: [
+          "<strong>1. Configure DTE Incoming Email:</strong> Go to <em>Configuration ‣ Accounting ‣ Configure DTE Incoming Email</em> (<span class=\"underline decoration-dotted decoration-[#008481] text-[#008481] font-bold cursor-help hover:text-[#004D4B] inline-flex items-center gap-0.5\" onmouseenter=\"showChileDteEmailStep1Screenshot(this)\" onmouseleave=\"hideChileDteEmailStep1Screenshot()\" onclick=\"event.stopPropagation()\" title=\"Hover to preview Settings ‣ Accounting ‣ Configure DTE Incoming Email screenshot\"><strong>View Screenshot</strong> 📸</span>).",
+          "<strong>2. Incoming Email Server Setup:</strong> In the new incoming email server, select <strong>DTE server</strong> and <strong>SSL/TLS</strong> (<span class=\"underline decoration-dotted decoration-[#008481] text-[#008481] font-bold cursor-help hover:text-[#004D4B] inline-flex items-center gap-0.5\" onmouseenter=\"showChileDteEmailStep2Screenshot(this)\" onmouseleave=\"hideChileDteEmailStep2Screenshot()\" onclick=\"event.stopPropagation()\" title=\"Hover to preview Incoming Mail Server fields screenshot\"><strong>View Screenshot</strong> 📸</span>). We recommend using <strong>Gmail</strong>, though you can choose whichever server you prefer. <em>(⚠️ Note: The email used here must be the same one registered in the SII portal under <strong>'Mail contacto Empresas'</strong>.)</em>",
+          "<strong>3. Accept Document on Vendor Bill:</strong> Once configured, in a vendor bill you will see a button that says <span class=\"underline decoration-dotted decoration-[#008481] text-[#008481] font-bold cursor-help hover:text-[#004D4B] inline-flex items-center gap-0.5\" onmouseenter=\"showChileDteEmailStep3Screenshot(this)\" onmouseleave=\"hideChileDteEmailStep3Screenshot()\" onclick=\"event.stopPropagation()\" title=\"Hover to preview Accept Document &amp; Generated XML screenshots\"><strong>'Accept Document'</strong> 📸</span>. Clicking it sends the acknowledgment of receipt and generates the XML."
+        ],
+        singleFlowOnly: true,
+        flowVideo: "https://www.youtube.com/watch?v=MaLaBv8TjCk&t=180s",
+        flowTimestamp: "3:00",
+        flowVideoText: "Incoming DTE Emails Configuration Flow (Minute 3:00)",
+        flowVideoSubtext: "Starts directly at 3:00 showing the full DTE email & Acuse de Recibo setup flow",
+        videoBadgeLabel: "Incoming DTE Flow",
+        docsUrl: "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/chile.html",
+        forumUrl: "https://www.odoo.com/es/forum/ayuda-1?search=DTE+email+l10n_cl&order=name+asc&filters=all&sorting=last_activity_date+desc"
       }
     ];
 
@@ -9296,7 +9517,7 @@
                 onclick="showAllCountryCards()"
                 class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white border border-[#0039A6]/30 text-[#0039A6] hover:bg-[#F0F5FF] text-xs font-semibold shadow-2xs transition-all cursor-pointer"
               >
-                <span>Browse Chile CAF Card (${CHILE_OFFICIAL_DATA.length})</span>
+                <span>Browse Chile Cards (${CHILE_OFFICIAL_DATA.length})</span>
                 <span>→</span>
               </button>
             </div>
@@ -9657,6 +9878,105 @@
     // RENDER FLOW PIPELINE (5 Stages with Directional Arrows)
     // ────────────────────────────────────────────────
     function renderFlowPipeline(item) {
+      if (item.id === 'cl-config-dte-incoming-email') {
+        return `
+          <div class="space-y-2.5 w-full min-w-0" onmouseleave="hideAllChileStepScreenshots()">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-[#212529] flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#008481]"></span>
+                <span>Configuration Flow (Incoming DTE Email Server):</span>
+              </span>
+              <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-teal-50 text-[#008481] border border-teal-200">3 Ordered Stages</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[1fr,auto,1fr,auto,1fr] items-stretch gap-1.5 sm:gap-2 w-full min-w-0">
+              <!-- Stage 1: Configuration -> Accounting -> Configure DTE Incoming Email -->
+              <div
+                onmouseenter="showChileDteEmailStep1Screenshot(this)"
+                onmouseleave="hideChileDteEmailStep1Screenshot()"
+                class="bg-white border border-[#D8DADD] hover:border-[#008481] hover:bg-teal-50/40 rounded-xl p-2.5 sm:p-3 flex flex-col justify-between shadow-2xs hover:shadow-md hover:ring-2 hover:ring-[#008481]/20 transition-all duration-200 cursor-help group/dtees1 min-w-0"
+                title="Hover to preview Settings ‣ Accounting ‣ Configure DTE Incoming Email screenshot"
+              >
+                <div>
+                  <div class="flex items-center justify-between mb-1.5 gap-1">
+                    <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-gray-100 text-[#6C757D] group-hover/dtees1:bg-[#008481] group-hover/dtees1:text-white transition-colors shrink-0">01</span>
+                    <span class="text-[8.5px] font-mono font-bold px-1.5 py-0.5 rounded bg-teal-50 text-[#008481] border border-teal-200 shrink-0 whitespace-nowrap">📸 Settings</span>
+                  </div>
+                  <h4 class="text-xs font-bold text-[#212529] group-hover/dtees1:text-[#004D4B] transition-colors leading-snug">Configure DTE Incoming Email</h4>
+                  <p class="text-[11px] text-[#6C757D] mt-1 leading-snug">
+                    Go to <strong>Configuration ‣ Accounting ‣ Configure DTE Incoming Email</strong>.
+                  </p>
+                </div>
+                <div class="mt-2 pt-2 border-t border-gray-100 group-hover/dtees1:border-teal-100 flex items-center justify-between gap-1 text-[10px] text-[#008481] font-semibold">
+                  <span class="truncate">Settings ‣ Accounting</span>
+                  <span class="underline shrink-0">Hover 📸</span>
+                </div>
+              </div>
+
+              <!-- Arrow 01 -> 02 -->
+              <div onmouseenter="hideAllChileStepScreenshots()" class="flex items-center justify-center text-[#008481] py-0.5 sm:py-0 shrink-0 select-none">
+                <svg class="w-4 h-4 hidden sm:block stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                <svg class="w-4 h-4 sm:hidden stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 13l-5 5m0 0l-5-5m5 5V6"/></svg>
+              </div>
+
+              <!-- Stage 2: DTE server & SSL/TLS + Gmail & SII Mail contacto Empresas -->
+              <div
+                onmouseenter="showChileDteEmailStep2Screenshot(this)"
+                onmouseleave="hideChileDteEmailStep2Screenshot()"
+                class="bg-white border border-[#D8DADD] hover:border-[#008481] hover:bg-teal-50/40 rounded-xl p-2.5 sm:p-3 flex flex-col justify-between shadow-2xs hover:shadow-md hover:ring-2 hover:ring-[#008481]/20 transition-all duration-200 cursor-help group/dtees2 min-w-0"
+                title="Hover to preview Incoming Mail Server fields screenshot"
+              >
+                <div>
+                  <div class="flex items-center justify-between mb-1.5 gap-1">
+                    <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-gray-100 text-[#6C757D] group-hover/dtees2:bg-[#008481] group-hover/dtees2:text-white transition-colors shrink-0">02</span>
+                    <span class="text-[8.5px] font-mono font-bold px-1.5 py-0.5 rounded bg-teal-50 text-[#008481] border border-teal-200 shrink-0 whitespace-nowrap">📸 Mail Server</span>
+                  </div>
+                  <h4 class="text-xs font-bold text-[#212529] group-hover/dtees2:text-[#004D4B] transition-colors leading-snug">Select DTE Server &amp; SSL/TLS</h4>
+                  <p class="text-[11px] text-[#6C757D] mt-1 leading-snug">
+                    Tick <strong>DTE server</strong> &amp; <strong>SSL/TLS</strong>. <strong>Gmail</strong> is recommended (any server works).
+                  </p>
+                  <div class="mt-1.5 px-1.5 py-1 rounded-md bg-[#FDE68A]/70 border border-[#D98324] text-[#78350F] text-[9.5px] leading-snug">
+                    <strong>⚠️ Same SII Email:</strong> Must match the email registered in SII under <strong>'Mail contacto Empresas'</strong>.
+                  </div>
+                </div>
+                <div class="mt-2 pt-2 border-t border-gray-100 group-hover/dtees2:border-teal-100 flex items-center justify-between gap-1 text-[10px] text-[#008481] font-semibold">
+                  <span class="truncate">Incoming Mail Server</span>
+                  <span class="underline shrink-0">Hover 📸</span>
+                </div>
+              </div>
+
+              <!-- Arrow 02 -> 03 -->
+              <div onmouseenter="hideAllChileStepScreenshots()" class="flex items-center justify-center text-[#008481] py-0.5 sm:py-0 shrink-0 select-none">
+                <svg class="w-4 h-4 hidden sm:block stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                <svg class="w-4 h-4 sm:hidden stroke-[2.5]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 13l-5 5m0 0l-5-5m5 5V6"/></svg>
+              </div>
+
+              <!-- Stage 3: Accept Document on Vendor Bill -> Acknowledgment + XML -->
+              <div
+                onmouseenter="showChileDteEmailStep3Screenshot(this)"
+                onmouseleave="hideChileDteEmailStep3Screenshot()"
+                class="bg-white border-2 border-[#008481] hover:bg-[#E6F6F5]/60 rounded-xl p-2.5 sm:p-3 flex flex-col justify-between shadow-2xs hover:shadow-md hover:ring-2 hover:ring-[#008481]/30 transition-all duration-200 cursor-help group/dtees3 min-w-0"
+                title="Hover to preview Accept Document button, Acknowledgment Email &amp; Generated XML"
+              >
+                <div>
+                  <div class="flex items-center justify-between mb-1.5 gap-1">
+                    <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#008481] text-white shrink-0">03</span>
+                    <span class="text-[8.5px] font-mono font-bold px-1.5 py-0.5 rounded bg-teal-50 text-[#008481] border border-teal-200 shrink-0 whitespace-nowrap">📸 XML + Receipt</span>
+                  </div>
+                  <h4 class="text-xs font-bold text-[#004D4B] transition-colors leading-snug">Accept Document (Vendor Bill)</h4>
+                  <p class="text-[11px] text-[#00605e] mt-1 leading-snug">
+                    Click <strong>'Accept Document'</strong> on the vendor bill to send the acknowledgment of receipt &amp; generate the <strong>XML</strong>.
+                  </p>
+                </div>
+                <div class="mt-2 pt-2 border-t border-teal-100 flex items-center justify-between gap-1 text-[10px] text-[#008481] font-semibold">
+                  <span class="truncate">Acuse + RespuestaDTE</span>
+                  <span class="underline shrink-0">Hover (2) 📸</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
       if (item.id === 'cl-flow-dte52-delivery-guide') {
         return `
           <div class="space-y-2.5 w-full min-w-0" onmouseleave="hideAllChileStepScreenshots()">
@@ -11605,6 +11925,8 @@
           ? "🧩 Mini Card · Export"
           : item.id === 'cl-flow-dte52-delivery-guide'
           ? "🚚 Delivery Guide · DTE 52"
+          : item.id === 'cl-config-dte-incoming-email'
+          ? "📬 DTE Email Setup"
           : item.id === 'cl-config-caf'
           ? "⚙️ CAF Sequence Setup"
           : item.id === 'ec-config-pos-sri'
@@ -11616,6 +11938,8 @@
                 : (isChile ? "📄 SII Setup" : "📄 Certificates / Config");
 
         const categoryTagStyle = item.isMiniCard
+          ? "bg-teal-50 text-[#008481] border-teal-300"
+          : item.id === 'cl-config-dte-incoming-email'
           ? "bg-teal-50 text-[#008481] border-teal-300"
           : (item.id === 'cl-config-caf' || item.id === 'cl-flow-dte52-delivery-guide')
           ? "bg-blue-50 text-[#0039A6] border-blue-200"
@@ -11732,6 +12056,23 @@
                         </span>
                       </div>
                     </div>
+                    ` : item.id === 'cl-config-dte-incoming-email' ? `
+                    <div onmouseenter="showChileDteEmailWorkflowScreenshot(this)" onmouseleave="hideChileDteEmailWorkflowScreenshot()" class="bg-[#E6F6F5]/70 hover:bg-[#E6F6F5] border border-teal-200 hover:border-[#008481]/60 px-3 py-2 rounded-lg flex items-center justify-between gap-2.5 text-xs leading-tight transition-all duration-150 cursor-help shadow-2xs" title="Hover to view Electronic Invoicing Workflow (DTE / SII) infographic">
+                      <div class="flex items-start gap-2 flex-1 min-w-0">
+                        <div class="flex items-center gap-1.5 text-[11px] font-bold text-[#004D4B] shrink-0 pt-0.5">
+                          <svg class="w-3.5 h-3.5 text-[#008481]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                          <span>Definition:</span>
+                        </div>
+                        <p class="text-[11px] text-[#004D4B] flex-1 leading-relaxed underline decoration-dotted decoration-[#008481]/60 underline-offset-2">
+                          ${item.tldr}
+                        </p>
+                      </div>
+                      <div class="shrink-0 flex items-center gap-1">
+                        <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#008481] text-white shadow-2xs whitespace-nowrap">
+                          <span>📸 Workflow</span>
+                        </span>
+                      </div>
+                    </div>
                     ` : `
                     <div class="bg-[#FFF9EE] border border-[#FFE7B8] px-3 py-1.5 rounded-lg flex items-center gap-2 text-xs leading-tight">
                       <div class="flex items-center gap-1.5 text-[11px] font-bold text-[#995200] shrink-0">
@@ -11805,7 +12146,7 @@
                           </div>
                         </div>
                       </div>
-                    ` : (item.id === 'mx-flow-factoring-factoraje' || item.id === 'mx-flow-carta-porte' || item.id === 'mx-flow-carta-porte-export' || item.id === 'cl-flow-dte52-delivery-guide') ? '' : item.id === 'mx-flow-payroll-nomina-cfdi' ? `
+                    ` : (item.id === 'mx-flow-factoring-factoraje' || item.id === 'mx-flow-carta-porte' || item.id === 'mx-flow-carta-porte-export' || item.id === 'cl-flow-dte52-delivery-guide' || item.id === 'cl-config-dte-incoming-email') ? '' : item.id === 'mx-flow-payroll-nomina-cfdi' ? `
                       <div class="relative bg-[#F0FDFB] border-l-4 border-l-[#008481] border border-[#00A09D]/30 p-2.5 sm:px-3 sm:py-2 rounded-lg flex items-start justify-between gap-2.5 text-xs leading-snug shadow-2xs">
                         <div class="flex items-start gap-1.5 flex-1 min-w-0">
                           <svg class="w-3.5 h-3.5 text-[#008481] shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
@@ -12138,7 +12479,7 @@
                 </div>
               </div>
             </div>
-          ` : (item.id === 'mx-flow-factoring-factoraje' || item.id === 'mx-flow-carta-porte' || item.id === 'mx-flow-carta-porte-export' || item.id === 'cl-flow-dte52-delivery-guide') ? '' : item.id === 'mx-flow-payroll-nomina-cfdi' ? `
+          ` : (item.id === 'mx-flow-factoring-factoraje' || item.id === 'mx-flow-carta-porte' || item.id === 'mx-flow-carta-porte-export' || item.id === 'cl-flow-dte52-delivery-guide' || item.id === 'cl-config-dte-incoming-email') ? '' : item.id === 'mx-flow-payroll-nomina-cfdi' ? `
             <div class="relative bg-[#F0FDFB] border-l-4 border-l-[#008481] border border-[#00A09D]/30 p-2.5 sm:px-3 sm:py-2 rounded-lg flex items-start justify-between gap-2.5 text-xs leading-snug shadow-2xs">
               <div class="flex items-start gap-1.5 flex-1 min-w-0">
                 <svg class="w-3.5 h-3.5 text-[#008481] shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
@@ -12846,6 +13187,8 @@
       hidePopover(document.getElementById("chileDte52DocPopover"));
       hidePopover(document.getElementById("chileDte52InternalPopover"));
       hidePopover(document.getElementById("chileDteCodesPopover"));
+      hidePopover(document.getElementById("chileSalesJournalPopover"));
+      hidePopover(document.getElementById("chileSiiLocalizationFieldsPopover"));
       hidePopover(document.getElementById("brazilCnpjScreenshotPopover"));
       hidePopover(document.getElementById("brazilApiIdScreenshotPopover"));
       [1, 2, 3, 4, 5].forEach(num => hidePopover(document.getElementById(`chileStep${num}ScreenshotPopover`)));
@@ -13775,7 +14118,7 @@
         dteEmailPopover.classList.remove("opacity-100", "scale-100");
         dteEmailPopover.classList.add("opacity-0", "scale-95", "hidden");
       }
-      ["chileDte52Step3Popover", "chileDte52Step4Popover", "chileDte52DocPopover", "chileDte52InternalPopover", "chileDteCodesPopover"].forEach(pid => {
+      ["chileDte52Step3Popover", "chileDte52Step4Popover", "chileDte52DocPopover", "chileDte52InternalPopover", "chileDteCodesPopover", "chileSalesJournalPopover", "chileSiiLocalizationFieldsPopover", "chileDteEmailWorkflowPopover", "chileDteEmailStep1Popover", "chileDteEmailStep2Popover", "chileDteEmailStep3Popover"].forEach(pid => {
         const el = document.getElementById(pid);
         if (el) {
           el.style.display = "none";
@@ -16450,6 +16793,150 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
         if (chevron) chevron.classList.add("open");
         if (label) label.textContent = "Collapse";
       }
+    }
+
+    function showChileSalesJournalScreenshot(targetEl) {
+      if (chileStepHoverTimeout) { clearTimeout(chileStepHoverTimeout); chileStepHoverTimeout = null; }
+      if (chileActiveRaf) { cancelAnimationFrame(chileActiveRaf); chileActiveRaf = null; }
+      hideAllStepScreenshots();
+      hideAllChileStepScreenshots();
+      const popover = document.getElementById("chileSalesJournalPopover");
+      if (!popover || !targetEl) return;
+      currentChileHoverStep = "chileSalesJournal";
+      positionMxPosPopover(popover, targetEl);
+    }
+
+    function hideChileSalesJournalScreenshot() {
+      if (chileStepHoverTimeout) { clearTimeout(chileStepHoverTimeout); chileStepHoverTimeout = null; }
+      chileStepHoverTimeout = setTimeout(() => {
+        const el = document.getElementById("chileSalesJournalPopover");
+        if (el) {
+          el.style.display = "none";
+          el.classList.remove("opacity-100", "scale-100");
+          el.classList.add("opacity-0", "scale-95", "hidden");
+        }
+        if (currentChileHoverStep === "chileSalesJournal") currentChileHoverStep = null;
+      }, 70);
+    }
+
+    function showChileSiiLocalizationFieldsScreenshot(targetEl) {
+      if (chileStepHoverTimeout) { clearTimeout(chileStepHoverTimeout); chileStepHoverTimeout = null; }
+      if (chileActiveRaf) { cancelAnimationFrame(chileActiveRaf); chileActiveRaf = null; }
+      hideAllStepScreenshots();
+      hideAllChileStepScreenshots();
+      const popover = document.getElementById("chileSiiLocalizationFieldsPopover");
+      if (!popover || !targetEl) return;
+      currentChileHoverStep = "chileSiiLocalizationFields";
+      positionMxPosPopover(popover, targetEl);
+    }
+
+    function hideChileSiiLocalizationFieldsScreenshot() {
+      if (chileStepHoverTimeout) { clearTimeout(chileStepHoverTimeout); chileStepHoverTimeout = null; }
+      chileStepHoverTimeout = setTimeout(() => {
+        const el = document.getElementById("chileSiiLocalizationFieldsPopover");
+        if (el) {
+          el.style.display = "none";
+          el.classList.remove("opacity-100", "scale-100");
+          el.classList.add("opacity-0", "scale-95", "hidden");
+        }
+        if (currentChileHoverStep === "chileSiiLocalizationFields") currentChileHoverStep = null;
+      }, 70);
+    }
+
+    function showChileDteEmailWorkflowScreenshot(targetEl) {
+      if (chileStepHoverTimeout) { clearTimeout(chileStepHoverTimeout); chileStepHoverTimeout = null; }
+      if (chileActiveRaf) { cancelAnimationFrame(chileActiveRaf); chileActiveRaf = null; }
+      hideAllStepScreenshots();
+      hideAllChileStepScreenshots();
+      const popover = document.getElementById("chileDteEmailWorkflowPopover");
+      if (!popover || !targetEl) return;
+      currentChileHoverStep = "chileDteEmailWorkflow";
+      positionMxPosPopover(popover, targetEl);
+    }
+
+    function hideChileDteEmailWorkflowScreenshot() {
+      if (chileStepHoverTimeout) { clearTimeout(chileStepHoverTimeout); chileStepHoverTimeout = null; }
+      chileStepHoverTimeout = setTimeout(() => {
+        const el = document.getElementById("chileDteEmailWorkflowPopover");
+        if (el) {
+          el.style.display = "none";
+          el.classList.remove("opacity-100", "scale-100");
+          el.classList.add("opacity-0", "scale-95", "hidden");
+        }
+        if (currentChileHoverStep === "chileDteEmailWorkflow") currentChileHoverStep = null;
+      }, 70);
+    }
+
+    function showChileDteEmailStep1Screenshot(targetEl) {
+      if (chileStepHoverTimeout) { clearTimeout(chileStepHoverTimeout); chileStepHoverTimeout = null; }
+      if (chileActiveRaf) { cancelAnimationFrame(chileActiveRaf); chileActiveRaf = null; }
+      hideAllStepScreenshots();
+      hideAllChileStepScreenshots();
+      const popover = document.getElementById("chileDteEmailStep1Popover");
+      if (!popover || !targetEl) return;
+      currentChileHoverStep = "chileDteEmailStep1";
+      positionMxPosPopover(popover, targetEl);
+    }
+
+    function hideChileDteEmailStep1Screenshot() {
+      if (chileStepHoverTimeout) { clearTimeout(chileStepHoverTimeout); chileStepHoverTimeout = null; }
+      chileStepHoverTimeout = setTimeout(() => {
+        const el = document.getElementById("chileDteEmailStep1Popover");
+        if (el) {
+          el.style.display = "none";
+          el.classList.remove("opacity-100", "scale-100");
+          el.classList.add("opacity-0", "scale-95", "hidden");
+        }
+        if (currentChileHoverStep === "chileDteEmailStep1") currentChileHoverStep = null;
+      }, 70);
+    }
+
+    function showChileDteEmailStep2Screenshot(targetEl) {
+      if (chileStepHoverTimeout) { clearTimeout(chileStepHoverTimeout); chileStepHoverTimeout = null; }
+      if (chileActiveRaf) { cancelAnimationFrame(chileActiveRaf); chileActiveRaf = null; }
+      hideAllStepScreenshots();
+      hideAllChileStepScreenshots();
+      const popover = document.getElementById("chileDteEmailStep2Popover");
+      if (!popover || !targetEl) return;
+      currentChileHoverStep = "chileDteEmailStep2";
+      positionMxPosPopover(popover, targetEl);
+    }
+
+    function hideChileDteEmailStep2Screenshot() {
+      if (chileStepHoverTimeout) { clearTimeout(chileStepHoverTimeout); chileStepHoverTimeout = null; }
+      chileStepHoverTimeout = setTimeout(() => {
+        const el = document.getElementById("chileDteEmailStep2Popover");
+        if (el) {
+          el.style.display = "none";
+          el.classList.remove("opacity-100", "scale-100");
+          el.classList.add("opacity-0", "scale-95", "hidden");
+        }
+        if (currentChileHoverStep === "chileDteEmailStep2") currentChileHoverStep = null;
+      }, 70);
+    }
+
+    function showChileDteEmailStep3Screenshot(targetEl) {
+      if (chileStepHoverTimeout) { clearTimeout(chileStepHoverTimeout); chileStepHoverTimeout = null; }
+      if (chileActiveRaf) { cancelAnimationFrame(chileActiveRaf); chileActiveRaf = null; }
+      hideAllStepScreenshots();
+      hideAllChileStepScreenshots();
+      const popover = document.getElementById("chileDteEmailStep3Popover");
+      if (!popover || !targetEl) return;
+      currentChileHoverStep = "chileDteEmailStep3";
+      positionMxPosPopover(popover, targetEl);
+    }
+
+    function hideChileDteEmailStep3Screenshot() {
+      if (chileStepHoverTimeout) { clearTimeout(chileStepHoverTimeout); chileStepHoverTimeout = null; }
+      chileStepHoverTimeout = setTimeout(() => {
+        const el = document.getElementById("chileDteEmailStep3Popover");
+        if (el) {
+          el.style.display = "none";
+          el.classList.remove("opacity-100", "scale-100");
+          el.classList.add("opacity-0", "scale-95", "hidden");
+        }
+        if (currentChileHoverStep === "chileDteEmailStep3") currentChileHoverStep = null;
+      }, 70);
     }
 
     function setChileDte52View(tab) {
