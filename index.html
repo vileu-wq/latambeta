@@ -157,6 +157,27 @@
     .caf-error-notice {
       transition: background-color 0.2s ease, border-color 0.2s ease;
     }
+    /* Cute Animated LATAM Hub Guide Mascot (Lumi) */
+    @keyframes lumiFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes lumiWave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-18deg); }
+      50% { transform: rotate(10deg); }
+      75% { transform: rotate(-14deg); }
+    }
+    @keyframes lumiBlink {
+      0%, 46%, 50%, 96%, 100% { transform: scaleY(1); }
+      48%, 98% { transform: scaleY(0.1); }
+    }
+    @keyframes lumiPopIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .lumi-float { animation: lumiFloat 3s ease-in-out infinite; }
+    .lumi-pop-in { animation: lumiPopIn 0.2s ease-out forwards; }
   </style>
 </head>
 <body class="bg-[#F8F9FA] text-[#212529] antialiased min-h-screen flex flex-col selection:bg-[#714B67] selection:text-white">
@@ -458,33 +479,117 @@
           Select Localization Country
         </h1>
 
-        <!-- Global Dashboard Search Bar (Across All Countries, Cards, Errors & Configs) -->
-        <div class="max-w-2xl mx-auto pt-2 text-left">
-          <div class="relative flex items-center">
-            <svg class="w-4 h-4 text-[#714B67] absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-            </svg>
-            <input
-              type="text"
-              id="dashboardSearchInput"
-              oninput="handleDashboardSearch()"
-              onkeydown="handleDashboardSearchKeydown(event)"
-              placeholder="Search any keyword across all hubs (e.g., Carta Porte, DTE 52, Acuse de Recibo, CFDI40171, Avalara, wsfe, CNPJ)..."
-              autocomplete="off"
-              class="w-full pl-10 pr-20 py-2.5 text-xs sm:text-sm bg-[#F8F9FA] focus:bg-white border-2 border-[#714B67]/25 focus:border-[#714B67] rounded-xl text-[#212529] placeholder:text-[#6C757D]/80 outline-none shadow-2xs transition-all"
-            />
+        <!-- Boxless Capybara Companion on Left + Main Dashboard Search Bar -->
+        <div class="max-w-3xl mx-auto pt-2 text-left">
+          <div class="flex items-center gap-2">
+            <!-- Boxless Animated Capybara Companion on Left of Search Bar (Periodic Eating Loop) -->
             <button
+              id="dashboardGuideToggleBtn"
               type="button"
-              id="dashboardSearchClearBtn"
-              onclick="clearDashboardSearch()"
-              class="hidden absolute right-2.5 px-2 py-0.5 rounded-md bg-gray-200/80 hover:bg-gray-300 text-[#495057] text-[11px] font-semibold transition-colors cursor-pointer"
-              title="Clear search (Esc)"
+              onclick="toggleLatamGuide()"
+              class="relative p-0 bg-transparent border-0 shadow-none cursor-pointer shrink-0 flex items-center justify-center group focus:outline-none select-none"
+              title="Click Capi to open Hub Guide instructions (click again to close)"
+              aria-pressed="false"
+              aria-label="Open Hub Guide with Capi"
             >
-              Clear ✕
+              <div class="relative w-16 h-16 flex items-center justify-center">
+                <img
+                  id="dashboardCapiImg"
+                  src="assets/odoo_latam_capy_guide.gif"
+                  alt="Capi Hub Companion"
+                  class="w-16 h-16 object-contain drop-shadow-xs group-hover:scale-105 transition-transform shrink-0"
+                />
+              </div>
             </button>
+
+            <div
+              id="dashboardSearchShell"
+              class="relative flex-1 flex items-center min-w-0 rounded-xl bg-[#F8F9FA] focus-within:bg-white border-2 border-[#714B67]/25 focus-within:border-[#714B67] shadow-2xs transition-all overflow-hidden"
+            >
+              <svg id="dashboardSearchMagIcon" class="w-4 h-4 text-[#714B67] ml-2.5 shrink-0 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+              <input
+                type="text"
+                id="dashboardSearchInput"
+                oninput="handleDashboardSearch()"
+                onkeydown="handleDashboardSearchKeydown(event)"
+                placeholder="Search any keyword across all hubs (e.g., Carta Porte, DTE 52, Acuse de Recibo, CFDI40171, CNPJ)..."
+                autocomplete="off"
+                class="w-full pl-2.5 pr-20 py-2.5 text-xs sm:text-sm bg-transparent text-[#212529] placeholder:text-[#6C757D]/80 outline-none"
+              />
+              <button
+                type="button"
+                id="dashboardSearchClearBtn"
+                onclick="clearDashboardSearch()"
+                class="hidden absolute right-2.5 px-2 py-0.5 rounded-md bg-gray-200/80 hover:bg-gray-300 text-[#495057] text-[11px] font-semibold transition-colors cursor-pointer"
+                title="Clear search (Esc)"
+              >
+                Clear ✕
+              </button>
+              <button
+                type="button"
+                id="dashboardGuideAskBtn"
+                onclick="submitUnifiedGuideQuery()"
+                class="hidden absolute right-2 px-2.5 py-1 rounded-lg bg-[#00A09D] hover:bg-[#008481] text-white text-[11px] font-bold shadow-2xs transition-colors cursor-pointer"
+                title="Ask Capi in the main search bar (Enter)"
+              >
+                Ask ↵
+              </button>
+            </div>
           </div>
 
-          <!-- Instant Cross-Hub Search Results Panel -->
+          <!-- Speech Bubble Guide Pop-Up pointing directly from Capi -->
+          <div
+            id="latamGuidePanel"
+            class="hidden lumi-pop-in relative mt-3.5 rounded-2xl border-2 border-[#00A09D] bg-white shadow-lg"
+          >
+            <!-- Speech bubble tail pointing straight up toward Capi on the left -->
+            <svg width="28" height="15" viewBox="0 0 28 15" class="absolute -top-[14px] left-5 pointer-events-none" aria-hidden="true">
+              <path d="M2 15 L11 1.5 L24 15 Z" fill="#F0FDFB"/>
+              <path d="M2 13 L11 1.5 L24 13" fill="none" stroke="#00A09D" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+            </svg>
+
+            <div class="rounded-[14px] overflow-hidden flex flex-col">
+              <div class="px-3.5 py-2 bg-[#F0FDFB] border-b border-[#00A09D]/20 text-[#004D4B] flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-xs font-bold truncate">💬 Capi says · Ask a question in the search bar above!</span>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    onclick="resetLatamGuideChat()"
+                    class="px-2 py-0.5 rounded bg-white hover:bg-[#E6F6F5] border border-[#00A09D]/25 text-[#008481] text-[10px] font-semibold transition-colors cursor-pointer"
+                    title="Reset instructions & chat"
+                  >
+                    Reset
+                  </button>
+                  <button
+                    type="button"
+                    onclick="toggleLatamGuide(false)"
+                    class="px-2 py-0.5 rounded bg-[#00A09D] hover:bg-[#008481] text-white text-[10px] font-bold transition-colors cursor-pointer"
+                    title="Close speech bubble and search normally"
+                  >
+                    Back to Search ✕
+                  </button>
+                </div>
+              </div>
+
+              <!-- Speech Bubble Messages & Instructions -->
+              <div id="latamGuideMessages" class="max-h-[240px] overflow-y-auto p-3.5 space-y-2 bg-white text-xs"></div>
+            </div>
+          </div>
+
+          <!-- Suggested Question Chips (Shown in Normal Search Mode) -->
+          <div id="dashboardQuickQuestions" class="mt-2 flex items-center justify-center gap-1.5 flex-wrap text-[10.5px]">
+            <span class="text-[#6C757D] font-medium mr-0.5">Try asking:</span>
+            <button type="button" onclick="askDashboardQuestion('What are CAFs?')" class="px-2 py-0.5 rounded-full bg-indigo-50/80 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold transition-colors cursor-pointer">What are CAFs?</button>
+            <button type="button" onclick="askDashboardQuestion('What is Acuse de Recibo?')" class="px-2 py-0.5 rounded-full bg-indigo-50/80 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold transition-colors cursor-pointer">What is Acuse de Recibo?</button>
+            <button type="button" onclick="askDashboardQuestion('What is TED barcode?')" class="px-2 py-0.5 rounded-full bg-indigo-50/80 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold transition-colors cursor-pointer">What is TED barcode?</button>
+            <button type="button" onclick="askDashboardQuestion('What is a PAC?')" class="px-2 py-0.5 rounded-full bg-indigo-50/80 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 font-semibold transition-colors cursor-pointer">What is a PAC?</button>
+            <button type="button" onclick="askDashboardQuestion('Carta Porte flow')" class="px-2 py-0.5 rounded-full bg-teal-50/80 hover:bg-teal-100 text-[#008481] border border-teal-200 font-semibold transition-colors cursor-pointer">Carta Porte flow</button>
+            <button type="button" onclick="askDashboardQuestion('DTE 52 delivery guide')" class="px-2 py-0.5 rounded-full bg-teal-50/80 hover:bg-teal-100 text-[#008481] border border-teal-200 font-semibold transition-colors cursor-pointer">DTE 52 delivery guide</button>
+          </div>
+
+          <!-- Instant Cross-Hub Search Results Panel (Shown in Normal Search Mode) -->
           <div id="dashboardSearchResults" class="hidden mt-2.5 bg-white border-2 border-[#714B67]/25 rounded-xl shadow-lg overflow-hidden text-left"></div>
         </div>
 
@@ -7919,6 +8024,24 @@
         flowVideoSubtext: "Jumps directly to minute 8:59 showing foreign export Carta Porte setup & customs transfer",
         docsUrl: "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/mexico.html#delivery-guide",
         forumUrl: "https://www.odoo.com/es/forum/ayuda-1?search=Carta+porte&order=name+asc&filters=all&sorting=last_activity_date+desc"
+      },
+      {
+        id: "mx-invoice-considerations",
+        country: "mexico",
+        category: "considerations",
+        title: "Basic Invoice Considerations: Negative Lines Not Allowed (SAT)",
+        module: "l10n_mx_edi (CFDI 4.0 Rules)",
+        flowType: "Key Rules",
+        scope: "Not a Flow · Validation Rules",
+        versionNotice: "All Odoo CFDI Versions",
+        tldr: "Mexico does NOT allow negative lines on CFDI invoices. Use line discounts or a Credit Note instead to avoid the 'No fue posible distribuir algunas líneas negativas' error.",
+        considerations: [
+          "<strong>No negative lines allowed:</strong> SAT CFDI 4.0 XML rules do <strong>not</strong> permit negative line amounts on an invoice.",
+          "<strong>Error — <em>'No fue posible distribuir algunas líneas negativas'</em>:</strong> Occurs when Odoo cannot distribute a negative line (e.g. down payment or negative product line) across positive invoice lines before stamping.",
+          "<strong>How to handle:</strong> Apply a <strong>percentage discount (%)</strong> directly on positive lines, or issue a <strong>Credit Note</strong> instead of adding negative product lines."
+        ],
+        docsUrl: "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/mexico.html",
+        forumUrl: "https://www.odoo.com/es/forum/ayuda-1/no-fue-posible-distribuir-algunas-l%C3%ADneas-negativas-297857"
       }
     ];
 
@@ -8035,6 +8158,27 @@
           }
         },
         docsUrl: "https://www.odoo.com/documentation/17.0/applications/finance/fiscal_localizations/ecuador.html"
+      }
+    ];
+
+    const ARGENTINA_OFFICIAL_DATA = [
+      {
+        id: "ar-invoice-considerations",
+        country: "argentina",
+        category: "considerations",
+        title: "Basic Invoice Considerations (AFIP / ARCA)",
+        module: "l10n_ar / l10n_ar_afipws",
+        flowType: "Key Rules",
+        scope: "Not a Flow · Validation Rules",
+        versionNotice: "All Odoo AR Versions",
+        tldr: "Core invoicing rules for Argentina: tax required on every line, negative lines allowed (positive total), cancel only via Credit Note, and journal locked after validation.",
+        considerations: [
+          "<strong>Tax required on every line</strong>",
+          "<strong>Negative lines allowed (positive total):</strong> Invoices can include negative lines, but the <strong>total invoice amount must be positive</strong>.",
+          "<strong>Cancel ONLY via Credit Note</strong>",
+          "<strong>Journal locked after validation</strong>"
+        ],
+        docsUrl: "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/argentina.html"
       }
     ];
 
@@ -8736,10 +8880,11 @@
     };
 
     const CATEGORIES = [
-      { id: "all",         name: "All Topics" },
-      { id: "flow",        name: "🔄 Standard Flows" },
-      { id: "error",       name: "⚠️ Tax Agency & Errors" },
-      { id: "einvoicing",  name: "📄 Certificates & Sequencing" }
+      { id: "all",            name: "All Topics" },
+      { id: "flow",           name: "🔄 Standard Flows" },
+      { id: "considerations", name: "🧾 Invoice Considerations" },
+      { id: "error",          name: "⚠️ Tax Agency & Errors" },
+      { id: "einvoicing",     name: "📄 Certificates & Sequencing" }
     ];
 
     let state = {
@@ -8755,7 +8900,7 @@
     // INIT
     // ────────────────────────────────────────────────
     function init() {
-      state.items = [...MEXICO_OFFICIAL_DATA, ...CHILE_OFFICIAL_DATA, ...ECUADOR_OFFICIAL_DATA];
+      state.items = [...MEXICO_OFFICIAL_DATA, ...CHILE_OFFICIAL_DATA, ...ECUADOR_OFFICIAL_DATA, ...ARGENTINA_OFFICIAL_DATA];
       localStorage.setItem("odoo_latam_hub_data", JSON.stringify(state.items));
       setCountry('dashboard');
 
@@ -9608,8 +9753,16 @@
             <div class="flex items-center justify-center gap-2 pt-2 flex-wrap">
               <button
                 type="button"
+                onclick="showAllCountryCards()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
+              >
+                <span>🧾 Browse Argentina Cards (${ARGENTINA_OFFICIAL_DATA.length})</span>
+                <span>→</span>
+              </button>
+              <button
+                type="button"
                 onclick="setCountry('dashboard')"
-                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white border border-sky-200 text-sky-700 hover:bg-sky-50 text-xs font-semibold shadow-2xs transition-all cursor-pointer"
               >
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                 <span>Return to Main Dashboard</span>
@@ -9789,6 +9942,59 @@
     // ────────────────────────────────────────────────
     // EXPAND / COLLAPSE (In-Place Smooth Animation)
     // ────────────────────────────────────────────────
+    function updateCartaPorteLayout() {
+      const wrapper = document.getElementById('cp-pair-wrapper');
+      const expCard = document.getElementById('card-mx-flow-carta-porte-export');
+      const tinyBtn = document.getElementById('cp-export-tiny-btn');
+      const heroEl = document.getElementById('cp-export-hero');
+      const compactTitleEl = document.getElementById('cp-export-compact-title');
+      const mainExp = state.expandedIds.has('mx-flow-carta-porte');
+      const expExp = state.expandedIds.has('mx-flow-carta-porte-export');
+
+      if (wrapper) {
+        if (!mainExp && !expExp) {
+          wrapper.className = 'flex flex-col lg:flex-row items-stretch gap-3';
+        } else {
+          wrapper.className = 'flex flex-col gap-3';
+        }
+      }
+
+      if (expCard) {
+        if (expExp) {
+          // Expanded: always visible at full width below the main card
+          expCard.classList.remove('hidden', 'lg:w-52', 'lg:w-[440px]');
+          expCard.classList.add('w-full');
+        } else if (wrapper && mainExp) {
+          // Main expanded, Export collapsed: hide right-side tile, show tiny button in main card
+          expCard.classList.add('hidden');
+        } else {
+          // Both collapsed (or standalone search): compact right-side mini tile
+          expCard.classList.remove('hidden', 'lg:w-[440px]');
+          expCard.classList.add('w-full', 'lg:w-52');
+        }
+      }
+
+      if (tinyBtn) {
+        if (mainExp && !expExp) {
+          tinyBtn.classList.remove('hidden');
+          tinyBtn.classList.add('inline-flex');
+        } else {
+          tinyBtn.classList.add('hidden');
+          tinyBtn.classList.remove('inline-flex');
+        }
+      }
+
+      if (heroEl && compactTitleEl) {
+        if (expExp) {
+          heroEl.classList.add('hidden');
+          compactTitleEl.classList.remove('hidden');
+        } else {
+          heroEl.classList.remove('hidden');
+          compactTitleEl.classList.add('hidden');
+        }
+      }
+    }
+
     function toggleCard(id, event) {
       if (event && event.target.closest('button, a, input, textarea')) return;
       const drawer = document.getElementById(`drawer-${id}`);
@@ -9819,6 +10025,20 @@
           chevron.classList.remove('open');
           badgeText.textContent = 'Expand';
           if (preview) preview.classList.remove('hidden');
+        }
+        const cardEl = document.getElementById(`card-${id}`);
+        if (id === 'mx-flow-carta-porte' || id === 'mx-flow-carta-porte-export') {
+          updateCartaPorteLayout();
+        } else if (cardEl) {
+          if (id === 'ar-invoice-considerations' || id === 'mx-invoice-considerations') {
+            if (isNowExpanded) {
+              cardEl.classList.remove('sm:w-72');
+              cardEl.classList.add('sm:w-[460px]');
+            } else {
+              cardEl.classList.remove('sm:w-[460px]');
+              cardEl.classList.add('sm:w-72');
+            }
+          }
         }
         updateExpandAllBtn();
       } else {
@@ -9853,6 +10073,7 @@
           if (preview) preview.classList.add('hidden');
         }
       });
+      updateCartaPorteLayout();
       updateExpandAllBtn();
     }
 
@@ -9895,7 +10116,8 @@
             item.flowType || "",
             item.scope || "",
             item.fixSnippet || "",
-            (item.steps || []).join(" ")
+            (item.steps || []).join(" "),
+            (item.considerations || []).join(" ")
           ].join(" ").toLowerCase();
           return queryTokens.every(token => searchPool.includes(token));
         });
@@ -11945,14 +12167,90 @@
         ? renderMxErrorsInMainSearch(matchedMxErrors)
         : "";
 
-      const flowCardsHtml = filtered.map(item => {
+      const hasMainCartaPorte = filtered.some(i => i.id === 'mx-flow-carta-porte');
+      const exportMiniItem = filtered.find(i => i.id === 'mx-flow-carta-porte-export');
+      const visibleCards = hasMainCartaPorte && exportMiniItem
+        ? filtered.filter(i => i.id !== 'mx-flow-carta-porte-export')
+        : filtered;
+
+      const renderMiniExportTileHtml = (mini, pairedWithMain = false) => {
+        const miniExpanded = state.expandedIds.has(mini.id);
+        const mainExpandedHere = pairedWithMain && state.expandedIds.has('mx-flow-carta-porte');
+        const expVisCls = miniExpanded
+          ? 'w-full'
+          : mainExpandedHere
+            ? 'hidden w-full lg:w-52'
+            : 'w-full lg:w-52';
+        return `
+          <div id="card-${mini.id}" class="${expVisCls} shrink-0 bg-[#F8FEFD] border border-dashed border-[#00A09D]/70 border-t-4 border-t-[#00A09D] rounded-2xl p-3 sm:p-4 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between group/mini">
+            <div onclick="toggleCard('${mini.id}', event)" class="cursor-pointer select-none flex-1 flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 flex-wrap min-w-0">
+                  <span class="text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-teal-50 text-[#008481] border border-teal-300 shrink-0">🌐 Export · v19.0+</span>
+                  <span id="cp-export-compact-title" class="${miniExpanded ? '' : 'hidden'} text-sm font-bold text-[#212529] truncate">🚢 Carta Porte — Exports (Exportación)</span>
+                </div>
+                <div class="flex items-center gap-1 text-[10px] font-semibold text-[#008481] bg-teal-50 hover:bg-teal-100 px-2 py-0.5 rounded-full transition-colors shrink-0">
+                  <span id="badge-text-${mini.id}">${miniExpanded ? 'Collapse' : 'Expand'}</span>
+                  <svg id="chevron-${mini.id}" class="w-3 h-3 chevron-icon ${miniExpanded ? 'open' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                  </svg>
+                </div>
+              </div>
+              <div id="cp-export-hero" class="${miniExpanded ? 'hidden' : ''} flex flex-col items-center text-center py-2 space-y-1.5">
+                <div class="w-10 h-10 rounded-xl bg-teal-100/80 border border-teal-200 flex items-center justify-center text-lg shadow-2xs group-hover/mini:scale-105 transition-transform">🚢</div>
+                <div>
+                  <h4 class="text-xs font-bold text-[#212529] group-hover/mini:text-[#008481] transition-colors leading-tight">Carta Porte — Exports</h4>
+                  <p class="text-[10px] text-[#6C757D] mt-0.5">Exportación · Min ${mini.flowTimestamp || '8:59'}</p>
+                </div>
+              </div>
+              <div id="preview-${mini.id}" class="pt-2 border-t border-teal-100 text-center text-[10px] font-semibold text-[#008481] ${miniExpanded ? 'hidden' : ''}">
+                <span>Export Add-on ▾</span>
+              </div>
+            </div>
+            <div id="drawer-${mini.id}" class="card-drawer w-full min-w-0 ${miniExpanded ? 'open' : ''}">
+              <div class="card-drawer-inner w-full min-w-0">
+                <div class="mt-3 pt-3 border-t border-teal-200/70 space-y-3">
+                  ${renderFlowPipeline(mini)}
+                  ${mini.flowVideo ? `
+                    <a href="${mini.flowVideo}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-[#F0FDFB] hover:bg-[#E6F6F5] text-[#004D4B] border border-[#00A09D]/60 transition-all group/yt shadow-2xs">
+                      <div class="flex items-center gap-2 min-w-0">
+                        <span class="p-1.5 rounded-lg bg-[#00A09D] text-white shrink-0">
+                          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </span>
+                        <div class="min-w-0">
+                          <span class="block text-[11px] font-bold text-[#004D4B] truncate">${mini.flowVideoText || 'Carta Porte Export Flow (Min 8:59)'}</span>
+                          <span class="block text-[10px] text-[#008481] truncate">${mini.flowVideoSubtext || 'Watch export flow from minute 8:59'}</span>
+                        </div>
+                      </div>
+                      <span class="text-[10px] font-mono font-bold bg-white text-[#008481] px-2 py-0.5 rounded border border-[#00A09D]/30 shrink-0">Play ${mini.flowTimestamp || '8:59'} ↗</span>
+                    </a>
+                  ` : ''}
+                  <div class="pt-2 border-t border-teal-100 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                    <div class="flex items-center gap-3 flex-wrap">
+                      ${mini.docsUrl ? `<a href="${mini.docsUrl}" target="_blank" class="text-[#6C757D] hover:text-[#714B67] hover:underline font-medium">Official Docs ↗</a>` : ''}
+                      ${mini.forumUrl ? `<a href="${mini.forumUrl}" target="_blank" class="text-[#008481] hover:underline font-medium">Odoo Forum ↗</a>` : ''}
+                    </div>
+                    <button type="button" onclick="toggleCard('${mini.id}')" class="text-[#6C757D] hover:text-black text-[10.5px] underline cursor-pointer">Collapse</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      };
+
+      const flowCardsHtml = visibleCards.map(item => {
         const isChile = item.country === 'chile';
         const isEcuador = item.country === 'ecuador';
+        const isArgentina = item.country === 'argentina';
+        const isConsiderations = item.category === "considerations";
         const isFlow  = item.category === "flow";
         const isError = item.category === "error";
 
         const categoryLabel = item.isMiniCard
           ? "🧩 Mini Card · Export"
+          : isConsiderations
+          ? "🧾 Invoice Considerations"
           : item.id === 'cl-flow-dte52-delivery-guide'
           ? "🚚 Delivery Guide · DTE 52"
           : item.id === 'cl-config-dte-incoming-email'
@@ -11969,6 +12267,8 @@
 
         const categoryTagStyle = item.isMiniCard
           ? "bg-teal-50 text-[#008481] border-teal-300"
+          : isConsiderations
+          ? "bg-orange-100 text-[#9A3412] border-orange-300"
           : item.id === 'cl-config-dte-incoming-email'
           ? "bg-teal-50 text-[#008481] border-teal-300"
           : (item.id === 'cl-config-caf' || item.id === 'cl-flow-dte52-delivery-guide')
@@ -11981,65 +12281,106 @@
                 ? "bg-red-50 text-red-800 border-red-200"
                 : "bg-purple-50 text-purple-800 border-purple-200";
 
-        const borderStyle = isEcuador
-          ? "border-l-4 border-l-amber-500"
-          : isChile
-            ? (isFlow ? "border-l-4 border-l-[#0039A6]" : isError ? "border-l-4 border-l-[#D52B1E]" : "border-l-4 border-l-[#0039A6]")
-            : (isFlow ? "border-l-4 border-l-[#00A09D]" : isError ? "border-l-4 border-l-[#D9534F]" : "border-l-4 border-l-[#714B67]");
-
         // Cards appear collapsed by default; only expand when explicitly toggled by user
         const isExpanded = state.expandedIds.has(item.id);
 
-        return `
-          <div id="card-${item.id}" class="${item.isMiniCard ? 'bg-[#F8FEFD] border border-dashed border-[#00A09D]/70 p-3.5 sm:p-4' : 'bg-white border border-[#E2E8F0] p-4 sm:p-5'} ${borderStyle} rounded-2xl shadow-2xs hover:shadow-md transition-shadow flex flex-col justify-between group">
+        if (item.id === 'mx-flow-carta-porte-export') {
+          return renderMiniExportTileHtml(item);
+        }
+
+        const borderStyle = isConsiderations
+          ? "border-t-4 border-t-[#EA580C] border-2 border-[#FDBA74]"
+          : item.isMiniCard
+            ? "border-l-[3px] border-l-[#00A09D]"
+            : isEcuador
+              ? "border-l-4 border-l-amber-500"
+              : isArgentina
+                ? "border-l-4 border-l-sky-600"
+                : isChile
+                  ? (isFlow ? "border-l-4 border-l-[#0039A6]" : isError ? "border-l-4 border-l-[#D52B1E]" : "border-l-4 border-l-[#0039A6]")
+                  : (isFlow ? "border-l-4 border-l-[#00A09D]" : isError ? "border-l-4 border-l-[#D9534F]" : "border-l-4 border-l-[#714B67]");
+
+        const cardShellStyle = isConsiderations
+          ? "w-full " + (isExpanded ? "sm:w-[460px]" : "sm:w-72 min-h-[140px]") + " bg-[#FFF7ED] p-4 rounded-sm"
+          : item.isMiniCard
+            ? "max-w-xl bg-[#F8FEFD] border border-dashed border-[#00A09D]/70 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl"
+            : (item.id === 'mx-flow-carta-porte' && exportMiniItem ? "flex-1 min-w-0 " : "") + "bg-white border border-[#E2E8F0] p-4 sm:p-5 rounded-2xl";
+
+        const attachExportRight = (item.id === 'mx-flow-carta-porte' && exportMiniItem);
+        const bothCpCollapsed = attachExportRight && !isExpanded && !state.expandedIds.has('mx-flow-carta-porte-export');
+        return `${attachExportRight ? `<div id="cp-pair-wrapper" class="flex flex-col ${bothCpCollapsed ? 'lg:flex-row items-stretch' : ''} gap-3">` : ''}
+          <div id="card-${item.id}" class="${cardShellStyle} ${borderStyle} shadow-2xs hover:shadow-md transition-shadow flex flex-col justify-between group">
 
             <!-- Clickable Card Header -->
-            <div onclick="toggleCard('${item.id}', event)" class="cursor-pointer select-none space-y-2">
+            <div onclick="toggleCard('${item.id}', event)" class="cursor-pointer select-none ${item.isMiniCard ? 'space-y-1' : 'space-y-2'}">
 
               <!-- Meta Row -->
-              <div class="flex items-center justify-between gap-2">
+              <div class="flex ${isConsiderations ? 'flex-col items-start gap-2' : 'items-center justify-between gap-2'}">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <!-- Country Flag Badge -->
-                  <span class="text-[10px] font-bold px-2 py-0.5 rounded flex items-center gap-1 border ${
+                  <span class="${item.isMiniCard ? 'text-[9.5px] px-1.5 py-0.5' : 'text-[10px] px-2 py-0.5'} font-bold rounded flex items-center gap-1 border ${
                     isEcuador
                       ? 'bg-amber-50 text-amber-800 border-amber-300'
-                      : isChile 
-                        ? 'bg-blue-50 text-[#0039A6] border-blue-200' 
-                        : 'bg-emerald-50 text-[#006847] border-emerald-200'
+                      : isArgentina
+                        ? 'bg-sky-50 text-sky-800 border-sky-200'
+                        : isChile 
+                          ? 'bg-blue-50 text-[#0039A6] border-blue-200' 
+                          : 'bg-emerald-50 text-[#006847] border-emerald-200'
                   }">
-                    ${isEcuador ? '🇪🇨 Ecuador (SRI)' : isChile ? '🇨🇱 Chile (SII)' : '🇲🇽 Mexico (SAT)'}
+                    ${isEcuador ? '🇪🇨 Ecuador (SRI)' : isArgentina ? '🇦🇷 Argentina (AFIP / ARCA)' : isChile ? '🇨🇱 Chile (SII)' : '🇲🇽 Mexico (SAT)'}
                   </span>
 
-                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded border ${categoryTagStyle}">
+                  <span class="${item.isMiniCard ? 'text-[9.5px] px-1.5 py-0.5' : 'text-[10px] px-2 py-0.5'} font-semibold rounded border ${categoryTagStyle}">
                     ${categoryLabel}
                   </span>
                   
-                  ${item.flowType ? `
+                  ${(item.flowType && !item.isMiniCard && !isConsiderations) ? `
                     <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 border border-emerald-200">
                       ${item.flowType}
                     </span>
                   ` : ''}
 
-                  ${item.scope ? `
+                  ${(item.scope && !item.isMiniCard && !isConsiderations) ? `
                     <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200">
                       ${item.scope}
                     </span>
                   ` : ''}
 
-                  <span class="text-[11px] font-mono font-medium text-[#6C757D]">
+                  ${isConsiderations ? '' : `
+                  <span class="${item.isMiniCard ? 'text-[10px]' : 'text-[11px]'} font-mono font-medium text-[#6C757D]">
                     ${item.module}
                   </span>
+                  `}
                 </div>
 
-                <div class="flex items-center gap-2">
-                  <!-- Version notice badge directly inside the card -->
-                  <span class="text-[10px] font-mono font-bold bg-[#F4EFF2] text-[#714B67] border border-[#714B67]/20 px-2 py-0.5 rounded-md flex items-center gap-1">
-                    <svg class="w-3.5 h-3.5 text-[#714B67]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
-                    ${item.versionNotice ? item.versionNotice.replace('Available in Odoo ', '') : 'v18.0 and above'}
-                  </span>
+                <div class="flex items-center ${isConsiderations ? 'justify-between w-full' : 'gap-1.5 shrink-0'} gap-1.5">
+                  ${isConsiderations ? `
+                    <span class="text-[10px] font-mono font-bold bg-orange-100 text-[#9A3412] border border-orange-300 px-2 py-0.5 rounded-sm">
+                      📌 ${(item.considerations || []).length} ${(item.considerations || []).length === 1 ? 'Rule' : 'Rules'}
+                    </span>
+                  ` : `
+                    <span class="${item.isMiniCard ? 'text-[9.5px] px-1.5 py-0.5' : 'text-[10px] px-2 py-0.5'} font-mono font-bold bg-[#F4EFF2] text-[#714B67] border border-[#714B67]/20 rounded-md flex items-center gap-1">
+                      <svg class="w-3 h-3 text-[#714B67]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                      ${item.versionNotice ? item.versionNotice.replace('Available in Odoo ', '') : 'v18.0 and above'}
+                    </span>
+                  `}
+
+                  ${attachExportRight ? `
+                    <button
+                      id="cp-export-tiny-btn"
+                      type="button"
+                      onclick="toggleCard('mx-flow-carta-porte-export', null); event.stopPropagation();"
+                      class="${(isExpanded && !state.expandedIds.has('mx-flow-carta-porte-export')) ? 'inline-flex' : 'hidden'} items-center gap-1 text-[10px] font-bold px-2 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-[#008481] border border-dashed border-[#00A09D] transition-colors cursor-pointer whitespace-nowrap"
+                      title="Expand Carta Porte — Exports below"
+                    >
+                      <span>🚢</span>
+                      <span>Exports</span>
+                      <span>▾</span>
+                    </button>
+                  ` : ''}
 
                   <!-- Expand / Collapse badge button -->
-                  <div class="flex items-center gap-1.5 text-[11px] font-semibold text-[#714B67] bg-[#F4EFF2] hover:bg-[#EAE1E7] px-2.5 py-1 rounded-lg transition-colors">
+                  <div class="flex items-center gap-1 ${item.isMiniCard ? 'text-[10px] px-2 py-0.5' : 'text-[11px] px-2.5 py-1'} font-semibold ${isConsiderations ? 'text-[#9A3412] bg-orange-100 hover:bg-orange-200/80' : 'text-[#714B67] bg-[#F4EFF2] hover:bg-[#EAE1E7]'} rounded-lg transition-colors">
                     <span id="badge-text-${item.id}">${isExpanded ? 'Collapse' : 'Expand'}</span>
                     <svg id="chevron-${item.id}" class="w-3.5 h-3.5 chevron-icon ${isExpanded ? 'open' : ''}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
@@ -12050,12 +12391,14 @@
 
               <!-- Title + 1-line preview blurb -->
               <div>
-                <h3 class="text-sm sm:text-base font-bold text-[#212529] group-hover:text-[#714B67] transition-colors leading-snug">
+                <h3 class="${isConsiderations ? 'text-xs sm:text-sm text-[#7C2D12]' : item.isMiniCard ? 'text-xs sm:text-sm text-[#212529]' : 'text-sm sm:text-base text-[#212529]'} font-bold group-hover:text-[#714B67] transition-colors leading-snug">
                   ${item.title}
                 </h3>
-                <p id="preview-${item.id}" class="text-xs text-[#6C757D] mt-1.5 line-clamp-2 leading-relaxed ${isExpanded ? 'hidden' : ''}">
+                ${isConsiderations ? '' : `
+                <p id="preview-${item.id}" class="${item.isMiniCard ? 'text-[11px] mt-0.5 line-clamp-1' : 'text-xs mt-1.5 line-clamp-2'} text-[#6C757D] leading-relaxed ${isExpanded ? 'hidden' : ''}">
                   ${item.tldr}
                 </p>
+                `}
               </div>
 
             </div>
@@ -12068,7 +12411,7 @@
                   <!-- Slim Overview & Protocol Stack -->
                   <div class="space-y-1.5">
                     <!-- 1. Quick Overview Skim Box (Slim) -->
-                    ${(item.id === 'mx-flow-payroll-nomina-cfdi' || item.isMiniCard) ? '' : item.id === 'mx-flow-factoring-factoraje' ? `
+                    ${(item.id === 'mx-flow-payroll-nomina-cfdi' || item.isMiniCard || isConsiderations) ? '' : item.id === 'mx-flow-factoring-factoraje' ? `
                     <div data-stage="fctov" class="bg-[#E6F6F5]/60 hover:bg-[#E6F6F5] border border-teal-200 hover:border-[#008481]/50 px-3 py-1.5 rounded-lg flex items-center justify-between gap-2 text-xs leading-tight transition-all duration-150 cursor-help group/fctov" onmouseenter="showMexicoFactoringOverviewScreenshot(this)" onmouseleave="hideMexicoFactoringOverviewScreenshot()" onclick="openMexicoFactoringOverviewLightbox(); event.stopPropagation()" title="Hover to view 4-step Factoring Infographic diagram &bull; Click to enlarge">
                       <div class="flex items-center gap-2 flex-1 min-w-0">
                         <div class="flex items-center gap-1.5 text-[11px] font-bold text-[#004D4B] shrink-0">
@@ -12176,7 +12519,7 @@
                           </div>
                         </div>
                       </div>
-                    ` : (item.id === 'mx-flow-factoring-factoraje' || item.id === 'mx-flow-carta-porte' || item.id === 'mx-flow-carta-porte-export' || item.id === 'cl-flow-dte52-delivery-guide' || item.id === 'cl-config-dte-incoming-email') ? '' : item.id === 'mx-flow-payroll-nomina-cfdi' ? `
+                    ` : (isConsiderations || item.id === 'mx-flow-factoring-factoraje' || item.id === 'mx-flow-carta-porte' || item.id === 'mx-flow-carta-porte-export' || item.id === 'cl-flow-dte52-delivery-guide' || item.id === 'cl-config-dte-incoming-email') ? '' : item.id === 'mx-flow-payroll-nomina-cfdi' ? `
                       <div class="relative bg-[#F0FDFB] border-l-4 border-l-[#008481] border border-[#00A09D]/30 p-2.5 sm:px-3 sm:py-2 rounded-lg flex items-start justify-between gap-2.5 text-xs leading-snug shadow-2xs">
                         <div class="flex items-start gap-1.5 flex-1 min-w-0">
                           <svg class="w-3.5 h-3.5 text-[#008481] shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
@@ -12209,6 +12552,19 @@
 
                   <!-- 3. Visual Flow Pipeline with Connected Directional Arrows -->
                   ${isFlow ? renderFlowPipeline(item) : ''}
+                  ${(isConsiderations && item.considerations && item.considerations.length > 0) ? `
+                    <div class="bg-white border border-orange-300 rounded-sm p-3 space-y-2">
+                      <div class="flex items-center justify-between gap-2 border-b border-orange-200/80 pb-1.5">
+                        <span class="text-[10.5px] font-bold uppercase tracking-wider text-[#9A3412]">📌 Key Invoice Rule${item.considerations.length === 1 ? '' : 's'}</span>
+                        <span class="text-[10px] font-medium text-[#C2410C]">Non-Flow Box</span>
+                      </div>
+                      <ul class="list-disc pl-5 space-y-2 text-xs text-[#431407] leading-relaxed marker:text-[#EA580C]">
+                        ${item.considerations.map((rule) => `
+                          <li>${rule}</li>
+                        `).join('')}
+                      </ul>
+                    </div>
+                  ` : ''}
 
                   <!-- 4. Fix Snippet (for error cards) -->
                   ${item.fixSnippet ? `
@@ -12386,6 +12742,7 @@
             </div>
 
           </div>
+          ${attachExportRight ? `${renderMiniExportTileHtml(exportMiniItem, true)}</div>` : ''}
         `;
       }).join("");
 
@@ -17291,6 +17648,7 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
     };
 
     let currentDashboardMatches = [];
+    const dashboardExpandedPillars = new Set();
 
     function normalizeDashSearchText(str) {
       return String(str || "")
@@ -17317,14 +17675,16 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       // 1. All Flow & Topic Cards across Mexico, Chile, Ecuador
       (state.items || []).forEach(item => {
         const meta = DASH_COUNTRY_META[item.country] || { name: item.country };
-        const stepsPlain = (item.steps || []).map(s => s.replace(/<[^>]+>/g, " ")).join(" ");
+        const stepsPlain = [...(item.steps || []), ...(item.considerations || [])].map(s => s.replace(/<[^>]+>/g, " ")).join(" ");
         const extraMap = {
           "cl-config-dte-incoming-email": "incoming dte email server acuse de recibo acknowledgment of receipt gmail ssl tls mail contacto empresas accept document xml vendor bill intercambio",
           "cl-flow-dte52-delivery-guide": "delivery guide guia de despacho 52 caf departure date arrival date internal transfers bodegas 6300696",
           "mx-flow-carta-porte": "carta porte waybill trasladado fleet freight vehicle trailer driver operator intermediary hazardous colony code",
           "mx-flow-carta-porte-export": "carta porte export exportacion foreign client tariff fraction umt aduana customs regime document hazardous material",
           "mx-flow-factoring-factoraje": "factoraje factoring third party financial entity select invoices distribute",
-          "ec-config-pos-sri": "ecuador pos point of sale sri payment method test"
+          "ec-config-pos-sri": "ecuador pos point of sale sri payment method test",
+          "ar-invoice-considerations": "argentina basic invoice considerations tax negative lines positive total cancel credit note journal locked validated",
+          "mx-invoice-considerations": "mexico basic invoice considerations negative lines not allowed no fue posible distribuir algunas lineas negativas discount credit note"
         };
         const rawPool = [
           meta.name,
@@ -17340,8 +17700,8 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
         catalog.push({
           kind: "flow",
           country: item.country,
-          badgeLabel: "🔄 Flow Card",
-          badgeCls: "bg-teal-50 text-[#008481] border-teal-200",
+          badgeLabel: item.category === "considerations" ? "🧾 Considerations" : "🔄 Flow Card",
+          badgeCls: item.category === "considerations" ? "bg-orange-50 text-[#9A3412] border-orange-300" : "bg-teal-50 text-[#008481] border-teal-200",
           title: item.title,
           snippet: item.tldr || item.module || "",
           titleNorm: normalizeDashSearchText(item.title),
@@ -17373,7 +17733,7 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
         });
       });
 
-      // 3. Unique Characteristics across all 6 active hubs
+      // 3. Unique Characteristics across all 6 active hubs (with full inline expandable HTML)
       const pillarSets = [
         { country: "mexico", data: typeof PILLARS_DATA !== "undefined" ? PILLARS_DATA : {} },
         { country: "chile", data: typeof PILLARS_DATA_CHILE !== "undefined" ? PILLARS_DATA_CHILE : {} },
@@ -17390,6 +17750,12 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
           catalog.push({
             kind: "pillar",
             country: group.country,
+            pillarIcon: p.icon || "✨",
+            pillarBadge: p.badge || "Key Feature",
+            pillarTitle: p.title,
+            whatHtml: p.what || "",
+            whyLabel: p.whyLabel || "How it works:",
+            whyHtml: p.why || "",
             badgeLabel: "✨ Unique Characteristic",
             badgeCls: "bg-indigo-50 text-indigo-800 border-indigo-200",
             title: `${p.title} (${p.badge || "Key Feature"})`,
@@ -17514,104 +17880,377 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       return catalog;
     }
 
+    const DASH_DEFINITION_REGEX = /^(what\s+is|what\s+are|what'?s|whats|what\s+does|what\s+do|define|meaning\s+of|explain|tell\s+me\s+about|que\s+es|que\s+son)\b|\b(definition|meaning|definicion|significa)\b|\?$/i;
+    const DASH_FLOW_REGEX = /\b(how\s+to|how\s+do|flow|workflow|steps?|configure|configuration|setup|set\s+up|create|generate|cancel|stamp|print|guide|tutorial|error|cfdi40\d+|crp20\d+|ticket|avalara)\b/i;
+    const DASH_STOP_WORDS = new Set([
+      "what", "is", "are", "whats", "what's", "was", "were", "the", "a", "an",
+      "of", "in", "on", "at", "for", "about", "to", "do", "does", "did", "can",
+      "how", "mean", "means", "meaning", "define", "definition", "explain",
+      "tell", "me", "show", "find", "give", "please", "odoo", "latam",
+      "que", "es", "son", "como", "el", "la", "los", "las", "un", "una", "de",
+      "del", "en", "para", "sobre", "flow", "steps", "step", "guide", "card"
+    ]);
+    const DASH_SINGULAR_MAP = {
+      cafs: "caf", dtes: "dte", pacs: "pac", cfdis: "cfdi", uuids: "uuid",
+      ruts: "rut", rfcs: "rfc", cnpjs: "cnpj", caes: "cae", cufes: "cufe",
+      cudes: "cude", teds: "ted", folios: "folio", barcodes: "barcode",
+      emails: "email", errors: "error", transfers: "transfer", invoices: "invoice",
+      payments: "payment", complements: "complement", withholdings: "withholding",
+      retenciones: "retencion", certificates: "certificate", reasons: "reason",
+      modes: "mode", services: "service", tickets: "ticket", exports: "export"
+    };
+
+    function askDashboardQuestion(questionText) {
+      if (latamGuideMode) toggleLatamGuide(false);
+      const input = document.getElementById("dashboardSearchInput");
+      if (!input) return;
+      input.value = questionText;
+      input.focus();
+      handleDashboardSearch();
+    }
+
+    function parseDashboardQuery(rawQuery) {
+      const cleanRaw = String(rawQuery || "").trim();
+      const normFull = normalizeDashSearchText(cleanRaw.replace(/[?¿!¡.,;:]+/g, " "));
+      const hasQuestionMark = cleanRaw.includes("?");
+      const hasDefCue = DASH_DEFINITION_REGEX.test(cleanRaw) || hasQuestionMark;
+      const hasFlowCue = DASH_FLOW_REGEX.test(cleanRaw);
+      // Definition intent if question/definition phrase appears (unless explicitly asking "how to configure / steps / flow")
+      const intent = (hasDefCue && !hasFlowCue) ? "definition" : "cards";
+
+      const rawWords = normFull.split(" ").filter(Boolean);
+      const meaningful = rawWords
+        .filter(w => !DASH_STOP_WORDS.has(w))
+        .map(w => DASH_SINGULAR_MAP[w] || (w.length > 4 && w.endsWith("s") && !w.endsWith("ss") ? w.slice(0, -1) : w));
+
+      const coreTokens = meaningful.length > 0 ? meaningful : rawWords;
+      return {
+        cleanRaw,
+        normFull,
+        corePhrase: coreTokens.join(" "),
+        coreTokens,
+        intent
+      };
+    }
+
     function clearDashboardSearch() {
       const input = document.getElementById("dashboardSearchInput");
       const clearBtn = document.getElementById("dashboardSearchClearBtn");
       const resultsEl = document.getElementById("dashboardSearchResults");
+      const quickEl = document.getElementById("dashboardQuickQuestions");
       if (input) input.value = "";
       if (clearBtn) clearBtn.classList.add("hidden");
       if (resultsEl) {
         resultsEl.innerHTML = "";
         resultsEl.classList.add("hidden");
       }
+      if (quickEl) quickEl.classList.remove("hidden");
       currentDashboardMatches = [];
+      dashboardExpandedPillars.clear();
     }
 
     function handleDashboardSearchKeydown(event) {
       if (event.key === "Escape") {
-        clearDashboardSearch();
-      } else if (event.key === "Enter" && currentDashboardMatches.length > 0) {
-        event.preventDefault();
-        jumpToDashboardResult(0);
+        if (latamGuideMode) toggleLatamGuide(false);
+        else clearDashboardSearch();
+      } else if (event.key === "Enter") {
+        if (latamGuideMode) {
+          event.preventDefault();
+          submitUnifiedGuideQuery();
+          return;
+        }
+        if (currentDashboardMatches.length > 0) {
+          event.preventDefault();
+          const parsed = parseDashboardQuery((document.getElementById("dashboardSearchInput") || {}).value || "");
+          if (parsed.intent === "definition") {
+            const pIdx = currentDashboardMatches.findIndex(m => m.kind === "pillar");
+            if (pIdx !== -1) {
+              toggleDashboardPillarExpand(pIdx);
+              return;
+            }
+          }
+          const cardIdx = currentDashboardMatches.findIndex(m => m.kind !== "pillar");
+          if (cardIdx !== -1) {
+            jumpToDashboardResult(cardIdx);
+          } else {
+            toggleDashboardPillarExpand(0);
+          }
+        }
       }
+    }
+
+    function toggleDashboardPillarExpand(idx, event) {
+      if (event) event.stopPropagation();
+      const item = currentDashboardMatches[idx];
+      if (!item || item.kind !== "pillar" || !item.action) return;
+      const uid = `${item.country}:${item.action.key}`;
+      if (dashboardExpandedPillars.has(uid)) {
+        dashboardExpandedPillars.delete(uid);
+      } else {
+        dashboardExpandedPillars.add(uid);
+      }
+      const body = document.getElementById(`dash-pillar-body-${idx}`);
+      const chev = document.getElementById(`dash-pillar-chev-${idx}`);
+      const label = document.getElementById(`dash-pillar-lbl-${idx}`);
+      const preview = document.getElementById(`dash-pillar-prev-${idx}`);
+      const isNowOpen = dashboardExpandedPillars.has(uid);
+      if (body) body.classList.toggle("hidden", !isNowOpen);
+      if (preview) preview.classList.toggle("hidden", isNowOpen);
+      if (chev) chev.classList.toggle("rotate-180", isNowOpen);
+      if (label) label.textContent = isNowOpen ? "Hide info" : "View info";
     }
 
     function handleDashboardSearch() {
       const input = document.getElementById("dashboardSearchInput");
       const clearBtn = document.getElementById("dashboardSearchClearBtn");
       const resultsEl = document.getElementById("dashboardSearchResults");
+      const quickEl = document.getElementById("dashboardQuickQuestions");
       if (!input || !resultsEl) return;
 
-      const rawQuery = input.value || "";
-      const normQuery = normalizeDashSearchText(rawQuery);
-      if (clearBtn) clearBtn.classList.toggle("hidden", normQuery.length === 0);
-
-      if (!normQuery) {
+      if (latamGuideMode) {
+        if (clearBtn) clearBtn.classList.add("hidden");
+        if (quickEl) quickEl.classList.add("hidden");
         resultsEl.classList.add("hidden");
-        resultsEl.innerHTML = "";
-        currentDashboardMatches = [];
         return;
       }
 
-      const tokens = normQuery.split(" ").filter(Boolean);
+      const rawQuery = input.value || "";
+      const parsed = parseDashboardQuery(rawQuery);
+      const hasInput = rawQuery.trim().length > 0;
+      if (clearBtn) clearBtn.classList.toggle("hidden", !hasInput);
+      if (quickEl) quickEl.classList.toggle("hidden", hasInput);
+
+      if (!hasInput || parsed.coreTokens.length === 0) {
+        resultsEl.classList.add("hidden");
+        resultsEl.innerHTML = "";
+        currentDashboardMatches = [];
+        dashboardExpandedPillars.clear();
+        return;
+      }
+
+      const tokens = parsed.coreTokens;
+      const phrase = parsed.corePhrase;
+      const isDefIntent = parsed.intent === "definition";
       const catalog = buildDashboardSearchCatalog();
+
       const matched = catalog
         .filter(entry => tokens.every(tok => entry.searchNorm.includes(tok)))
         .map(entry => {
           let score = 0;
-          if (entry.titleNorm.includes(normQuery)) score += 60;
-          if (tokens.every(tok => entry.titleNorm.includes(tok))) score += 30;
-          if (entry.kind === "flow" || entry.kind === "error") score += 15;
-          else if (entry.kind === "config") score += 10;
-          else if (entry.kind === "pillar") score += 5;
+          if (phrase && entry.titleNorm.includes(phrase)) score += 70;
+          if (tokens.every(tok => entry.titleNorm.includes(tok))) score += 40;
+          if (isDefIntent) {
+            if (entry.kind === "pillar") score += 80;
+            else if (entry.kind === "flow" || entry.kind === "error") score += 20;
+            else if (entry.kind === "config") score += 5;
+          } else {
+            if (entry.kind === "flow" || entry.kind === "error") score += 45;
+            else if (entry.kind === "config") score += 20;
+            else if (entry.kind === "pillar") score += 10;
+          }
           return { entry, score };
         })
         .sort((a, b) => b.score - a.score)
         .map(x => x.entry);
 
-      currentDashboardMatches = matched;
-      const shown = matched.slice(0, 25);
+      currentDashboardMatches = matched.slice(0, 30);
 
-      if (shown.length === 0) {
+      if (currentDashboardMatches.length === 0) {
         resultsEl.innerHTML = `
-          <div class="p-4 text-center text-xs text-[#6C757D]">
-            No matching cards found for <strong>"${escapeDashHtml(rawQuery)}"</strong> across the LATAM Hub. Try another keyword like <em>Carta Porte</em>, <em>DTE 52</em>, <em>CFDI</em>, <em>Acuse</em>, <em>wsfe</em>, or <em>Avalara</em>.
+          <div class="p-4 text-center text-xs text-[#6C757D] space-y-2">
+            <div>No matching cards or definitions found for <strong>"${escapeDashHtml(rawQuery)}"</strong> across the LATAM Hub.</div>
+            <div class="flex items-center justify-center gap-1.5 flex-wrap text-[10.5px]">
+              <span>Try:</span>
+              <button type="button" onclick="askDashboardQuestion('What are CAFs?')" class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 font-semibold cursor-pointer">What are CAFs?</button>
+              <button type="button" onclick="askDashboardQuestion('Carta Porte flow')" class="px-2 py-0.5 rounded-full bg-teal-50 text-[#008481] border border-teal-200 font-semibold cursor-pointer">Carta Porte flow</button>
+              <button type="button" onclick="askDashboardQuestion('DTE 52')" class="px-2 py-0.5 rounded-full bg-teal-50 text-[#008481] border border-teal-200 font-semibold cursor-pointer">DTE 52</button>
+            </div>
           </div>
         `;
         resultsEl.classList.remove("hidden");
         return;
       }
 
-      const rowsHtml = shown.map((item, idx) => {
+      // Separate Main Cards (navigable destinations) vs Unique Characteristics (inline expandable definitions)
+      const indexedCards = [];
+      const indexedPillars = [];
+      currentDashboardMatches.forEach((item, idx) => {
+        if (item.kind === "pillar") indexedPillars.push({ item, idx });
+        else indexedCards.push({ item, idx });
+      });
+
+      // When asking a definition question (e.g. "What are CAFs?"), auto-expand the top Unique Characteristic answer!
+      if (isDefIntent && indexedPillars.length > 0) {
+        const topPillar = indexedPillars[0].item;
+        dashboardExpandedPillars.add(`${topPillar.country}:${topPillar.action.key}`);
+      }
+
+      // Build Smart Suggested Question / Follow-up chips for the current keyword
+      const smartSuggestions = [];
+      if (!isDefIntent && indexedPillars.length > 0) {
+        const topP = indexedPillars[0].item;
+        const shortConcept = (topP.pillarTitle || "").replace(/\s*\(.*?\)\s*/g, "").trim();
+        const defQ = `What is ${shortConcept}?`;
+        smartSuggestions.push({
+          label: `💡 ${defQ}`,
+          q: defQ,
+          cls: "bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border-indigo-200"
+        });
+      }
+      if (isDefIntent && indexedCards.length > 0) {
+        const topFlow = indexedCards.find(c => c.item.kind === "flow") || indexedCards[0];
+        const shortFlow = (topFlow.item.title || "").split(":")[0].replace(/\s*\(.*?\)\s*/g, "").trim();
+        const flowQ = `${shortFlow} flow`;
+        smartSuggestions.push({
+          label: `🔄 Show cards: "${shortFlow}"`,
+          q: flowQ,
+          cls: "bg-teal-50 hover:bg-teal-100 text-[#008481] border-teal-200"
+        });
+      }
+      const suggestionsBarHtml = smartSuggestions.length > 0 ? `
+        <div class="px-3.5 py-1.5 bg-white border-b border-[#F1F3F5] flex items-center gap-2 flex-wrap text-[10.5px]">
+          <span class="text-[#6C757D] font-semibold shrink-0">Suggested question:</span>
+          ${smartSuggestions.map(s => `
+            <button type="button" onclick="askDashboardQuestion('${s.q.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded-full border font-semibold transition-colors cursor-pointer ${s.cls}">
+              ${escapeDashHtml(s.label)}
+            </button>
+          `).join("")}
+        </div>
+      ` : "";
+
+      const cardsHtml = indexedCards.map(({ item, idx }) => {
         const meta = DASH_COUNTRY_META[item.country] || { name: item.country, flag: "🌍", pill: "bg-gray-50 text-gray-700 border-gray-200" };
+        const leftAccent = item.kind === "flow"
+          ? "border-l-4 border-l-[#00A09D]"
+          : item.kind === "error"
+            ? "border-l-4 border-l-[#D98324]"
+            : item.kind === "config"
+              ? "border-l-4 border-l-[#714B67]"
+              : "border-l-4 border-l-slate-300";
         return `
           <button
             type="button"
             onclick="jumpToDashboardResult(${idx})"
-            class="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left hover:bg-[#FAF7F9] border-b border-[#F1F3F5] last:border-b-0 transition-colors cursor-pointer group"
+            class="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left bg-white hover:bg-[#F0FDFB] ${leftAccent} border border-[#E2E8F0] hover:border-[#00A09D] rounded-xl shadow-2xs hover:shadow-sm transition-all cursor-pointer group"
           >
             <div class="min-w-0 flex-1 space-y-1">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${meta.pill}">${meta.flag} ${meta.name}</span>
                 <span class="text-[10px] font-semibold px-2 py-0.5 rounded border ${item.badgeCls}">${item.badgeLabel}</span>
               </div>
-              <div class="text-xs sm:text-[13px] font-bold text-[#212529] group-hover:text-[#714B67] truncate">${escapeDashHtml(item.title)}</div>
+              <div class="text-xs sm:text-[13px] font-bold text-[#212529] group-hover:text-[#008481] truncate">${escapeDashHtml(item.title)}</div>
               ${item.snippet ? `<div class="text-[11px] text-[#6C757D] truncate">${escapeDashHtml(item.snippet)}</div>` : ""}
             </div>
-            <span class="shrink-0 text-[11px] font-bold text-[#714B67] bg-[#F4EFF2] group-hover:bg-[#714B67] group-hover:text-white px-2.5 py-1 rounded-lg transition-colors">
-              Go →
+            <span class="shrink-0 text-[11px] font-bold text-white bg-[#714B67] group-hover:bg-[#008481] px-2.5 py-1 rounded-lg shadow-2xs transition-colors whitespace-nowrap">
+              Open Card →
             </span>
           </button>
         `;
       }).join("");
 
+      const pillarsHtml = indexedPillars.map(({ item, idx }) => {
+        const meta = DASH_COUNTRY_META[item.country] || { name: item.country, flag: "🌍", pill: "bg-gray-50 text-gray-700 border-gray-200" };
+        const uid = `${item.country}:${item.action.key}`;
+        const isOpen = dashboardExpandedPillars.has(uid);
+        return `
+          <div class="rounded-xl bg-[#F8FAFF] border border-indigo-200/80 hover:border-indigo-300 overflow-hidden transition-all shadow-2xs">
+            <div
+              role="button"
+              tabindex="0"
+              onclick="toggleDashboardPillarExpand(${idx}, event)"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleDashboardPillarExpand(${idx}, event);}"
+              class="w-full px-3 py-2 flex items-center justify-between gap-2.5 text-left cursor-pointer select-none hover:bg-indigo-50/70 transition-colors"
+              title="Click to expand quick definition right here"
+            >
+              <div class="min-w-0 flex-1 space-y-0.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${meta.pill}">${meta.flag} ${meta.name}</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-white text-indigo-800 border border-indigo-200">${item.pillarIcon} ${escapeDashHtml(item.pillarTitle)}</span>
+                  <span class="text-[9.5px] font-mono font-semibold text-indigo-700/80">${escapeDashHtml(item.pillarBadge)}</span>
+                </div>
+                <p id="dash-pillar-prev-${idx}" class="text-[11px] text-[#475569] truncate ${isOpen ? "hidden" : ""}">${escapeDashHtml(item.snippet)}</p>
+              </div>
+              <span class="shrink-0 inline-flex items-center gap-1 text-[10.5px] font-bold text-indigo-700 bg-white border border-indigo-200 px-2 py-1 rounded-lg shadow-2xs whitespace-nowrap">
+                <span id="dash-pillar-lbl-${idx}">${isOpen ? "Hide info" : "View info"}</span>
+                <svg id="dash-pillar-chev-${idx}" class="w-3 h-3 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </span>
+            </div>
+
+            <!-- Inline Expandable Reference Definition -->
+            <div id="dash-pillar-body-${idx}" class="${isOpen ? "" : "hidden"} px-3.5 py-2.5 bg-white border-t border-indigo-100 space-y-2 text-xs">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="space-y-1 sm:border-r sm:border-indigo-100 sm:pr-2.5">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-700 block">What it is:</span>
+                  <div class="text-[11.5px] text-[#334155] leading-relaxed">${item.whatHtml}</div>
+                </div>
+                ${item.whyHtml ? `
+                <div class="space-y-1">
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-700 block">${escapeDashHtml(item.whyLabel)}</span>
+                  <div class="text-[11.5px] text-[#334155] leading-relaxed">${item.whyHtml}</div>
+                </div>
+                ` : ""}
+              </div>
+              <div class="pt-1.5 border-t border-slate-100 flex items-center justify-between gap-2 text-[10.5px]">
+                <span class="text-slate-500">Definition shown directly from Unique Characteristics</span>
+                <button
+                  type="button"
+                  onclick="jumpToDashboardResult(${idx}); event.stopPropagation();"
+                  class="font-semibold text-indigo-700 hover:text-indigo-900 hover:underline cursor-pointer"
+                >
+                  Open in ${meta.name} Hub ↗
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const cardsSection = indexedCards.length > 0 ? `
+        <div class="p-3 space-y-2 bg-[#FCFDFD] ${isDefIntent && indexedPillars.length > 0 ? "border-t border-[#E2E8F0]" : ""}">
+          <div class="flex items-center justify-between gap-2 px-0.5 flex-wrap">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#714B67]">📂 Main Cards &amp; Configurations (${indexedCards.length})</span>
+            </div>
+            <span class="text-[10.5px] font-semibold text-[#008481] bg-[#E6F6F5] px-2 py-0.5 rounded-full border border-[#00A09D]/30">
+              👆 Click any card to go there
+            </span>
+          </div>
+          <div class="space-y-1.5">
+            ${cardsHtml}
+          </div>
+        </div>
+      ` : "";
+
+      const pillarsSection = indexedPillars.length > 0 ? `
+        <div class="p-3 space-y-2 bg-[#F5F7FC] ${!isDefIntent && indexedCards.length > 0 ? "border-t border-[#E2E8F0]" : ""}">
+          <div class="flex items-center justify-between gap-2 px-0.5 flex-wrap">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-800">✨ Unique Characteristics — Concept Definitions (${indexedPillars.length})</span>
+            </div>
+            <span class="text-[10.5px] font-semibold text-indigo-700 bg-white px-2 py-0.5 rounded-full border border-indigo-200">
+              ${isDefIntent ? "📖 Expanded definition shown first" : "📖 Expand to read right here"}
+            </span>
+          </div>
+          <div class="space-y-1.5">
+            ${pillarsHtml}
+          </div>
+        </div>
+      ` : "";
+
+      const orderedBodyHtml = (isDefIntent && indexedPillars.length > 0)
+        ? `${pillarsSection}${cardsSection}`
+        : `${cardsSection}${pillarsSection}`;
+
       resultsEl.innerHTML = `
         <div class="px-3.5 py-2 bg-[#FAF7F9] border-b border-[#E9ECEF] flex items-center justify-between text-[11px] text-[#495057]">
-          <span class="font-bold text-[#714B67]">${matched.length} ${matched.length === 1 ? "result" : "results"} found across LATAM Hub${matched.length > 25 ? " (showing top 25)" : ""}</span>
-          <span class="text-[#6C757D] hidden sm:inline">Click any item or press <strong>Enter</strong> to open</span>
+          <span class="font-bold text-[#714B67]">${matched.length} ${matched.length === 1 ? "match" : "matches"} across LATAM Hub${matched.length > 30 ? " (showing top 30)" : ""}</span>
+          <span class="text-[#6C757D] hidden sm:inline">${isDefIntent && indexedPillars.length > 0 ? "Definition shown first &bull; Related cards below" : "Cards shown first &bull; Definitions expand inline"}</span>
         </div>
-        <div class="max-h-[360px] overflow-y-auto divide-y divide-[#F1F3F5]">
-          ${rowsHtml}
+        ${suggestionsBarHtml}
+        <div class="max-h-[450px] overflow-y-auto">
+          ${orderedBodyHtml}
         </div>
       `;
       resultsEl.classList.remove("hidden");
@@ -17705,6 +18344,328 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       }
     }
 
+    // ────────────────────────────────────────────────
+    // CUTE INTERACTIVE LATAM HUB GUIDE (LUMI)
+    // ────────────────────────────────────────────────
+    let latamGuideInitialized = false;
+    let latamGuideMode = false;
+
+    function toggleLatamGuide(forceState) {
+      const panel = document.getElementById("latamGuidePanel");
+      const toggleBtn = document.getElementById("dashboardGuideToggleBtn");
+      const capiImg = document.getElementById("dashboardCapiImg");
+      const shell = document.getElementById("dashboardSearchShell");
+      const inp = document.getElementById("dashboardSearchInput");
+      const clearBtn = document.getElementById("dashboardSearchClearBtn");
+      const askBtn = document.getElementById("dashboardGuideAskBtn");
+      const resultsEl = document.getElementById("dashboardSearchResults");
+      const quickEl = document.getElementById("dashboardQuickQuestions");
+      const magIcon = document.getElementById("dashboardSearchMagIcon");
+      if (!panel) return;
+
+      const shouldOpen = typeof forceState === "boolean" ? forceState : !latamGuideMode;
+      latamGuideMode = shouldOpen;
+
+      if (shouldOpen) {
+        panel.classList.remove("hidden");
+        if (resultsEl) resultsEl.classList.add("hidden");
+        if (quickEl) quickEl.classList.add("hidden");
+        if (clearBtn) clearBtn.classList.add("hidden");
+        if (askBtn) askBtn.classList.remove("hidden");
+        if (toggleBtn) toggleBtn.setAttribute("aria-pressed", "true");
+        if (capiImg) {
+          capiImg.className = "w-16 h-16 object-contain drop-shadow-[0_0_8px_rgba(0,160,157,0.5)] group-hover:scale-105 transition-transform shrink-0";
+        }
+        if (shell) {
+          shell.className = "relative flex-1 flex items-center min-w-0 rounded-xl bg-white border-2 border-[#00A09D] shadow-sm transition-all overflow-hidden";
+        }
+        if (magIcon) magIcon.classList.add("hidden");
+        if (inp) {
+          inp.value = "";
+          inp.placeholder = "Guide ON — Ask Capi how to use this hub (or toggle Capi OFF to search)...";
+          setTimeout(() => inp.focus(), 60);
+        }
+        if (!latamGuideInitialized) {
+          resetLatamGuideChat();
+        }
+      } else {
+        panel.classList.add("hidden");
+        if (askBtn) askBtn.classList.add("hidden");
+        if (toggleBtn) toggleBtn.setAttribute("aria-pressed", "false");
+        if (capiImg) {
+          capiImg.className = "w-16 h-16 object-contain drop-shadow-xs group-hover:scale-105 transition-transform shrink-0";
+        }
+        if (shell) {
+          shell.className = "relative flex-1 flex items-center min-w-0 rounded-xl bg-[#F8F9FA] focus-within:bg-white border-2 border-[#714B67]/25 focus-within:border-[#714B67] shadow-2xs transition-all overflow-hidden";
+        }
+        if (magIcon) magIcon.classList.remove("hidden");
+        if (inp) {
+          inp.value = "";
+          inp.placeholder = "Search any keyword across all hubs (e.g., Carta Porte, DTE 52, Acuse de Recibo, CFDI40171, CNPJ)...";
+        }
+        if (quickEl) quickEl.classList.remove("hidden");
+        if (resultsEl) resultsEl.classList.add("hidden");
+      }
+    }
+
+    function submitUnifiedGuideQuery() {
+      const inp = document.getElementById("dashboardSearchInput");
+      if (!inp) return;
+      const val = inp.value.trim();
+      if (!val) {
+        askLatamGuide("How do I use this hub?");
+        return;
+      }
+      inp.value = "";
+      askLatamGuide(val);
+    }
+
+    function appendLatamGuideMessage(role, htmlBody, actionButtons = []) {
+      const container = document.getElementById("latamGuideMessages");
+      if (!container) return;
+
+      const wrap = document.createElement("div");
+      if (role === "user") {
+        wrap.className = "flex justify-end";
+        wrap.innerHTML = `
+          <div class="max-w-[85%] px-3 py-2 rounded-2xl rounded-br-sm bg-[#714B67] text-white text-xs leading-relaxed shadow-2xs">
+            ${htmlBody}
+          </div>
+        `;
+      } else {
+        wrap.className = "flex items-start gap-2";
+        const btnsHtml = actionButtons.length > 0 ? `
+          <div class="mt-2 pt-1.5 border-t border-slate-100 flex items-center gap-1.5 flex-wrap">
+            ${actionButtons.map(b => `
+              <button type="button" onclick="${escapeDashHtml(b.onclick)}" class="px-2 py-1 rounded-lg text-[10.5px] font-bold transition-colors cursor-pointer ${b.cls || 'bg-[#E6F6F5] hover:bg-[#D1F0EE] text-[#008481] border border-[#00A09D]/30'}">
+                ${escapeDashHtml(b.label)}
+              </button>
+            `).join("")}
+          </div>
+        ` : "";
+        wrap.innerHTML = `
+          <div class="w-6 h-6 rounded-full bg-[#E6F6F5] border border-[#00A09D]/30 flex items-center justify-center shrink-0 mt-0.5 text-[11px]">🍊</div>
+          <div class="flex-1 bg-white border border-[#E2E8F0] rounded-2xl rounded-tl-sm px-3 py-2 text-xs text-[#334155] leading-relaxed shadow-2xs">
+            ${htmlBody}
+            ${btnsHtml}
+          </div>
+        `;
+      }
+      container.appendChild(wrap);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function resetLatamGuideChat() {
+      const container = document.getElementById("latamGuideMessages");
+      if (!container) return;
+      container.innerHTML = "";
+      latamGuideInitialized = true;
+      appendLatamGuideMessage(
+        "guide",
+        `
+          <p class="font-bold text-[#004D4B] mb-1.5">Hi! I'm Capi, your LATAM Hub Guide 👋</p>
+          <div class="px-2.5 py-2 rounded-lg bg-[#E6F6F5]/90 border-l-4 border-l-[#00A09D] border border-[#00A09D]/25 text-[11px] text-[#004D4B] leading-relaxed mb-2">
+            <strong>💡 Why this Hub exists:</strong> Created to help you learn <strong>basic definitions</strong> of LATAM concepts, <strong>quickly identify the standard flow in Odoo</strong>, and <strong>fill in missing knowledge gaps</strong> when trying to replicate flows in testing.
+          </div>
+          <p class="text-[11.5px] text-[#334155] leading-relaxed">
+            You can look for any flow from this search bar or within any of the country hubs. You can look here or click on any of the countries to get started.
+          </p>
+        `,
+        [
+          {
+            label: "🔍 Back to Normal Search",
+            onclick: "toggleLatamGuide(false)"
+          }
+        ]
+      );
+    }
+
+    function focusDashboardSearchFromGuide() {
+      if (latamGuideMode) toggleLatamGuide(false);
+      const inp = document.getElementById("dashboardSearchInput");
+      if (inp) {
+        inp.scrollIntoView({ behavior: "smooth", block: "center" });
+        setTimeout(() => inp.focus(), 140);
+      }
+    }
+
+    function getLatamGuideReply(rawQuestion) {
+      const qNorm = normalizeDashSearchText(rawQuestion);
+
+      // 1. How to use this hub / general tour
+      if (/\b(how to use|how do i use|use this|tour|new here|start|overview|what is this hub|what is this|help me)\b/.test(qNorm)) {
+        return {
+          html: `
+            <p class="font-bold text-[#4A2C43] mb-1">🧭 Quick 3-Step Tour of the LATAM Hub</p>
+            <ol class="space-y-1.5 text-[11px] list-decimal pl-4">
+              <li><strong>Pick a Country Card:</strong> Click once on any country card to check <em>Invoices Sent To</em> &amp; key highlights. Click again to enter that country's full hub!</li>
+              <li><strong>Search Anything at the Top:</strong> Ask a concept question (e.g. <em>"What are CAFs?"</em>) for inline definitions, or type a flow/error (e.g. <em>"DTE 52"</em>, <em>"CFDI40171"</em>) to jump straight to that card.</li>
+              <li><strong>Explore Inside Any Hub:</strong> Every hub has <strong>Unique Characteristics</strong> (quick concepts), <strong>Basic Configuration</strong> (setup checklists), and <strong>Flow Cards</strong> with screenshots &amp; videos.</li>
+            </ol>
+          `,
+          actions: [
+            { label: "🔍 Try Searching", onclick: "focusDashboardSearchFromGuide()" },
+            { label: "🇲🇽 Open Mexico Hub", onclick: "setCountry('mexico')" },
+            { label: "🇨🇱 Open Chile Hub", onclick: "setCountry('chile')" }
+          ]
+        };
+      }
+
+      // 2. How does the search bar work?
+      if (/\b(search|search bar|searchbar|find|lookup|look up|ask|cafs|question)\b/.test(qNorm) && !/\berror\b/.test(qNorm)) {
+        return {
+          html: `
+            <p class="font-bold text-[#008481] mb-1">🔍 How the Dashboard Search Bar Works</p>
+            <ul class="space-y-1 text-[11px] list-disc pl-4">
+              <li><strong>Ask a Definition Question</strong> (like <em>"What are CAFs?"</em> or <em>"What is a PAC?"</em>): Shows <strong>Unique Characteristics first</strong> and expands the answer right inside the search bar!</li>
+              <li><strong>Search a Flow or Keyword</strong> (like <em>"Carta Porte"</em> or <em>"DTE 52"</em>): Shows <strong>Main Cards &amp; Configurations first</strong> — click <strong>Open Card →</strong> to jump straight there.</li>
+              <li><strong>Universal Matching:</strong> Searches English &amp; Spanish errors, setup steps, and all countries accent-insensitively.</li>
+            </ul>
+          `,
+          actions: [
+            { label: '💡 Try "What are CAFs?"', onclick: "askDashboardQuestion('What are CAFs?'); focusDashboardSearchFromGuide();" },
+            { label: '🔄 Try "DTE 52"', onclick: "askDashboardQuestion('DTE 52'); focusDashboardSearchFromGuide();" }
+          ]
+        };
+      }
+
+      // 3. Unique Characteristics explanation
+      if (/\b(unique|characteristic|characteristics|pillar|pillars|concept|concepts|definition|definitions)\b/.test(qNorm)) {
+        return {
+          html: `
+            <p class="font-bold text-indigo-800 mb-1">✨ What are Unique Characteristics?</p>
+            <p class="text-[11px]">Each country has key fiscal concepts that work differently from other countries — such as <strong>PAC</strong> &amp; <strong>PPD/PUE</strong> in Mexico, <strong>CAF</strong> &amp; <strong>Acuse de Recibo</strong> in Chile, <strong>Clave de Acceso</strong> in Ecuador, <strong>CAE</strong> in Argentina, or <strong>CUFE</strong> in Colombia.</p>
+            <p class="text-[11px] mt-1">You can click those buttons inside any country hub OR expand them directly from the dashboard search bar without leaving this page!</p>
+          `,
+          actions: [
+            { label: '💡 Example: "What is Acuse de Recibo?"', onclick: "askDashboardQuestion('What is Acuse de Recibo?'); focusDashboardSearchFromGuide();" }
+          ]
+        };
+      }
+
+      // 4. Common Errors (Mexico SAT & PAC)
+      if (/\b(error|errors|common error|cfdi40|crp20|codigo|spanish|english|translate|copy error)\b/.test(qNorm)) {
+        return {
+          html: `
+            <p class="font-bold text-[#92400E] mb-1">⚠️ Checking Common SAT &amp; PAC Errors (Mexico)</p>
+            <ul class="space-y-1 text-[11px] list-disc pl-4">
+              <li>Open the <strong>Mexico Hub</strong> and click the amber <strong>Common SAT &amp; PAC Errors</strong> panel next to Basic Configuration (or type an error code right in the top search bar!).</li>
+              <li>Use the <strong>🇬🇧 EN / 🇲🇽 ES</strong> toggle to switch between English and original Spanish SAT messages.</li>
+              <li>Click the <strong>Copy</strong> icon on any error badge to copy codes like <code>CFDI40171</code> to your clipboard!</li>
+            </ul>
+          `,
+          actions: [
+            {
+              label: "⚠️ Open Mexico Common Errors",
+              onclick: "setCountry('mexico'); if (!document.getElementById('mxErrorsDrawer')?.classList.contains('open')) toggleMxErrorsDrawer();"
+            }
+          ]
+        };
+      }
+
+      // 5. Screenshots, Hover Popovers, Videos & Docs
+      if (/\b(screenshot|screenshots|camera|hover|image|images|zoom|lightbox|video|videos|youtube|forum|docs|documentation)\b/.test(qNorm)) {
+        return {
+          html: `
+            <p class="font-bold text-[#0039A6] mb-1">📸 Interactive Screenshots, Videos &amp; Links</p>
+            <ul class="space-y-1 text-[11px] list-disc pl-4">
+              <li><strong>Hover over any 📸 link or step card</strong> to pop up highlighted Odoo screenshots without losing your place.</li>
+              <li><strong>Click underlined screenshot links</strong> marked <em>Click to enlarge</em> to zoom full-screen and switch views.</li>
+              <li><strong>Direct Timestamps &amp; Docs:</strong> Inside expanded cards, YouTube buttons jump straight to the exact timestamp of that flow, alongside official Odoo Docs and Forum links!</li>
+            </ul>
+          `,
+          actions: [
+            { label: "🇨🇱 See Chile Steps & Previews", onclick: "setCountry('chile')" }
+          ]
+        };
+      }
+
+      // 6. Brazil Avalara Ticket Creation
+      if (/\b(brazil|brasil|avalara|ticket|cnpj|tetra|portuguese|paste|anexo)\b/.test(qNorm)) {
+        return {
+          html: `
+            <p class="font-bold text-green-800 mb-1">🇧🇷 Using Brazil's Avalara Ticket Creation Form</p>
+            <ul class="space-y-1 text-[11px] list-disc pl-4">
+              <li>Inside the <strong>Brazil Hub</strong>, expand <strong>Avalara Ticket Creation</strong>. Remember: only certified Brazil experts can open Avalara tickets — this form helps us prepare everything in <strong>Portuguese</strong>!</li>
+              <li>Enable <strong>Edit Mode</strong> to fill out fields, tick <em>Produção/Sandbox</em> and note types (<em>NF-e/NFC-e/NFS-e</em>), and hover over <strong>CNPJ</strong> or <strong>ID da API</strong> to see where to find them in Odoo (Developer Mode).</li>
+              <li>You can even <strong>paste screenshots</strong> into <em>Anexos</em> and copy the filled template!</li>
+            </ul>
+          `,
+          actions: [
+            { label: "🇧🇷 Open Brazil Avalara Card", onclick: "setCountry('brazil'); openBrazilConfigGuide();" }
+          ]
+        };
+      }
+
+      // 7. Basic Configuration & Countries
+      if (/\b(config|configuration|setup|country|countries|active|coming soon|panama|peru|uruguay|guatemala|dominican|argentina|colombia|ecuador|chile|mexico)\b/.test(qNorm)) {
+        return {
+          html: `
+            <p class="font-bold text-[#4A2C43] mb-1">🌍 Active Countries &amp; Basic Configurations</p>
+            <p class="text-[11px]">The hub has <strong>6 active hubs</strong> (🇲🇽 Mexico, 🇨🇱 Chile, 🇪🇨 Ecuador, 🇦🇷 Argentina, 🇨🇴 Colombia, 🇧🇷 Brazil) and <strong>5 Coming Soon</strong> previews (🇵🇪 Peru, 🇺🇾 Uruguay, 🇬🇹 Guatemala, 🇩🇴 Dominican Republic, 🇵🇦 Panama).</p>
+            <p class="text-[11px] mt-1">At the top of each active hub, expand <strong>Basic Configuration</strong> for certificates, journals, test modes, and prerequisites before testing flows.</p>
+          `,
+          actions: [
+            { label: "🇦🇷 Argentina Services", onclick: "setCountry('argentina'); if(!document.getElementById('configDrawer')?.classList.contains('open')) toggleConfigDrawer();" },
+            { label: "🇪🇨 Ecuador POS Setup", onclick: "setCountry('ecuador')" }
+          ]
+        };
+      }
+
+      // 8. Live Catalog Match Fallback (if they asked Lumi about a specific topic/error!)
+      const parsed = parseDashboardQuery(rawQuestion);
+      if (parsed.coreTokens.length > 0) {
+        const catalog = buildDashboardSearchCatalog();
+        const matches = catalog.filter(entry => parsed.coreTokens.every(tok => entry.searchNorm.includes(tok)));
+        if (matches.length > 0) {
+          const top = matches[0];
+          const meta = DASH_COUNTRY_META[top.country] || { name: top.country, flag: "🌍" };
+          return {
+            html: `
+              <p class="font-bold text-[#4A2C43] mb-1">🔎 I found ${matches.length} ${matches.length === 1 ? "result" : "results"} in the hub for "${escapeDashHtml(rawQuestion)}"!</p>
+              <p class="text-[11px]">Top match in <strong>${meta.flag} ${meta.name}</strong>: <strong>${escapeDashHtml(top.title)}</strong></p>
+              ${top.snippet ? `<p class="text-[11px] text-[#6C757D] mt-1">${escapeDashHtml(top.snippet)}</p>` : ""}
+            `,
+            actions: [
+              {
+                label: "🔍 Show All in Search Bar",
+                onclick: `askDashboardQuestion('${rawQuestion.replace(/'/g, "\\'")}'); focusDashboardSearchFromGuide();`
+              }
+            ]
+          };
+        }
+      }
+
+      // 9. Warm Friendly Default Help
+      return {
+        html: `
+          <p class="font-bold text-[#4A2C43] mb-1">✨ I'm here to help you navigate the LATAM Hub!</p>
+          <p class="text-[11px]">Try asking me things like:</p>
+          <ul class="mt-1 space-y-0.5 list-disc pl-4 text-[11px] text-[#475569]">
+            <li><em>"How do I use this hub?"</em></li>
+            <li><em>"How does the search bar work?"</em></li>
+            <li><em>"How do I check Mexico common errors?"</em></li>
+            <li><em>"What do the 📸 screenshot links do?"</em></li>
+            <li><em>"How does Brazil's Avalara form work?"</em></li>
+          </ul>
+        `,
+        actions: [
+          { label: "🧭 Give me the Quick Tour", onclick: "askLatamGuide('How do I use this hub?')" }
+        ]
+      };
+    }
+
+    function askLatamGuide(questionText) {
+      const q = String(questionText || "").trim();
+      if (!q) return;
+      if (!latamGuideInitialized) resetLatamGuideChat();
+      appendLatamGuideMessage("user", escapeDashHtml(q));
+      const reply = getLatamGuideReply(q);
+      setTimeout(() => {
+        appendLatamGuideMessage("guide", reply.html, reply.actions || []);
+      }, 140);
+    }
+
     // General aliases for compatibility
     const showScreenshotHover = showStep1Screenshot;
     const hideScreenshotHover = hideStep1Screenshot;
@@ -17775,7 +18736,7 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       if (confirm("Reset to the official Odoo LATAM dataset?")) {
         localStorage.removeItem("odoo_mexico_hub_data");
         localStorage.removeItem("odoo_latam_hub_data");
-        state.items = [...MEXICO_OFFICIAL_DATA, ...CHILE_OFFICIAL_DATA, ...ECUADOR_OFFICIAL_DATA];
+        state.items = [...MEXICO_OFFICIAL_DATA, ...CHILE_OFFICIAL_DATA, ...ECUADOR_OFFICIAL_DATA, ...ARGENTINA_OFFICIAL_DATA];
         renderFilters();
         renderCards();
       }
