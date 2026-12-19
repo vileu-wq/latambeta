@@ -8029,7 +8029,7 @@
         id: "mx-invoice-considerations",
         country: "mexico",
         category: "considerations",
-        title: "Basic Invoice Considerations: Negative Lines Not Allowed (SAT)",
+        title: "Basic Invoice Considerations (SAT)",
         module: "l10n_mx_edi (CFDI 4.0 Rules)",
         flowType: "Key Rules",
         scope: "Not a Flow · Validation Rules",
@@ -8893,7 +8893,10 @@
       query: "",
       items: [],
       showAllCards: false,
-      expandedIds: new Set()
+      expandedIds: new Set(),
+      dismissedIds: new Set(),
+      dismissedHistory: [],
+      lastQuery: ""
     };
 
     // ────────────────────────────────────────────────
@@ -9995,6 +9998,27 @@
       }
     }
 
+    function dismissCardFromView(id, event) {
+      if (event) event.stopPropagation();
+      if (!state.dismissedIds.has(id)) {
+        state.dismissedIds.add(id);
+        state.dismissedHistory.push(id);
+      }
+      renderCards();
+    }
+
+    function undoLastDismissedCard() {
+      const lastId = state.dismissedHistory.pop();
+      if (lastId) state.dismissedIds.delete(lastId);
+      renderCards();
+    }
+
+    function restoreDismissedCards() {
+      state.dismissedIds.clear();
+      state.dismissedHistory = [];
+      renderCards();
+    }
+
     function toggleCard(id, event) {
       if (event && event.target.closest('button, a, input, textarea')) return;
       const drawer = document.getElementById(`drawer-${id}`);
@@ -10122,6 +10146,13 @@
           return queryTokens.every(token => searchPool.includes(token));
         });
       }
+
+      // Hub Rule: Basic Invoice Considerations cards ALWAYS appear at the top of search results
+      filtered = [...filtered].sort((a, b) => {
+        const aTop = a.category === "considerations" ? 0 : 1;
+        const bTop = b.category === "considerations" ? 0 : 1;
+        return aTop - bTop;
+      });
 
       return filtered;
     }
@@ -12133,20 +12164,51 @@
       // Query entered or showAllCards: hide the initial prompt
       if (searchPrompt) searchPrompt.classList.add("hidden");
 
-      const filtered = getFilteredItems();
-      const matchedMxErrors = (state.country === 'mexico' && state.query)
+      if (state.query !== state.lastQuery) {
+        state.dismissedIds.clear();
+        state.dismissedHistory = [];
+        state.lastQuery = state.query;
+      }
+      const rawFiltered = getFilteredItems();
+      const filtered = state.query
+        ? rawFiltered.filter(i => !state.dismissedIds.has(i.id))
+        : rawFiltered;
+      const hiddenCount = state.query ? (rawFiltered.length - filtered.length) : 0;
+      const showDismissX = Boolean(state.query) && filtered.length > 1;
+      const renderDismissBtnHtml = (id) => showDismissX ? `
+        <button
+          type="button"
+          onclick="dismissCardFromView('${id}', event)"
+          class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-white hover:bg-red-50 text-[#6C757D] hover:text-red-600 border border-[#CBD5E1] hover:border-red-300 shadow-xs flex items-center justify-center text-[11px] font-bold transition-all cursor-pointer z-10"
+          title="Remove card from current search view"
+          aria-label="Remove card from view"
+        >✕</button>
+      ` : '';
+      const rawMatchedMxErrors = (state.country === 'mexico' && state.query)
         ? getMatchingMxErrors(state.query)
         : [];
+      const mxErrorsHidden = Boolean(state.query) && state.dismissedIds.has("__mx_errors_block__");
+      const matchedMxErrors = mxErrorsHidden ? [] : rawMatchedMxErrors;
+      const totalHiddenCount = hiddenCount + ((mxErrorsHidden && rawMatchedMxErrors.length > 0) ? 1 : 0);
+      const showMxErrBlockX = matchedMxErrors.length > 0 && filtered.length > 0;
 
       const flowNoun = filtered.length === 1 ? "card" : "cards";
       const errNoun = matchedMxErrors.length === 1 ? "SAT error" : "SAT errors";
       if (cardCountEl) {
+        let countText = "";
         if (filtered.length > 0 && matchedMxErrors.length > 0) {
-          cardCountEl.textContent = `Showing ${filtered.length} ${flowNoun} · ${matchedMxErrors.length} ${errNoun}`;
+          countText = `Showing ${filtered.length} ${flowNoun} · ${matchedMxErrors.length} ${errNoun}`;
         } else if (matchedMxErrors.length > 0) {
-          cardCountEl.textContent = `Showing ${matchedMxErrors.length} ${errNoun}`;
+          countText = `Showing ${matchedMxErrors.length} ${errNoun}`;
         } else {
-          cardCountEl.textContent = `Showing ${filtered.length} ${flowNoun}`;
+          countText = `Showing ${filtered.length} ${flowNoun}`;
+        }
+        if (totalHiddenCount > 0) {
+          const undoBtn = `<button type="button" onclick="undoLastDismissedCard()" class="ml-1.5 px-2 py-0.5 rounded-full bg-white hover:bg-[#F4EFF2] text-[#714B67] text-[10px] font-bold border border-[#714B67]/30 transition-colors cursor-pointer" title="Undo last removed card or block">Undo ↩</button>`;
+          const showAllBtn = totalHiddenCount > 1 ? ` <button type="button" onclick="restoreDismissedCards()" class="px-2 py-0.5 rounded-full bg-gray-100 hover:bg-gray-200 text-[#495057] text-[10px] font-semibold border border-gray-300 transition-colors cursor-pointer" title="Show all hidden cards">Show all ${totalHiddenCount} ↺</button>` : '';
+          cardCountEl.innerHTML = `${countText} ${undoBtn}${showAllBtn}`;
+        } else {
+          cardCountEl.textContent = countText;
         }
       }
       if (expandAllBtn) {
@@ -12164,7 +12226,7 @@
       if (emptyState) emptyState.classList.add("hidden");
 
       const mxErrorsSearchHtml = matchedMxErrors.length > 0
-        ? renderMxErrorsInMainSearch(matchedMxErrors)
+        ? renderMxErrorsInMainSearch(matchedMxErrors, showMxErrBlockX)
         : "";
 
       const hasMainCartaPorte = filtered.some(i => i.id === 'mx-flow-carta-porte');
@@ -12182,7 +12244,8 @@
             ? 'hidden w-full lg:w-52'
             : 'w-full lg:w-52';
         return `
-          <div id="card-${mini.id}" class="${expVisCls} shrink-0 bg-[#F8FEFD] border border-dashed border-[#00A09D]/70 border-t-4 border-t-[#00A09D] rounded-2xl p-3 sm:p-4 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between group/mini">
+          <div id="card-${mini.id}" class="relative ${expVisCls} shrink-0 bg-[#F8FEFD] border border-dashed border-[#00A09D]/70 border-t-4 border-t-[#00A09D] rounded-2xl p-3 sm:p-4 shadow-2xs hover:shadow-md transition-all flex flex-col justify-between group/mini">
+            ${renderDismissBtnHtml(mini.id)}
             <div onclick="toggleCard('${mini.id}', event)" class="cursor-pointer select-none flex-1 flex flex-col justify-between">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2 flex-wrap min-w-0">
@@ -12309,7 +12372,8 @@
         const attachExportRight = (item.id === 'mx-flow-carta-porte' && exportMiniItem);
         const bothCpCollapsed = attachExportRight && !isExpanded && !state.expandedIds.has('mx-flow-carta-porte-export');
         return `${attachExportRight ? `<div id="cp-pair-wrapper" class="flex flex-col ${bothCpCollapsed ? 'lg:flex-row items-stretch' : ''} gap-3">` : ''}
-          <div id="card-${item.id}" class="${cardShellStyle} ${borderStyle} shadow-2xs hover:shadow-md transition-shadow flex flex-col justify-between group">
+          <div id="card-${item.id}" class="relative ${cardShellStyle} ${borderStyle} shadow-2xs hover:shadow-md transition-shadow flex flex-col justify-between group">
+            ${renderDismissBtnHtml(item.id)}
 
             <!-- Clickable Card Header -->
             <div onclick="toggleCard('${item.id}', event)" class="cursor-pointer select-none ${item.isMiniCard ? 'space-y-1' : 'space-y-2'}">
@@ -17649,6 +17713,37 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
 
     let currentDashboardMatches = [];
     const dashboardExpandedPillars = new Set();
+    let dashboardDismissedKeys = new Set();
+    let dashboardDismissedHistory = [];
+    let dashboardLastRawQuery = "";
+
+    function getDashItemKey(entry) {
+      return `${entry.kind}:${entry.country}:${entry.action ? (entry.action.id || entry.action.elId || entry.action.key || entry.title) : entry.title}`;
+    }
+
+    function dismissDashboardSearchCard(idx, event) {
+      if (event) event.stopPropagation();
+      const entry = currentDashboardMatches[idx];
+      if (!entry) return;
+      const key = getDashItemKey(entry);
+      if (!dashboardDismissedKeys.has(key)) {
+        dashboardDismissedKeys.add(key);
+        dashboardDismissedHistory.push(key);
+      }
+      handleDashboardSearch();
+    }
+
+    function undoLastDashboardDismiss() {
+      const lastKey = dashboardDismissedHistory.pop();
+      if (lastKey) dashboardDismissedKeys.delete(lastKey);
+      handleDashboardSearch();
+    }
+
+    function restoreDashboardSearchCards() {
+      dashboardDismissedKeys.clear();
+      dashboardDismissedHistory = [];
+      handleDashboardSearch();
+    }
 
     function normalizeDashSearchText(str) {
       return String(str || "")
@@ -17699,6 +17794,7 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
         ].join(" ");
         catalog.push({
           kind: "flow",
+          isConsiderations: item.category === "considerations",
           country: item.country,
           badgeLabel: item.category === "considerations" ? "🧾 Considerations" : "🔄 Flow Card",
           badgeCls: item.category === "considerations" ? "bg-orange-50 text-[#9A3412] border-orange-300" : "bg-teal-50 text-[#008481] border-teal-200",
@@ -18020,11 +18116,19 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       if (clearBtn) clearBtn.classList.toggle("hidden", !hasInput);
       if (quickEl) quickEl.classList.toggle("hidden", hasInput);
 
+      if (rawQuery.trim() !== dashboardLastRawQuery) {
+        dashboardDismissedKeys.clear();
+        dashboardDismissedHistory = [];
+        dashboardLastRawQuery = rawQuery.trim();
+      }
+
       if (!hasInput || parsed.coreTokens.length === 0) {
         resultsEl.classList.add("hidden");
         resultsEl.innerHTML = "";
         currentDashboardMatches = [];
         dashboardExpandedPillars.clear();
+        dashboardDismissedKeys.clear();
+        dashboardDismissedHistory = [];
         return;
       }
 
@@ -18050,10 +18154,17 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
           }
           return { entry, score };
         })
-        .sort((a, b) => b.score - a.score)
+        .sort((a, b) => {
+          if (Boolean(a.entry.isConsiderations) !== Boolean(b.entry.isConsiderations)) {
+            return a.entry.isConsiderations ? -1 : 1;
+          }
+          return b.score - a.score;
+        })
         .map(x => x.entry);
 
-      currentDashboardMatches = matched.slice(0, 30);
+      const visibleMatched = matched.filter(e => !dashboardDismissedKeys.has(getDashItemKey(e)));
+      const dashHiddenCount = matched.length - visibleMatched.length;
+      currentDashboardMatches = visibleMatched.slice(0, 30);
 
       if (currentDashboardMatches.length === 0) {
         resultsEl.innerHTML = `
@@ -18118,33 +18229,50 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
         </div>
       ` : "";
 
+      const showDashDismissX = indexedCards.length > 1;
       const cardsHtml = indexedCards.map(({ item, idx }) => {
         const meta = DASH_COUNTRY_META[item.country] || { name: item.country, flag: "🌍", pill: "bg-gray-50 text-gray-700 border-gray-200" };
-        const leftAccent = item.kind === "flow"
-          ? "border-l-4 border-l-[#00A09D]"
-          : item.kind === "error"
-            ? "border-l-4 border-l-[#D98324]"
-            : item.kind === "config"
-              ? "border-l-4 border-l-[#714B67]"
-              : "border-l-4 border-l-slate-300";
+        const leftAccent = item.isConsiderations
+          ? "border-l-4 border-l-[#EA580C]"
+          : item.kind === "flow"
+            ? "border-l-4 border-l-[#00A09D]"
+            : item.kind === "error"
+              ? "border-l-4 border-l-[#D98324]"
+              : item.kind === "config"
+                ? "border-l-4 border-l-[#714B67]"
+                : "border-l-4 border-l-slate-300";
+        const rowTone = item.isConsiderations
+          ? "bg-[#FFF7ED] hover:bg-[#FFEDD5]/70 border-[#FDBA74] hover:border-[#EA580C]"
+          : "bg-white hover:bg-[#F0FDFB] border-[#E2E8F0] hover:border-[#00A09D]";
         return `
-          <button
-            type="button"
-            onclick="jumpToDashboardResult(${idx})"
-            class="w-full px-3.5 py-2.5 flex items-center justify-between gap-3 text-left bg-white hover:bg-[#F0FDFB] ${leftAccent} border border-[#E2E8F0] hover:border-[#00A09D] rounded-xl shadow-2xs hover:shadow-sm transition-all cursor-pointer group"
-          >
-            <div class="min-w-0 flex-1 space-y-1">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${meta.pill}">${meta.flag} ${meta.name}</span>
-                <span class="text-[10px] font-semibold px-2 py-0.5 rounded border ${item.badgeCls}">${item.badgeLabel}</span>
+          <div class="relative group/dashrow">
+            <button
+              type="button"
+              onclick="jumpToDashboardResult(${idx})"
+              class="w-full px-3.5 py-2.5 ${showDashDismissX ? 'pr-9' : ''} flex items-center justify-between gap-3 text-left ${rowTone} ${leftAccent} border rounded-xl shadow-2xs hover:shadow-sm transition-all cursor-pointer group"
+            >
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${meta.pill}">${meta.flag} ${meta.name}</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded border ${item.badgeCls}">${item.badgeLabel}</span>
+                </div>
+                <div class="text-xs sm:text-[13px] font-bold text-[#212529] group-hover:text-[#008481] truncate">${escapeDashHtml(item.title)}</div>
+                ${item.snippet ? `<div class="text-[11px] text-[#6C757D] truncate">${escapeDashHtml(item.snippet)}</div>` : ""}
               </div>
-              <div class="text-xs sm:text-[13px] font-bold text-[#212529] group-hover:text-[#008481] truncate">${escapeDashHtml(item.title)}</div>
-              ${item.snippet ? `<div class="text-[11px] text-[#6C757D] truncate">${escapeDashHtml(item.snippet)}</div>` : ""}
-            </div>
-            <span class="shrink-0 text-[11px] font-bold text-white bg-[#714B67] group-hover:bg-[#008481] px-2.5 py-1 rounded-lg shadow-2xs transition-colors whitespace-nowrap">
-              Open Card →
-            </span>
-          </button>
+              <span class="shrink-0 text-[11px] font-bold text-white bg-[#714B67] group-hover:bg-[#008481] px-2.5 py-1 rounded-lg shadow-2xs transition-colors whitespace-nowrap">
+                Open Card →
+              </span>
+            </button>
+            ${showDashDismissX ? `
+              <button
+                type="button"
+                onclick="dismissDashboardSearchCard(${idx}, event)"
+                class="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-white hover:bg-red-50 text-[#6C757D] hover:text-red-600 border border-[#CBD5E1] hover:border-red-300 shadow-2xs flex items-center justify-center text-[10px] font-bold transition-colors cursor-pointer"
+                title="Remove card from search results"
+                aria-label="Remove card from search results"
+              >✕</button>
+            ` : ""}
+          </div>
         `;
       }).join("");
 
@@ -18239,13 +18367,14 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
         </div>
       ` : "";
 
-      const orderedBodyHtml = (isDefIntent && indexedPillars.length > 0)
+      const hasConsiderationMatch = indexedCards.some(({ item }) => item.isConsiderations);
+      const orderedBodyHtml = (isDefIntent && indexedPillars.length > 0 && !hasConsiderationMatch)
         ? `${pillarsSection}${cardsSection}`
         : `${cardsSection}${pillarsSection}`;
 
       resultsEl.innerHTML = `
         <div class="px-3.5 py-2 bg-[#FAF7F9] border-b border-[#E9ECEF] flex items-center justify-between text-[11px] text-[#495057]">
-          <span class="font-bold text-[#714B67]">${matched.length} ${matched.length === 1 ? "match" : "matches"} across LATAM Hub${matched.length > 30 ? " (showing top 30)" : ""}</span>
+          <span class="font-bold text-[#714B67] flex items-center gap-2 flex-wrap"><span>${visibleMatched.length} ${visibleMatched.length === 1 ? "match" : "matches"} across LATAM Hub${visibleMatched.length > 30 ? " (showing top 30)" : ""}</span>${dashHiddenCount > 0 ? `<button type="button" onclick="undoLastDashboardDismiss()" class="px-2 py-0.5 rounded-full bg-white hover:bg-[#F4EFF2] text-[#714B67] text-[10px] font-bold border border-[#714B67]/30 cursor-pointer" title="Undo last removed card">Undo ↩</button>${dashHiddenCount > 1 ? `<button type="button" onclick="restoreDashboardSearchCards()" class="px-2 py-0.5 rounded-full bg-white hover:bg-gray-100 text-[#495057] text-[10px] font-semibold border border-gray-300 cursor-pointer" title="Show all hidden cards">Show all ${dashHiddenCount} ↺</button>` : ""}` : ""}</span>
           <span class="text-[#6C757D] hidden sm:inline">${isDefIntent && indexedPillars.length > 0 ? "Definition shown first &bull; Related cards below" : "Cards shown first &bull; Definitions expand inline"}</span>
         </div>
         ${suggestionsBarHtml}
@@ -19106,7 +19235,7 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       }).join("");
     }
 
-    function renderMxErrorsInMainSearch(matches) {
+    function renderMxErrorsInMainSearch(matches, allowDismiss = false) {
       const lang = mxErrorState.lang;
       const enCls = lang === "en"
         ? "px-2 py-1 rounded-md text-[11px] font-bold cursor-pointer bg-[#008481] text-white shadow-2xs"
@@ -19121,7 +19250,16 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       }).join("");
 
       return `
-        <div class="bg-white border-2 border-amber-300/80 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-3">
+        <div class="relative bg-white border-2 border-amber-300/80 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-3">
+          ${allowDismiss ? `
+            <button
+              type="button"
+              onclick="dismissCardFromView('__mx_errors_block__', event)"
+              class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-white hover:bg-red-50 text-[#6C757D] hover:text-red-600 border border-[#CBD5E1] hover:border-red-300 shadow-xs flex items-center justify-center text-[11px] font-bold transition-all cursor-pointer z-10"
+              title="Remove Common SAT & PAC Errors block from current search view"
+              aria-label="Remove Common SAT and PAC Errors block from view"
+            >✕</button>
+          ` : ''}
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-[#78350F] border border-amber-300">⚠️ Common SAT &amp; PAC Errors</span>
