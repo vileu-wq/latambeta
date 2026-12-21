@@ -426,6 +426,25 @@
             <span>Uruguay</span>
           </button>
 
+          <!-- Panama Tab -->
+          <button
+            id="country-tab-panama"
+            type="button"
+            onclick="setCountry('panama')"
+            class="px-2.5 py-1 rounded-md text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all flex items-center gap-1.5 cursor-pointer"
+            title="Switch to Panama (DGI, The Factory HKA & SFEP · v20.1+)"
+          >
+            <svg class="w-3.5 h-2.5 rounded-[1px] shadow-2xs shrink-0 overflow-hidden" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Panama">
+              <rect width="15" height="10" fill="#FFFFFF"/>
+              <rect x="15" width="15" height="10" fill="#DA121A"/>
+              <rect y="10" width="15" height="10" fill="#072357"/>
+              <rect x="15" y="10" width="15" height="10" fill="#FFFFFF"/>
+              <polygon points="7.5,2.2 8.2,4.3 10.4,4.3 8.6,5.6 9.3,7.7 7.5,6.4 5.7,7.7 6.4,5.6 4.6,4.3 6.8,4.3" fill="#072357"/>
+              <polygon points="22.5,12.2 23.2,14.3 25.4,14.3 23.6,15.6 24.3,17.7 22.5,16.4 20.7,17.7 21.4,15.6 19.6,14.3 21.8,14.3" fill="#DA121A"/>
+            </svg>
+            <span>Panama</span>
+          </button>
+
         </div>
 
         <!-- Hidden navSubtitle placeholder to maintain JS compatibility without cluttering navbar -->
@@ -433,7 +452,13 @@
       </div>
 
       <!-- Action Buttons -->
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2">
+        <!-- Global Hub EN / ES Language Toggle -->
+        <div id="hubLangToggle" class="inline-flex items-center rounded-lg bg-white/15 border border-white/25 p-0.5 shrink-0" role="group" aria-label="Hub Language">
+          <button type="button" id="hubLangBtn-en" onclick="setHubLang('en')" class="px-2 py-1 rounded-md text-[10.5px] font-bold transition-all cursor-pointer bg-white text-[#714B67] shadow-2xs" title="Switch hub language to English">🇬🇧 EN</button>
+          <button type="button" id="hubLangBtn-es" onclick="setHubLang('es')" class="px-2 py-1 rounded-md text-[10.5px] font-semibold transition-all cursor-pointer text-white/85 hover:text-white" title="Cambiar idioma del hub a Español">🇪🇸 ES</button>
+        </div>
+
         <button onclick="openAddModal()" class="flex items-center gap-1.5 bg-[#00A09D] hover:bg-[#008481] active:scale-95 text-white text-xs font-semibold px-3 py-1.5 rounded-lg shadow-sm transition-all">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
           <span>Add Card</span>
@@ -720,7 +745,7 @@
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <h2 class="text-xs font-bold uppercase tracking-wider text-[#714B67]">
-              Active Knowledge Hubs (7)
+              Active Knowledge Hubs (8)
             </h2>
           </div>
           <span class="text-[11px] text-[#6C757D]">Interactive Hub &amp; Flows</span>
@@ -1484,6 +1509,91 @@
             </div>
           </div>
 
+          <!-- 🇵🇦 Panama Card (Active Dashboard Block) -->
+          <div
+            id="dashboardCard-panama"
+            role="button"
+            tabindex="0"
+            onclick="handleDashboardCountryClick('panama', event)"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleDashboardCountryClick('panama', event);}"
+            class="group relative bg-white border border-[#E2E8F0] hover:border-[#072357] rounded-2xl p-2.5 sm:p-3 shadow-2xs hover:shadow-md transition-all duration-300 cursor-pointer select-none flex flex-col justify-between min-h-[195px] sm:min-h-[205px] min-w-0"
+          >
+            <div class="flex items-center justify-between">
+              <span class="text-[8.5px] font-bold uppercase tracking-wider bg-rose-50 text-[#DA121A] px-2 py-0.5 rounded-full border border-rose-200">
+                DGI · HKA · v20.1+
+              </span>
+              <button
+                id="dashboardChevron-panama"
+                type="button"
+                onclick="toggleDashboardCountryCollapse('panama', event)"
+                class="p-1 rounded-md text-[#6C757D] hover:text-[#072357] hover:bg-gray-100 transition-all cursor-pointer"
+                title="Toggle details"
+              >
+                <svg class="w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="flex flex-col items-center text-center py-2 sm:py-2.5 space-y-2">
+              <div class="w-14 h-9.5 sm:w-16 sm:h-10.5 rounded-lg overflow-hidden border border-black/10 shadow-2xs shrink-0 flex items-center justify-center bg-white transition-transform duration-300 group-hover:scale-105">
+                <svg class="w-full h-full object-cover" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Panama">
+                  <rect width="15" height="10" fill="#FFFFFF"/>
+                  <rect x="15" width="15" height="10" fill="#DA121A"/>
+                  <rect y="10" width="15" height="10" fill="#072357"/>
+                  <rect x="15" y="10" width="15" height="10" fill="#FFFFFF"/>
+                  <polygon points="7.5,2.2 8.2,4.3 10.4,4.3 8.6,5.6 9.3,7.7 7.5,6.4 5.7,7.7 6.4,5.6 4.6,4.3 6.8,4.3" fill="#072357"/>
+                  <polygon points="22.5,12.2 23.2,14.3 25.4,14.3 23.6,15.6 24.3,17.7 22.5,16.4 20.7,17.7 21.4,15.6 19.6,14.3 21.8,14.3" fill="#DA121A"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-lg sm:text-xl font-bold text-[#212529] group-hover:text-[#072357] transition-colors leading-tight">
+                  Panama
+                </h2>
+                <span class="text-[11px] text-[#6C757D] font-medium block mt-0.5">l10n_pa · SFEP (v20.1+)</span>
+              </div>
+            </div>
+
+            <div id="dashboardPrompt-panama" class="pt-2 border-t border-[#F1F3F5] flex items-center justify-center gap-1 text-[11px] text-[#072357] font-semibold transition-colors">
+              <span>View Invoices &amp; Characteristics</span>
+              <svg class="w-3 h-3 text-[#072357]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+
+            <div id="dashboardDrawer-panama" class="card-drawer">
+              <div class="card-drawer-inner">
+                <div class="pt-2.5 border-t border-[#F1F3F5] space-y-2.5">
+                  <div class="px-2 py-2 rounded-xl bg-slate-50 border border-[#072357]/20 text-center space-y-1">
+                    <div class="text-[8.5px] font-bold uppercase tracking-wider text-[#072357] flex items-center justify-center gap-1">
+                      <span>📨</span>
+                      <span>Invoices Sent To</span>
+                    </div>
+                    <div class="inline-flex flex-wrap items-center justify-center gap-1 text-[10.5px] font-bold text-[#072357] bg-white px-2 py-0.5 rounded-md border border-[#072357]/25 shadow-2xs w-full text-center leading-tight">
+                      <span>DGI</span>
+                      <span class="text-[8.5px] text-[#DA121A] font-semibold">(via The Factory HKA)</span>
+                    </div>
+                  </div>
+                  <div class="space-y-1 text-left">
+                    <span class="text-[8.5px] font-bold uppercase tracking-wider text-[#6C757D] block">Key Characteristics:</span>
+                    <div class="flex flex-col gap-1">
+                      <span class="w-full text-[8.5px] font-bold bg-[#072357]/10 text-[#072357] border border-[#072357]/20 px-2 py-0.5 rounded shadow-2xs flex items-center gap-1.5"><span>🏛️</span><span class="truncate">SFEP, DGI &amp; HKA (PAC)</span></span>
+                      <span class="w-full text-[8.5px] font-medium bg-[#F8F9FA] text-[#334155] border border-[#E2E8F0] px-2 py-0.5 rounded flex items-center gap-1.5"><span>🪪</span><span class="truncate">RUC, DV &amp; Cédula</span></span>
+                      <span class="w-full text-[8.5px] font-medium bg-[#F8F9FA] text-[#334155] border border-[#E2E8F0] px-2 py-0.5 rounded flex items-center gap-1.5"><span>🔑</span><span class="truncate">CUFE, ITBMS &amp; CAFE</span></span>
+                      <span class="w-full text-[8.5px] font-medium bg-[#F8F9FA] text-[#334155] border border-[#E2E8F0] px-2 py-0.5 rounded flex items-center gap-1.5"><span>📄</span><span class="truncate">EDI Docs (01/03/04–07)</span></span>
+                      <span class="w-full text-[8.5px] font-medium bg-[#F8F9FA] text-[#334155] border border-[#E2E8F0] px-2 py-0.5 rounded flex items-center gap-1.5"><span>🔄</span><span class="truncate">HKA E-Invoicing Flow</span></span>
+                      <span class="w-full text-[8.5px] font-medium bg-[#F8F9FA] text-[#334155] border border-[#E2E8F0] px-2 py-0.5 rounded flex items-center gap-1.5"><span>⏱️</span><span class="truncate">7-Day Cancel Rule</span></span>
+                    </div>
+                  </div>
+                  <div class="pt-2 border-t border-[#F1F3F5]">
+                    <span class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#072357] group-hover:bg-[#051a40] text-white text-[11px] font-bold shadow-2xs group-hover:shadow transition-all">
+                      <span>Open Hub</span>
+                      <svg class="w-2.5 h-2.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
 
@@ -1493,7 +1603,7 @@
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-amber-400"></span>
             <h2 class="text-xs font-bold uppercase tracking-wider text-[#475569]">
-              Upcoming LATAM Localizations · Coming Soon (4)
+              Upcoming LATAM Localizations · Coming Soon (3)
             </h2>
           </div>
           <span class="text-[10px] font-semibold text-[#6C757D] bg-gray-100 px-2 py-0.5 rounded-full border border-gray-200">
@@ -1730,85 +1840,6 @@
                     </div>
                     <div class="inline-flex flex-wrap items-center justify-center gap-1 text-[10.5px] font-bold text-amber-950 bg-white px-2 py-0.5 rounded-md border border-amber-300 shadow-2xs w-full text-center leading-tight">
                       <span>DGII</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 🇵🇦 Panama Card -->
-          <div
-            id="dashboardCard-panama"
-            role="button"
-            tabindex="0"
-            onclick="handleComingSoonClick('Panama', 'DGI (via PAC)', 'panama', event)"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleComingSoonClick('Panama', 'DGI (via PAC)', 'panama', event);}"
-            class="group relative bg-white border border-[#E2E8F0] hover:border-amber-400 rounded-2xl p-3 sm:p-3.5 shadow-2xs hover:shadow-md transition-all duration-300 cursor-pointer select-none flex flex-col justify-between min-h-[210px] sm:min-h-[220px] w-full min-w-0"
-            title="Panama Localization - Coming Soon"
-          >
-            <!-- Top Row: Authority Badge & Coming Soon Pill & Toggle -->
-            <div class="flex items-center justify-between">
-              <span class="text-[9px] font-bold uppercase tracking-wider bg-slate-100 text-[#475569] px-2 py-0.5 rounded-full border border-slate-200">
-                DGI
-              </span>
-              <div class="flex items-center gap-1">
-                <span class="text-[9px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full border border-amber-200/80 flex items-center gap-1">
-                  <span>⏳</span>
-                  <span>Coming Soon</span>
-                </span>
-                <button
-                  id="dashboardChevron-panama"
-                  type="button"
-                  onclick="toggleDashboardCountryCollapse('panama', event)"
-                  class="p-1 rounded-md text-[#6C757D] hover:text-amber-700 hover:bg-amber-50 transition-all cursor-pointer"
-                  title="Toggle details"
-                >
-                  <svg class="w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <!-- Centered Hero: Flag + Country Name + Subtitle -->
-            <div class="flex flex-col items-center text-center py-2 sm:py-2.5 space-y-1.5">
-              <div class="w-14 h-9.5 sm:w-16 sm:h-10.5 rounded-lg overflow-hidden border border-black/10 shadow-2xs shrink-0 flex items-center justify-center bg-white transition-transform duration-300 group-hover:scale-105">
-                <svg class="w-full h-full object-cover" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Panama">
-                  <rect width="15" height="10" fill="#FFFFFF"/>
-                  <rect x="15" width="15" height="10" fill="#DA121A"/>
-                  <rect y="10" width="15" height="10" fill="#072357"/>
-                  <rect x="15" y="10" width="15" height="10" fill="#FFFFFF"/>
-                  <polygon points="7.5,2.2 8.2,4.3 10.4,4.3 8.6,5.6 9.3,7.7 7.5,6.4 5.7,7.7 6.4,5.6 4.6,4.3 6.8,4.3" fill="#072357"/>
-                  <polygon points="22.5,12.2 23.2,14.3 25.4,14.3 23.6,15.6 24.3,17.7 22.5,16.4 20.7,17.7 21.4,15.6 19.6,14.3 21.8,14.3" fill="#DA121A"/>
-                </svg>
-              </div>
-              <div class="w-full">
-                <h3 class="text-base sm:text-lg font-bold text-[#212529] group-hover:text-amber-800 transition-colors leading-tight min-h-[44px] flex items-center justify-center">
-                  Panama
-                </h3>
-                <span class="text-[10px] sm:text-[11px] text-[#6C757D] font-medium block mt-0.5 truncate">l10n_pa · SFEP / CUFE</span>
-              </div>
-            </div>
-
-            <!-- Collapsed State Prompt -->
-            <div id="dashboardPrompt-panama" class="pt-2 border-t border-[#F1F3F5] flex items-center justify-center gap-1 text-[10px] sm:text-[11px] text-[#6C757D] group-hover:text-amber-700 font-semibold transition-colors">
-              <span>View Invoices</span>
-              <svg class="w-3 h-3 text-[#6C757D] group-hover:text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
-            </div>
-
-            <!-- Collapsible Drawer (Invoices Sent To Highlight) -->
-            <div id="dashboardDrawer-panama" class="card-drawer">
-              <div class="card-drawer-inner">
-                <div class="pt-2.5 border-t border-[#F1F3F5]">
-                  <div class="px-2 py-2 rounded-xl bg-amber-500/10 border border-amber-500/25 text-center space-y-1 w-full max-w-full box-border">
-                    <div class="text-[8.5px] font-bold uppercase tracking-wider text-amber-800 flex items-center justify-center gap-1">
-                      <span>📨</span>
-                      <span>Invoices Sent To</span>
-                    </div>
-                    <div class="inline-flex flex-wrap items-center justify-center gap-1 text-[10.5px] font-bold text-amber-950 bg-white px-2 py-0.5 rounded-md border border-amber-300 shadow-2xs w-full text-center leading-tight">
-                      <span>DGI</span>
-                      <span class="text-[8.5px] text-amber-800/80 font-semibold">(PAC ➔ DGI · SFEP)</span>
                     </div>
                   </div>
                 </div>
@@ -2525,17 +2556,100 @@
 
             </div>
 
-            <!-- Ecuador Configuration Content (POS & SRI Payment Method) -->
-            <div id="configContentEcuador" class="max-w-3xl mx-auto pt-3 hidden">
-              
-              <!-- Ecuador POS & SRI Setup Card -->
-              <div id="ecuadorPosConfigCard" class="border-2 border-amber-500/30 rounded-xl bg-amber-50/20 overflow-hidden flex flex-col transition-all shadow-2xs">
-                <!-- Header (Clickable Toggle) -->
+            <!-- Ecuador Configuration Content (Matches Mexico 2-Card Chooser: Teal Main + Amber POS) -->
+            <div id="configContentEcuador" class="grid grid-cols-1 lg:grid-cols-2 gap-3.5 items-start pt-3 hidden" onmouseleave="hideEcuadorAccountingFieldsScreenshot(); hideEcuadorDemoSentScreenshot()">
+              <!-- Prompt shown before selecting Main or POS -->
+              <div id="ecConfigChooserPrompt" class="lg:col-span-2 flex items-center justify-between gap-2 text-xs text-[#6C757D] px-0.5">
+                <span>Select which configuration steps you want to view:</span>
+              </div>
+
+              <!-- Left Half: Main Configuration (Distinct Teal Theme) -->
+              <div id="ecuadorAccountingConfigCard" class="border-2 border-[#00A09D]/35 rounded-xl bg-[#F0FDFB] overflow-hidden flex flex-col transition-all shadow-2xs">
+                <div
+                  id="ecuadorAccountingConfigHeader"
+                  onclick="toggleEcuadorAccountingConfig()"
+                  class="p-3.5 flex items-center justify-between gap-2 cursor-pointer bg-[#E6F6F5] hover:bg-[#D1F0EE] transition-colors select-none border-b border-[#00A09D]/20"
+                  title="Click to view Ecuador Main Configuration steps"
+                >
+                  <div class="flex items-center gap-2.5">
+                    <span class="p-2 rounded-xl bg-[#008481] text-white shadow-2xs shrink-0">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                      </svg>
+                    </span>
+                    <div>
+                      <h3 class="text-xs sm:text-sm font-bold text-[#004D4B]">Main Configuration</h3>
+                      <p class="text-[11px] text-[#008481]">Regime, Special Taxpayer Number &amp; Accounting Books</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" id="ecuadorAccountingBackBtn" onclick="resetEcuadorConfigChoice(); event.stopPropagation();" class="hidden text-[10.5px] font-semibold text-[#004D4B] bg-white hover:bg-teal-50 border border-[#00A09D]/40 px-2 py-1 rounded-lg transition-colors cursor-pointer">← Back</button>
+                    <div class="flex items-center gap-1.5 text-[11px] font-semibold text-white bg-[#008481] hover:bg-[#006866] px-2.5 py-1 rounded-lg transition-colors shadow-2xs">
+                      <span id="ecuadorAccountingToggleText">Expand</span>
+                      <svg id="ecuadorAccountingChevron" class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="ecuadorAccountingDrawer" class="card-drawer">
+                  <div class="card-drawer-inner">
+                    <div class="p-4 space-y-3 bg-white/80">
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-[#008481] flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-[#008481]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                        <span>Mandatory Electronic Invoicing Fields</span>
+                      </div>
+                      <ul class="space-y-2">
+                        <li
+                          class="flex items-start gap-2.5 bg-white hover:bg-[#F0FDFB]/60 p-2.5 rounded-lg border-2 border-[#00A09D]/40 hover:border-[#008481] shadow-2xs transition-colors cursor-help"
+                          onmouseenter="showEcuadorAccountingFieldsScreenshot(this)"
+                          onmouseleave="hideEcuadorAccountingFieldsScreenshot()"
+                          title="Hover to preview highlighted mandatory fields in Odoo Accounting Settings"
+                        >
+                          <span class="flex items-center justify-center w-5 h-5 rounded-full bg-[#008481] text-white text-[10px] font-bold shrink-0 mt-0.5">1</span>
+                          <div class="text-xs text-[#343A40] leading-snug flex-1 space-y-1.5">
+                            <div>
+                              <span class="font-semibold text-[#212529]">Fill in Required SRI Fields under Electronic Invoicing</span>
+                              <span class="block text-[11px] text-[#6C757D] mt-0.5">
+                                Go to <em>Configuration ‣ Accounting ‣ Ecuadorian Localization</em> and make sure these 3 fields are completed
+                                (<span class="underline decoration-dotted decoration-[#008481] text-[#008481] font-bold">Preview Screenshot 📸</span>):
+                              </span>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 pt-0.5">
+                              <span class="inline-flex items-center gap-1 text-[10.5px] font-bold px-2 py-0.5 rounded bg-[#E6F6F5] text-[#004D4B] border border-[#008481]/40">✓ Regime</span>
+                              <span class="inline-flex items-center gap-1 text-[10.5px] font-bold px-2 py-0.5 rounded bg-[#E6F6F5] text-[#004D4B] border border-[#008481]/40">✓ Special Taxpayer Number</span>
+                              <span class="inline-flex items-center gap-1 text-[10.5px] font-bold px-2 py-0.5 rounded bg-[#E6F6F5] text-[#004D4B] border border-[#008481]/40">✓ Forced to Keep Accounting Books</span>
+                            </div>
+                          </div>
+                        </li>
+                      </ul>
+
+                      <!-- Highlighted Testing Tip (Leave Blank in DEMO / Testing Mode + Hover Screenshot) -->
+                      <div
+                        class="p-2.5 rounded-lg bg-[#FFFBEB] hover:bg-[#FEF3C7]/80 border border-[#FDE68A] border-l-4 border-l-[#D98324] flex items-start gap-2 text-[11.5px] text-[#78350F] transition-colors cursor-help"
+                        onmouseenter="showEcuadorDemoSentScreenshot(this)"
+                        onmouseleave="hideEcuadorDemoSentScreenshot()"
+                        title="Hover to preview DEMO invoice successfully sent with blank fields"
+                      >
+                        <span class="shrink-0">💡</span>
+                        <p class="leading-relaxed">
+                          <strong>For Testing:</strong> You can <mark class="bg-[#FDE68A] text-[#78350F] font-bold px-1 py-0.5 rounded">leave these fields blank</mark> and the system will still send the invoice in <strong>DEMO mode</strong>
+                          (<span class="underline decoration-dotted decoration-[#008481] text-[#008481] font-bold">Preview Sent Invoice 📸</span>).
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Half: POS Configuration (Distinct Amber Theme) -->
+              <div id="ecuadorPosConfigCard" class="border-2 border-amber-500/35 rounded-xl bg-amber-50/20 overflow-hidden flex flex-col transition-all shadow-2xs">
                 <div
                   id="ecuadorPosConfigHeader"
                   onclick="toggleEcuadorPosConfig()"
                   class="p-3.5 flex items-center justify-between gap-2 cursor-pointer bg-amber-50 hover:bg-amber-100/70 transition-colors select-none group/ec border-b border-amber-500/20"
-                  title="Click to expand/collapse Ecuador POS Configuration"
+                  title="Click to view Ecuador POS Configuration steps"
                 >
                   <div class="flex items-center gap-2.5">
                     <span class="p-2 rounded-xl bg-amber-600 text-white shadow-2xs shrink-0">
@@ -2543,20 +2657,22 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
                       </svg>
                     </span>
-                    <div class="flex items-center gap-1.5">
-                      <h3 class="text-xs sm:text-sm font-bold text-amber-900">Point of Sale (POS) &amp; SRI Payment Methods</h3>
+                    <div>
+                      <h3 class="text-xs sm:text-sm font-bold text-amber-900">POS Configuration</h3>
+                      <p class="text-[11px] text-amber-800/80">Point of Sale &amp; mandatory SRI payment methods</p>
                     </div>
                   </div>
-
-                  <div class="flex items-center gap-1.5 text-[11px] font-semibold text-white bg-amber-600 hover:bg-amber-700 px-2.5 py-1 rounded-lg transition-colors shadow-2xs shrink-0">
-                    <span id="ecuadorPosToggleText">Expand</span>
-                    <svg id="ecuadorPosChevron" class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
-                    </svg>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" id="ecuadorPosBackBtn" onclick="resetEcuadorConfigChoice(); event.stopPropagation();" class="hidden text-[10.5px] font-semibold text-amber-900 bg-white hover:bg-amber-50 border border-amber-300 px-2 py-1 rounded-lg transition-colors cursor-pointer">← Back</button>
+                    <div class="flex items-center gap-1.5 text-[11px] font-semibold text-white bg-amber-600 hover:bg-amber-700 px-2.5 py-1 rounded-lg transition-colors shadow-2xs shrink-0">
+                      <span id="ecuadorPosToggleText">Expand</span>
+                      <svg id="ecuadorPosChevron" class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </div>
                   </div>
                 </div>
 
-                <!-- Expandable Drawer -->
                 <div id="ecuadorPosDrawer" class="card-drawer">
                   <div class="card-drawer-inner">
                     <div class="p-4 space-y-3.5 bg-white/70">
@@ -3195,6 +3311,17 @@
                 <div id="uruguayDrawer" class="card-drawer">
                   <div class="card-drawer-inner">
                     <div class="p-4 space-y-3 bg-white/60">
+                      <!-- Prerequisite Step 0: Before Configuring Anything in Odoo -->
+                      <div class="p-3 rounded-lg bg-blue-50/85 border border-blue-300 border-l-4 border-l-[#0038A8] shadow-2xs space-y-1">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <span class="text-[9.5px] font-mono font-bold uppercase tracking-wider bg-[#0038A8] text-white px-1.5 py-0.5 rounded">Before Odoo Setup</span>
+                          <span class="text-xs font-bold text-[#0038A8]">Client's First Time Connecting? Request Uruware Account &amp; UCFE Portal</span>
+                        </div>
+                        <p class="text-[11px] text-[#334155] leading-relaxed">
+                          The first time the client connects, they will need to request a <strong>Uruware</strong> account from us (created in our Odoo project — <strong>may take 1–2 days</strong>). Once the client receives their credentials, they must upload their data in their <strong>UCFE portal</strong> (<strong>may take 24 hours to update</strong>).
+                        </p>
+                      </div>
+
                       <div class="text-[11px] font-bold uppercase tracking-wider text-[#0038A8] flex items-center gap-1.5">
                         <svg class="w-3.5 h-3.5 text-[#0038A8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
                         <span>Modules &amp; Environment Setup Checklist</span>
@@ -3225,6 +3352,109 @@
                       <div class="px-3 py-2 rounded-lg bg-[#FFFBEB] border border-[#FDE68A] border-l-4 border-l-[#D98324] flex items-center gap-2 text-[11.5px] text-[#78350F]">
                         <span class="shrink-0">⚠️</span>
                         <span>Never leave a live production database set to <strong>Testing</strong> mode.</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panama Configuration Content (Matches Chile, Ecuador, Argentina & Uruguay Hub Style) -->
+            <div id="configContentPanama" class="max-w-3xl mx-auto pt-3 hidden space-y-3">
+              <div id="panamaConfigCard" class="border-2 border-[#072357]/30 rounded-xl bg-[#F4F6FA] overflow-hidden flex flex-col transition-all shadow-2xs">
+                <div
+                  id="panamaConfigHeader"
+                  onclick="togglePanamaConfig()"
+                  class="p-3.5 flex items-center justify-between gap-2 cursor-pointer bg-slate-100 hover:bg-slate-200/70 transition-colors select-none border-b border-[#072357]/15"
+                  title="Click to expand/collapse Panama HKA Setup, Environments & Fiscal Prerequisites"
+                >
+                  <div class="flex items-center gap-2.5 flex-wrap">
+                    <span class="p-2 rounded-xl bg-[#072357] text-white shadow-2xs shrink-0">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                      </svg>
+                    </span>
+                    <h3 class="text-xs sm:text-sm font-bold text-[#072357]">HKA Setup, Environments &amp; Fiscal Prerequisites</h3>
+                    <span class="text-[9.5px] font-mono font-bold uppercase tracking-wider bg-[#DA121A]/10 text-[#DA121A] border border-[#DA121A]/25 px-1.5 py-0.5 rounded">v20.1+</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 text-[11px] font-semibold text-white bg-[#072357] hover:bg-[#051a40] px-2.5 py-1 rounded-lg transition-colors shadow-2xs shrink-0">
+                    <span id="panamaToggleText">Expand</span>
+                    <svg id="panamaChevron" class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <div id="panamaDrawer" class="card-drawer">
+                  <div class="card-drawer-inner">
+                    <div class="p-4 space-y-3 bg-white/70">
+                      <!-- Prerequisite Step 0: HKA Registration -->
+                      <div class="p-3 rounded-lg bg-rose-50/75 border border-rose-200 border-l-4 border-l-[#DA121A] shadow-2xs space-y-1">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                          <span class="text-[9.5px] font-mono font-bold uppercase tracking-wider bg-[#DA121A] text-white px-1.5 py-0.5 rounded">Before Odoo Setup</span>
+                          <span class="text-xs font-bold text-[#7f1d1d]">Register with The Factory HKA (PAC Provider) · ~24–48h</span>
+                        </div>
+                        <p class="text-[11px] text-[#334155] leading-relaxed">
+                          The client/company <strong>must pay for HKA as a provider</strong>. They upload their details and HKA must contact them (~<strong>24–48 hours</strong> once registered). Registering and obtaining <strong>test credentials have no cost</strong> — HKA charges <strong>per transaction</strong>. From HKA, clients can generate documents and test credentials to test in Odoo.
+                        </p>
+                        <p class="text-[11px] text-[#7f1d1d] font-semibold">
+                          Important: HKA does NOT provide the digital certificate.
+                        </p>
+                      </div>
+
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-[#072357] flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-[#072357]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                        <span>Panama Configuration Checklist (l10n_pa · From Odoo 20.1)</span>
+                      </div>
+                      <ul class="space-y-2">
+                        <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
+                          <span class="flex items-center justify-center w-5 h-5 rounded-full bg-[#072357] text-white text-[10px] font-bold shrink-0 mt-0.5">1</span>
+                          <div class="text-xs text-[#343A40] leading-snug">
+                            <span class="font-semibold text-[#212529]">Company Setup</span>
+                            <span class="block text-[11px] text-[#6C757D] mt-0.5">Fill in <strong>RUC</strong>, <strong>full address</strong>, and <strong>Branch code</strong> (always uses <code class="font-mono text-[10.5px] bg-slate-100 text-[#072357] px-1 py-0.5 rounded font-bold">0</code>s).</span>
+                          </div>
+                        </li>
+                        <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
+                          <span class="flex items-center justify-center w-5 h-5 rounded-full bg-[#072357] text-white text-[10px] font-bold shrink-0 mt-0.5">2</span>
+                          <div class="text-xs text-[#343A40] leading-snug">
+                            <span class="font-semibold text-[#212529]">Contact Setup (RUC, DV, Cédula &amp; Payment Method)</span>
+                            <span class="block text-[11px] text-[#6C757D] mt-0.5">Add <strong>RUC &amp; DV</strong> (clients can connect directly with HKA to obtain the code). For a <em>Persona Natural Contribuyente</em> (legally obligated to pay taxes due to income, assets, or economic activities), add their <strong>cédula</strong> using the <strong><code class="font-mono bg-slate-100 px-1 rounded">+</code> button</strong>. Set the mandatory <strong>Payment Method</strong> in the contact's <em>Sales &amp; Purchase</em> tab.</span>
+                          </div>
+                        </li>
+                        <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
+                          <span class="flex items-center justify-center w-5 h-5 rounded-full bg-[#072357] text-white text-[10px] font-bold shrink-0 mt-0.5">3</span>
+                          <div class="text-xs text-[#343A40] leading-snug">
+                            <span class="font-semibold text-[#212529]">Choose Environment: Demo vs Test</span>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1.5">
+                              <div class="p-2 rounded-md bg-slate-50 border border-slate-200 text-[11px]">
+                                <span class="font-bold text-[#334155]">Demo Mode</span>
+                                <span class="block text-[#6C757D] mt-0.5">Internal flow simulation &amp; tests only. Nothing is sent externally. <strong>No CUFE generated.</strong></span>
+                              </div>
+                              <div class="p-2 rounded-md bg-blue-50/70 border border-blue-200 text-[11px]">
+                                <span class="font-bold text-[#072357]">Test Mode (Real HKA Connection)</span>
+                                <span class="block text-[#334155] mt-0.5">Uses credentials from HKA. HKA authorizes/rejects in real time. <strong>CUFE is only generated in Test or Production.</strong></span>
+                              </div>
+                            </div>
+                          </div>
+                        </li>
+                        <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
+                          <span class="flex items-center justify-center w-5 h-5 rounded-full bg-[#072357] text-white text-[10px] font-bold shrink-0 mt-0.5">4</span>
+                          <div class="text-xs text-[#343A40] leading-snug">
+                            <span class="font-semibold text-[#212529]">Sales Journal for POS</span>
+                            <span class="block text-[11px] text-[#6C757D] mt-0.5">Configure the <strong>Fiscal Billing Point</strong> (<strong>3 digits</strong>). When <strong>duplicating</strong> a journal/document, it must be <strong>resequenced</strong>.</span>
+                          </div>
+                        </li>
+                        <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
+                          <span class="flex items-center justify-center w-5 h-5 rounded-full bg-[#072357] text-white text-[10px] font-bold shrink-0 mt-0.5">5</span>
+                          <div class="text-xs text-[#343A40] leading-snug">
+                            <span class="font-semibold text-[#212529]">Invoice Lines &amp; Troubleshooting Details</span>
+                            <span class="block text-[11px] text-[#6C757D] mt-0.5">Every invoice line <strong>must have a tax</strong>. Turn <strong>Developer Mode ON</strong> on the invoice to inspect extra information about whether it was authorized or rejected and <strong>why</strong>.</span>
+                          </div>
+                        </li>
+                      </ul>
+                      <div class="px-3 py-2 rounded-lg bg-[#FFFBEB] border border-[#FDE68A] border-l-4 border-l-[#D98324] flex items-center gap-2 text-[11.5px] text-[#78350F]">
+                        <span class="shrink-0">⚠️</span>
+                        <span><strong>7-Day Cancellation Rule:</strong> Cancellation requires a reason of <strong>15–1,000 characters</strong> within <strong>7 days</strong> of issue (<strong>cannot be undone</strong>). After 7 days, issue a <strong>Credit Note</strong>.</span>
                       </div>
                     </div>
                   </div>
@@ -4897,6 +5127,48 @@
   </div>
 
   <!-- 📸 Argentina Test Connections Dialog Hover Popover (Hover-Only, Zero-Clipping) 📸 -->
+  <div
+    id="ecuadorAccountingFieldsPopover"
+    data-popover-width="640"
+    class="fixed z-[95] pointer-events-none transition-all duration-200 opacity-0 scale-95 shadow-2xl rounded-2xl border-2 border-[#008481] bg-white p-3 hidden max-w-[660px]"
+    style="filter: drop-shadow(0 20px 25px rgba(0, 132, 129, 0.25));"
+  >
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-teal-100">
+      <div class="flex items-center gap-2">
+        <span class="text-base">📸</span>
+        <div>
+          <span class="font-bold text-xs text-[#004D4B] block leading-tight">Ecuador — Mandatory Accounting Settings Fields</span>
+          <span class="text-[10px] text-[#008481] block">Configuration ‣ Accounting ‣ Ecuadorian Localization (Regime, Special Taxpayer Number, Forced to Keep Accounting Books)</span>
+        </div>
+      </div>
+      <span class="bg-amber-50 text-amber-800 text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-amber-200 shrink-0 whitespace-nowrap">EC · SRI</span>
+    </div>
+    <div class="relative rounded-xl overflow-hidden border border-teal-100 bg-white shadow-inner">
+      <img src="assets/odoo_ecuador_accounting_fields.jpg" alt="Highlighted mandatory Ecuador accounting settings fields" class="w-full h-auto block" />
+    </div>
+  </div>
+
+  <div
+    id="ecuadorDemoSentPopover"
+    data-popover-width="660"
+    class="fixed z-[95] pointer-events-none transition-all duration-200 opacity-0 scale-95 shadow-2xl rounded-2xl border-2 border-[#008481] bg-white p-3 hidden max-w-[680px]"
+    style="filter: drop-shadow(0 20px 25px rgba(0, 132, 129, 0.25));"
+  >
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-teal-100">
+      <div class="flex items-center gap-2">
+        <span class="text-base">📸</span>
+        <div>
+          <span class="font-bold text-xs text-[#004D4B] block leading-tight">Ecuador — DEMO Invoice Sent Successfully (Blank Config Fields)</span>
+          <span class="text-[10px] text-[#008481] block">Electronic invoicing: Sent · EDI XML generated (AUTORIZADO) · DEMO response in chatter</span>
+        </div>
+      </div>
+      <span class="bg-amber-50 text-amber-800 text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-amber-200 shrink-0 whitespace-nowrap">DEMO · SENT ✓</span>
+    </div>
+    <div class="relative rounded-xl overflow-hidden border border-teal-100 bg-white shadow-inner">
+      <img src="assets/odoo_ecuador_demo_sent.jpg" alt="Highlighted DEMO invoice showing Electronic invoicing Sent and OdooBot demo response" class="w-full h-auto block" />
+    </div>
+  </div>
+
   <div
     id="argGenerateRequestPopover"
     data-popover-width="640"
@@ -7754,7 +8026,7 @@
         badge: "Sequence Auth",
         what: "<span class=\"block\">The <strong>CAE</strong> (<em>Constancia de Autorización de Emisión</em>) grants pre-approved series, numbering ranges, and expiration dates from the DGI.</span>",
         whyLabel: "Where it is configured:",
-        why: "<span class=\"block\">• Request the CAE on the DGI website and load it directly into your <strong>Uruware</strong> account.</span><span class=\"block mt-1.5\">• Uruware assigns the next valid sequential number automatically when Odoo sends a CFE.</span>"
+        why: "<span class=\"block\">• Request the CAE on the DGI website and load it directly into your <strong>Uruware</strong> account.</span><span class=\"block mt-1.5\">• Uruware assigns the next valid sequential number automatically when Odoo sends a CFE.</span><span class=\"block mt-1.5\">• <strong>Migrating from another software?</strong> The recommended process is to <mark class=\"bg-[#FDE68A] text-[#78350F] font-bold px-1 py-0.5 rounded\">cancel existing CAEs in the other software and request new ones for Odoo</mark>.</span>"
       },
       uy_adendas_leyendas: {
         icon: "📝",
@@ -7771,6 +8043,57 @@
         what: "<span class=\"block\">Three Uruware/DGI identifiers must be mapped inside Odoo before issuing CFEs:</span><span class=\"block mt-1.5\">• <strong>WS Password:</strong> Company → <em>Validators &amp; Additional Info</em></span><span class=\"block mt-0.5\">• <strong>Commerce Code:</strong> <em>Settings ‣ Branches</em></span><span class=\"block mt-0.5\">• <strong>Terminal Code:</strong> <em>Settings ‣ Issuing Points</em></span>",
         whyLabel: "Why all three matter:",
         why: "<span class=\"block\">• Missing or mismatched codes between Odoo and Uruware will block CFE submission and sequence assignment.</span>"
+      }
+    };
+
+    const PILLARS_DATA_PANAMA = {
+      pa_sfep_hka: {
+        icon: "🏛️",
+        title: "SFEP, DGI & The Factory HKA (PAC)",
+        badge: "v20.1+ · PAC Model",
+        what: "<span class=\"block\">Panama's electronic invoicing system is <strong>SFEP</strong> (<em>Sistema de Facturación Electrónica de Panamá</em>), regulated by the <strong>DGI</strong> (government tax authority).</span><span class=\"block mt-1.5\">Odoo connects through <strong>The Factory HKA</strong> (PAC — required intermediary provider).</span>",
+        whyLabel: "Provider registration &amp; costs:",
+        why: "<span class=\"block\">• Client/company <strong>must pay for HKA as a provider</strong>; upload details and HKA contacts the client (~<strong>24–48 hours</strong>).</span><span class=\"block mt-1\">• Registering &amp; test credentials have <strong>no cost</strong> — HKA charges <strong>per transaction</strong>.</span><span class=\"block mt-1\">• Clients can generate documents &amp; test credentials inside HKA. <strong>HKA does NOT provide the digital certificate.</strong></span>"
+      },
+      pa_ruc_dv: {
+        icon: "🪪",
+        title: "RUC, DV & Cédula",
+        badge: "Taxpayer IDs",
+        what: "<span class=\"block\"><strong>RUC</strong> and <strong>DV</strong> (<em>Dígito Verificador</em>) uniquely identify the taxpayer before the <strong>DGI</strong>.</span><span class=\"block mt-1.5\">• Clients can connect directly with <strong>HKA</strong> to look up the code.</span>",
+        whyLabel: "Persona Natural Contribuyente:",
+        why: "<span class=\"block\">• Someone legally obligated to pay taxes or meet tax duties because of their income, assets, or economic activities.</span><span class=\"block mt-1.5\">• In Odoo, you must add their <strong>cédula</strong> using the <strong><code>+</code></strong> button on the contact.</span>"
+      },
+      pa_cufe_itbms_cafe: {
+        icon: "🔑",
+        title: "CUFE, ITBMS & CAFE",
+        badge: "Key Terms",
+        what: "<span class=\"block\">• <strong>CUFE</strong> (<em>Código Único de la Factura</em>): Unique electronic invoice ID returned by HKA — <mark class=\"bg-[#FDE68A] text-[#78350F] font-bold px-1 py-0.5 rounded\">only generated in Test or Production</mark>.</span><span class=\"block mt-1\">• <strong>ITBMS</strong> (<em>Impuesto de Transferencia de Bienes Muebles y Servicios</em>): Panama's VAT/sales tax.</span><span class=\"block mt-1\">• <strong>CAFE</strong> (<em>Comprobante Auxiliar de Factura Electrónica</em>): Printable visual representation of the e-invoice.</span>",
+        whyLabel: "Testing tip:",
+        why: "<span class=\"block\">• Demo mode simulates flows internally and does <strong>not</strong> return a CUFE. Use <strong>Test mode</strong> with HKA credentials to receive a real authorization and CUFE.</span>"
+      },
+      pa_doc_types: {
+        icon: "📄",
+        title: "Supported EDI Document Types",
+        badge: "l10n_pa · v20.1+",
+        what: "<span class=\"block\"><strong>Supported in Odoo v20.1+:</strong></span><span class=\"block mt-1\">• <strong>01</strong> — <em>Factura de Operación Interna</em> (Internal Operation Invoice)</span><span class=\"block mt-0.5\">• <strong>03</strong> — <em>Factura de Exportación</em> (Export Invoice)</span><span class=\"block mt-0.5\">• <strong>04</strong> — <em>Nota de Crédito Referente</em> (Referencing Credit Note)</span><span class=\"block mt-0.5\">• <strong>05</strong> — <em>Nota de Débito Referente</em> (Referencing Debit Note)</span><span class=\"block mt-0.5\">• <strong>06</strong> — <em>Nota de Crédito Genérica</em> (Generic Credit Note)</span><span class=\"block mt-0.5\">• <strong>07</strong> — <em>Nota de Débito Genérica</em> (Generic Debit Note)</span>",
+        whyLabel: "Referente vs Genérica &amp; Unsupported:",
+        why: "<span class=\"block\">• <strong>Referente:</strong> Linked to an existing invoice. &nbsp;• <strong>Genérica:</strong> Does <strong>not</strong> reference any invoice.</span><span class=\"block mt-1.5\">• <strong>Not sent in this version (v20.1):</strong> Documents <strong>02, 08, 09, and 10</strong>.</span>"
+      },
+      pa_flow: {
+        icon: "🔄",
+        title: "E-Invoicing Flow (via HKA)",
+        badge: "JSON → XML",
+        what: "<span class=\"block\"><strong>1.</strong> Odoo creates the invoice + <strong>JSON</strong> and sends it to <strong>HKA</strong>.</span><span class=\"block mt-0.5\"><strong>2.</strong> HKA validates, authorizes its use, and sends it to <strong>DGI</strong>.</span><span class=\"block mt-0.5\"><strong>3.</strong> <strong>DGI</strong> receives the document.</span><span class=\"block mt-0.5\"><strong>4.</strong> HKA returns the <strong>CUFE</strong> and <strong>signed XML</strong>.</span><span class=\"block mt-0.5\"><strong>5.</strong> Odoo displays <strong>Authorized / Rejected</strong>, and you send the invoice to your client.</span>",
+        whyLabel: "Debugging tip:",
+        why: "<span class=\"block\">• With <strong>Developer Mode ON</strong>, the invoice displays extra information about whether it was authorized or rejected and <strong>why</strong>.</span>"
+      },
+      pa_cancel_7days: {
+        icon: "⏱️",
+        title: "7-Day Cancellation Rule",
+        badge: "Irreversible",
+        what: "<span class=\"block\">Electronic documents can only be <strong>cancelled directly within 7 days</strong> of the issue date.</span><span class=\"block mt-1.5\">• Requires a cancellation reason between <strong>15 and 1,000 characters</strong>.</span><span class=\"block mt-1\">• <mark class=\"bg-[#FDE68A] text-[#78350F] font-bold px-1 py-0.5 rounded\">THIS CANNOT BE UNDONE</mark>.</span>",
+        whyLabel: "After 7 days:",
+        why: "<span class=\"block\">• Direct cancellation is no longer allowed — you must issue a <strong>Credit Note</strong> instead.</span>"
       }
     };
 
@@ -7802,7 +8125,9 @@
               ? "bg-white hover:bg-green-50 text-[#334155] hover:text-green-800 border-[#D1D5DB] hover:border-green-300 shadow-2xs"
               : (state.country === 'uruguay'
                 ? "bg-white hover:bg-blue-50 text-[#334155] hover:text-[#0038A8] border-[#D1D5DB] hover:border-blue-300 shadow-2xs"
-                : "bg-white hover:bg-[#EEF2FF] text-[#334155] hover:text-[#4338CA] border-[#D1D5DB] hover:border-[#4338CA]/40 shadow-2xs"))));
+                : (state.country === 'panama'
+                  ? "bg-white hover:bg-rose-50 text-[#334155] hover:text-[#072357] border-[#D1D5DB] hover:border-[#072357]/40 shadow-2xs"
+                  : "bg-white hover:bg-[#EEF2FF] text-[#334155] hover:text-[#4338CA] border-[#D1D5DB] hover:border-[#4338CA]/40 shadow-2xs")))));
       document.querySelectorAll(".pillar-banner-btn").forEach(btn => {
         btn.className = `pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${defaultClass}`;
       });
@@ -7810,7 +8135,7 @@
 
     function selectPillar(id, openDrawer = true) {
       activePillarId = openDrawer ? id : null;
-      const data = PILLARS_DATA[id] || PILLARS_DATA_CHILE[id] || PILLARS_DATA_ECUADOR[id] || PILLARS_DATA_ARGENTINA[id] || PILLARS_DATA_COLOMBIA[id] || PILLARS_DATA_BRAZIL[id] || PILLARS_DATA_URUGUAY[id];
+      const data = PILLARS_DATA[id] || PILLARS_DATA_CHILE[id] || PILLARS_DATA_ECUADOR[id] || PILLARS_DATA_ARGENTINA[id] || PILLARS_DATA_COLOMBIA[id] || PILLARS_DATA_BRAZIL[id] || PILLARS_DATA_URUGUAY[id] || PILLARS_DATA_PANAMA[id];
       if (!data) return;
 
       const iconEl = document.getElementById("pillarSideIcon");
@@ -7858,7 +8183,9 @@
                   ? "bg-green-700 text-white border-green-700 shadow-xs"
                   : (state.country === 'uruguay'
                     ? "bg-[#0038A8] text-white border-[#0038A8] shadow-xs"
-                    : "bg-[#4338CA] text-white border-[#4338CA] shadow-xs")))));
+                    : (state.country === 'panama'
+                      ? "bg-[#072357] text-white border-[#072357] shadow-xs"
+                      : "bg-[#4338CA] text-white border-[#4338CA] shadow-xs"))))));
         const defaultClass = state.country === 'ecuador'
           ? "bg-white hover:bg-amber-50 text-[#334155] hover:text-amber-800 border-[#D1D5DB] hover:border-amber-300 shadow-2xs"
           : (state.country === 'argentina'
@@ -7869,7 +8196,9 @@
                 ? "bg-white hover:bg-green-50 text-[#334155] hover:text-green-800 border-[#D1D5DB] hover:border-green-300 shadow-2xs"
                 : (state.country === 'uruguay'
                   ? "bg-white hover:bg-blue-50 text-[#334155] hover:text-[#0038A8] border-[#D1D5DB] hover:border-blue-300 shadow-2xs"
-                  : "bg-white hover:bg-[#EEF2FF] text-[#334155] hover:text-[#4338CA] border-[#D1D5DB] hover:border-[#4338CA]/40 shadow-2xs"))));
+                  : (state.country === 'panama'
+                    ? "bg-white hover:bg-rose-50 text-[#334155] hover:text-[#072357] border-[#D1D5DB] hover:border-[#072357]/40 shadow-2xs"
+                    : "bg-white hover:bg-[#EEF2FF] text-[#334155] hover:text-[#4338CA] border-[#D1D5DB] hover:border-[#4338CA]/40 shadow-2xs")))));
         btn.className = "pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer " + (isSelected
           ? activeClass
           : defaultClass
@@ -8033,6 +8362,33 @@
           <button id="pillar-btn-uy_codes" type="button" onclick="togglePillarBanner('uy_codes')" class="pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer bg-white hover:bg-blue-50 text-[#334155] hover:text-[#0038A8] border-[#D1D5DB] hover:border-blue-300 shadow-2xs">
             <span>🏪</span>
             <span>WS / Branch / Terminal</span>
+          </button>
+        `;
+      } else if (state.country === "panama") {
+        container.innerHTML = `
+          <button id="pillar-btn-pa_sfep_hka" type="button" onclick="togglePillarBanner('pa_sfep_hka')" class="pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer bg-white hover:bg-rose-50 text-[#334155] hover:text-[#072357] border-[#D1D5DB] hover:border-[#072357]/40 shadow-2xs">
+            <span>🏛️</span>
+            <span>SFEP, DGI &amp; HKA (PAC)</span>
+          </button>
+          <button id="pillar-btn-pa_ruc_dv" type="button" onclick="togglePillarBanner('pa_ruc_dv')" class="pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer bg-white hover:bg-rose-50 text-[#334155] hover:text-[#072357] border-[#D1D5DB] hover:border-[#072357]/40 shadow-2xs">
+            <span>🪪</span>
+            <span>RUC, DV &amp; Cédula</span>
+          </button>
+          <button id="pillar-btn-pa_cufe_itbms_cafe" type="button" onclick="togglePillarBanner('pa_cufe_itbms_cafe')" class="pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer bg-white hover:bg-rose-50 text-[#334155] hover:text-[#072357] border-[#D1D5DB] hover:border-[#072357]/40 shadow-2xs">
+            <span>🔑</span>
+            <span>CUFE, ITBMS &amp; CAFE</span>
+          </button>
+          <button id="pillar-btn-pa_doc_types" type="button" onclick="togglePillarBanner('pa_doc_types')" class="pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer bg-white hover:bg-rose-50 text-[#334155] hover:text-[#072357] border-[#D1D5DB] hover:border-[#072357]/40 shadow-2xs">
+            <span>📄</span>
+            <span>EDI Document Types</span>
+          </button>
+          <button id="pillar-btn-pa_flow" type="button" onclick="togglePillarBanner('pa_flow')" class="pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer bg-white hover:bg-rose-50 text-[#334155] hover:text-[#072357] border-[#D1D5DB] hover:border-[#072357]/40 shadow-2xs">
+            <span>🔄</span>
+            <span>E-Invoicing Flow</span>
+          </button>
+          <button id="pillar-btn-pa_cancel_7days" type="button" onclick="togglePillarBanner('pa_cancel_7days')" class="pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer bg-white hover:bg-rose-50 text-[#334155] hover:text-[#072357] border-[#D1D5DB] hover:border-[#072357]/40 shadow-2xs">
+            <span>⏱️</span>
+            <span>7-Day Cancellation</span>
           </button>
         `;
       } else {
@@ -8560,6 +8916,30 @@
           "<strong>Journal locked after validation</strong>"
         ],
         docsUrl: "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/argentina.html"
+      }
+    ];
+
+    const PANAMA_OFFICIAL_DATA = [
+      {
+        id: "pa-invoice-considerations",
+        country: "panama",
+        category: "considerations",
+        title: "Basic Invoice Considerations (DGI / HKA)",
+        module: "l10n_pa",
+        flowType: "Key Rules",
+        scope: "Not a Flow · Validation Rules",
+        versionNotice: "From Odoo v20.1+",
+        tldr: "Core invoicing rules for Panama (v20.1+): tax on every line, mandatory Payment Method, 7-day cancellation (15–1,000 chars, irreversible), CUFE only in Test/Prod, resequence on duplicate, and Dev Mode ON for auth details.",
+        considerations: [
+          "<strong>Available from Odoo v20.1+ (<code>l10n_pa</code>)</strong>",
+          "<strong>Tax required on every line</strong>",
+          "<strong>Payment Method is mandatory</strong> on the invoice (configured in the contact's <em>Sales &amp; Purchase</em> tab).",
+          "<strong>7-day cancellation limit:</strong> Needs a reason between <strong>15–1,000 characters</strong> and <strong>CANNOT be undone</strong>. After 7 days, create a <strong>Credit Note</strong>.",
+          "<strong>CUFE only in Test or Production</strong> (Demo mode simulates internally and sends nothing).",
+          "<strong>Resequence when duplicating</strong> (POS Sales Journal uses a <strong>3-digit Fiscal Billing Point</strong>).",
+          "<strong>Turn Developer Mode ON</strong> to see extra details on the invoice about whether it was authorized/rejected and <strong>why</strong>."
+        ],
+        docsUrl: "https://www.odoo.com/documentation/master/applications/finance/fiscal_localizations.html"
       }
     ];
 
@@ -9284,7 +9664,7 @@
     // INIT
     // ────────────────────────────────────────────────
     function init() {
-      state.items = [...MEXICO_OFFICIAL_DATA, ...CHILE_OFFICIAL_DATA, ...ECUADOR_OFFICIAL_DATA, ...ARGENTINA_OFFICIAL_DATA];
+      state.items = [...MEXICO_OFFICIAL_DATA, ...CHILE_OFFICIAL_DATA, ...ECUADOR_OFFICIAL_DATA, ...ARGENTINA_OFFICIAL_DATA, ...PANAMA_OFFICIAL_DATA];
       localStorage.setItem("odoo_latam_hub_data", JSON.stringify(state.items));
       setCountry('dashboard');
 
@@ -9372,7 +9752,9 @@
           card.classList.add("ring-green-600/30", "border-green-600");
         } else if (country === 'uruguay') {
           card.classList.add("ring-[#0038A8]/30", "border-[#0038A8]");
-        } else if (['peru', 'guatemala', 'dominican', 'panama'].includes(country)) {
+        } else if (country === 'panama') {
+          card.classList.add("ring-[#072357]/30", "border-[#072357]");
+        } else if (['peru', 'guatemala', 'dominican'].includes(country)) {
           card.classList.add("ring-amber-400/30", "border-amber-400");
         }
       }
@@ -9392,7 +9774,7 @@
         if (svg) svg.classList.remove("rotate-180");
       }
       if (card) {
-        card.classList.remove("ring-2", "ring-[#00A09D]/30", "ring-[#0039A6]/30", "ring-amber-500/30", "ring-sky-500/30", "ring-emerald-500/30", "ring-green-600/30", "ring-amber-400/30", "border-[#00A09D]", "border-[#0039A6]", "border-amber-500", "border-sky-500", "border-emerald-500", "border-green-600", "border-amber-400");
+        card.classList.remove("ring-2", "ring-[#00A09D]/30", "ring-[#0039A6]/30", "ring-amber-500/30", "ring-sky-500/30", "ring-emerald-500/30", "ring-green-600/30", "ring-[#0038A8]/30", "ring-[#072357]/30", "ring-amber-400/30", "border-[#00A09D]", "border-[#0039A6]", "border-amber-500", "border-sky-500", "border-emerald-500", "border-green-600", "border-[#0038A8]", "border-[#072357]", "border-amber-400");
       }
     }
 
@@ -9487,6 +9869,7 @@
       const tabCo = document.getElementById("country-tab-colombia");
       const tabBr = document.getElementById("country-tab-brazil");
       const tabUy = document.getElementById("country-tab-uruguay");
+      const tabPa = document.getElementById("country-tab-panama");
       const navSubtitle = document.getElementById("navSubtitle");
       const dashboardView = document.getElementById("dashboardView");
       const countryWorkspace = document.getElementById("countryWorkspaceView");
@@ -9532,6 +9915,11 @@
           ? "px-2.5 py-1 rounded-md text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer bg-white text-[#0038A8] shadow-xs"
           : "px-2.5 py-1 rounded-md text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all flex items-center gap-1.5 cursor-pointer";
       }
+      if (tabPa) {
+        tabPa.className = c === 'panama'
+          ? "px-2.5 py-1 rounded-md text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer bg-white text-[#072357] shadow-xs"
+          : "px-2.5 py-1 rounded-md text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all flex items-center gap-1.5 cursor-pointer";
+      }
 
       if (c === 'dashboard') {
         if (dashboardView) dashboardView.classList.remove("hidden");
@@ -9553,6 +9941,7 @@
         else if (c === 'colombia') navSubtitle.textContent = "DIAN Direct Web Services · UBL 2.1 · Electronic Invoicing & CUFE";
         else if (c === 'brazil') navSubtitle.textContent = "SEFAZ & Avalara · NF-e / NFC-e / NFS-e · Avalara Support Escalation";
         else if (c === 'uruguay') navSubtitle.textContent = "DGI & Uruware · CFE (e-Factura / e-Ticket) · l10n_uy_edi";
+        else if (c === 'panama') navSubtitle.textContent = "DGI & The Factory HKA (PAC) · SFEP / CUFE · l10n_pa (v20.1+)";
         else navSubtitle.textContent = "LATAM Fiscal Localizations · Mexico, Chile, Ecuador, Argentina, Colombia & Brazil";
       }
 
@@ -9671,6 +10060,23 @@
             <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-[#0038A8] px-2 py-0.5 rounded-full border border-blue-200">DGI &amp; Uruware (CFE)</span>
             <a href="https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/uruguay.html" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold text-[#0038A8] hover:underline bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">Official Docs ↗</a>
           `;
+        } else if (c === 'panama') {
+          hubTitleBanner.innerHTML = `
+            <span class="flex h-2.5 w-2.5 rounded-full bg-[#DA121A]"></span>
+            <span class="inline-flex items-center justify-center shadow-xs rounded-[3px] overflow-hidden border border-black/10 shrink-0">
+              <svg class="w-5 h-3.5" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Panama">
+                <rect width="15" height="10" fill="#FFFFFF"/>
+                <rect x="15" width="15" height="10" fill="#DA121A"/>
+                <rect y="10" width="15" height="10" fill="#072357"/>
+                <rect x="15" y="10" width="15" height="10" fill="#FFFFFF"/>
+                <polygon points="7.5,2.2 8.2,4.3 10.4,4.3 8.6,5.6 9.3,7.7 7.5,6.4 5.7,7.7 6.4,5.6 4.6,4.3 6.8,4.3" fill="#072357"/>
+                <polygon points="22.5,12.2 23.2,14.3 25.4,14.3 23.6,15.6 24.3,17.7 22.5,16.4 20.7,17.7 21.4,15.6 19.6,14.3 21.8,14.3" fill="#DA121A"/>
+              </svg>
+            </span>
+            <span class="font-bold text-sm text-[#212529]">Panama Knowledge Hub</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-rose-50 text-[#DA121A] px-2 py-0.5 rounded-full border border-rose-200">DGI &amp; The Factory HKA · v20.1+</span>
+            <span class="text-[10px] font-mono font-bold bg-[#072357]/10 text-[#072357] px-2 py-0.5 rounded-full border border-[#072357]/20">l10n_pa</span>
+          `;
         } else {
           hubTitleBanner.innerHTML = `
             <span class="flex h-2.5 w-2.5 rounded-full bg-[#714B67]"></span>
@@ -9719,6 +10125,11 @@
             <svg class="w-3.5 h-3.5 text-[#0038A8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span class="text-[#0038A8]">Unique Characteristics of Uruguay E-Invoicing:</span>
           `;
+        } else if (c === 'panama') {
+          pillarTitle.innerHTML = `
+            <svg class="w-3.5 h-3.5 text-[#DA121A]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span class="text-[#072357]">Unique Characteristics of Panama E-Invoicing:</span>
+          `;
         } else {
           pillarTitle.innerHTML = `
             <svg class="w-3.5 h-3.5 text-[#714B67]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -9742,6 +10153,7 @@
       const configBr = document.getElementById("configContentBrazil");
       const configAr = document.getElementById("configContentArgentina");
       const configUy = document.getElementById("configContentUruguay");
+      const configPa = document.getElementById("configContentPanama");
       const configTitle = document.getElementById("configTitleText");
       const configBadge = document.getElementById("configCountryBadge");
       const configDesc = document.getElementById("configDescText");
@@ -9814,6 +10226,7 @@
           if (configBr) configBr.classList.add("hidden");
           if (configAr) configAr.classList.add("hidden");
           if (configUy) configUy.classList.add("hidden");
+          if (configPa) configPa.classList.add("hidden");
           if (configTitle) configTitle.textContent = "Basic Configuration: Electronic Invoicing";
           if (configBadge) {
             configBadge.textContent = "Chile (SII)";
@@ -9831,12 +10244,13 @@
           if (configBr) configBr.classList.add("hidden");
           if (configAr) configAr.classList.add("hidden");
           if (configUy) configUy.classList.add("hidden");
-          if (configTitle) configTitle.textContent = "Basic Configuration: Point of Sale (POS) & SRI";
+          if (configPa) configPa.classList.add("hidden");
+          if (configTitle) configTitle.textContent = "Basic Configuration";
           if (configBadge) {
             configBadge.textContent = "Ecuador (SRI)";
             configBadge.className = "text-[10px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-700 px-2 py-0.5 rounded-full";
           }
-          if (configDesc) { configDesc.className = "text-xs text-[#6C757D]"; configDesc.textContent = "Point of Sale (POS) setup, mandatory SRI payment methods configuration when testing, and electronic billing prerequisites."; }
+          if (configDesc) { configDesc.className = "text-xs text-[#6C757D]"; configDesc.textContent = "Main Configuration & Point of Sale (POS) setup checklists"; }
           if (configLink) {
             configLink.href = "https://www.odoo.com/documentation/17.0/applications/finance/fiscal_localizations/ecuador.html";
             configLink.title = "Open official Odoo Ecuador Fiscal Localization documentation";
@@ -9848,6 +10262,7 @@
           if (configBr) configBr.classList.remove("hidden");
           if (configAr) configAr.classList.add("hidden");
           if (configUy) configUy.classList.add("hidden");
+          if (configPa) configPa.classList.add("hidden");
           if (configTitle) configTitle.textContent = "Avalara Ticket Creation";
           if (configBadge) {
             configBadge.textContent = "Brazil (Avalara / SEFAZ)";
@@ -9865,6 +10280,7 @@
           if (configBr) configBr.classList.add("hidden");
           if (configAr) configAr.classList.remove("hidden");
           if (configUy) configUy.classList.add("hidden");
+          if (configPa) configPa.classList.add("hidden");
           if (configTitle) configTitle.textContent = "Basic Configuration: Certificates & Web Services";
           if (configBadge) {
             configBadge.textContent = "Argentina (AFIP / ARCA)";
@@ -9882,6 +10298,7 @@
           if (configBr) configBr.classList.add("hidden");
           if (configAr) configAr.classList.add("hidden");
           if (configUy) configUy.classList.remove("hidden");
+          if (configPa) configPa.classList.add("hidden");
           if (configTitle) configTitle.textContent = "Basic Configuration: Modules & Environments";
           if (configBadge) {
             configBadge.textContent = "Uruguay (DGI / Uruware)";
@@ -9892,6 +10309,24 @@
             configLink.href = "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/uruguay.html";
             configLink.title = "Open official Odoo Uruguay Fiscal Localization documentation";
           }
+        } else if (c === 'panama') {
+          if (configMx) configMx.classList.add("hidden");
+          if (configCl) configCl.classList.add("hidden");
+          if (configEc) configEc.classList.add("hidden");
+          if (configBr) configBr.classList.add("hidden");
+          if (configAr) configAr.classList.add("hidden");
+          if (configUy) configUy.classList.add("hidden");
+          if (configPa) configPa.classList.remove("hidden");
+          if (configTitle) configTitle.textContent = "Basic Configuration: HKA & Fiscal Setup";
+          if (configBadge) {
+            configBadge.textContent = "Panama (DGI / HKA · v20.1+)";
+            configBadge.className = "text-[10px] font-bold uppercase tracking-wider bg-rose-50 text-[#DA121A] border border-rose-200 px-2 py-0.5 rounded-full";
+          }
+          if (configDesc) { configDesc.className = "text-xs text-[#6C757D]"; configDesc.textContent = "Register with The Factory HKA (24–48h, per-transaction fee), configure RUC/DV/Cédula & Payment Method, Demo vs Test modes, and 3-digit Fiscal Billing Point."; }
+          if (configLink) {
+            configLink.href = "https://www.odoo.com/documentation/master/applications/finance/fiscal_localizations.html";
+            configLink.title = "Open official Odoo Fiscal Localizations documentation";
+          }
         } else {
           if (configMx) configMx.classList.remove("hidden");
           if (configCl) configCl.classList.add("hidden");
@@ -9899,6 +10334,7 @@
           if (configBr) configBr.classList.add("hidden");
           if (configAr) configAr.classList.add("hidden");
           if (configUy) configUy.classList.add("hidden");
+          if (configPa) configPa.classList.add("hidden");
           if (configTitle) configTitle.textContent = "Basic Configuration";
           if (configBadge) {
             configBadge.textContent = "Mexico (SAT)";
@@ -9955,6 +10391,8 @@
           sInput.placeholder = "Colombia Knowledge Hub active (Inspect characteristics banner above)...";
         } else if (c === 'brazil') {
           sInput.placeholder = "Brazil Knowledge Hub active (Open Avalara Ticket Guide above or inspect traits)...";
+        } else if (c === 'panama') {
+          sInput.placeholder = "Search Panama rules (e.g. 'HKA', 'CUFE', '7 days', 'cédula', 'ITBMS')...";
         } else {
           sInput.placeholder = "Search LATAM flows across Mexico, Chile, Ecuador, Argentina, Colombia & Brazil...";
         }
@@ -10227,6 +10665,38 @@
                 type="button"
                 onclick="setCountry('dashboard')"
                 class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0038A8] hover:bg-[#002875] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                <span>Return to Main Dashboard</span>
+              </button>
+            </div>
+          `;
+        } else if (c === 'panama') {
+          searchPrompt.innerHTML = `
+            <div class="w-12 h-12 mx-auto rounded-xl bg-rose-50 text-[#DA121A] flex items-center justify-center border border-rose-200">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-[#212529]">Panama Knowledge Hub</h3>
+              <p class="text-xs text-[#6C757D] mt-1 max-w-md mx-auto">
+                Explore SFEP, DGI &amp; The Factory HKA (PAC) integration (from Odoo <strong>v20.1+</strong>), RUC/DV/Cédula, CUFE/ITBMS/CAFE, supported EDI documents (01/03/04–07), and the 7-day cancellation rule.
+              </p>
+            </div>
+            <div class="flex items-center justify-center gap-2 pt-2 flex-wrap">
+              <button
+                type="button"
+                onclick="showAllCountryCards()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
+              >
+                <span>🧾 Browse Panama Cards (${PANAMA_OFFICIAL_DATA.length})</span>
+                <span>→</span>
+              </button>
+              <button
+                type="button"
+                onclick="setCountry('dashboard')"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white border border-[#072357]/30 text-[#072357] hover:bg-slate-50 text-xs font-semibold shadow-2xs transition-all cursor-pointer"
               >
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                 <span>Return to Main Dashboard</span>
@@ -10515,7 +10985,7 @@
         if (id === 'mx-flow-carta-porte' || id === 'mx-flow-carta-porte-export') {
           updateCartaPorteLayout();
         } else if (cardEl) {
-          if (id === 'ar-invoice-considerations' || id === 'mx-invoice-considerations') {
+          if (id === 'ar-invoice-considerations' || id === 'mx-invoice-considerations' || id === 'pa-invoice-considerations') {
             if (isNowExpanded) {
               cardEl.classList.remove('sm:w-72');
               cardEl.classList.add('sm:w-[460px]');
@@ -12771,6 +13241,7 @@
         const isChile = item.country === 'chile';
         const isEcuador = item.country === 'ecuador';
         const isArgentina = item.country === 'argentina';
+        const isPanama = item.country === 'panama';
         const isConsiderations = item.category === "considerations";
         const isFlow  = item.category === "flow";
         const isError = item.category === "error";
@@ -12824,7 +13295,9 @@
               ? "border-l-4 border-l-amber-500"
               : isArgentina
                 ? "border-l-4 border-l-sky-600"
-                : isChile
+                : isPanama
+                  ? "border-l-4 border-l-[#072357]"
+                  : isChile
                   ? (isFlow ? "border-l-4 border-l-[#0039A6]" : isError ? "border-l-4 border-l-[#D52B1E]" : "border-l-4 border-l-[#0039A6]")
                   : (isFlow ? "border-l-4 border-l-[#00A09D]" : isError ? "border-l-4 border-l-[#D9534F]" : "border-l-4 border-l-[#714B67]");
 
@@ -12852,11 +13325,13 @@
                       ? 'bg-amber-50 text-amber-800 border-amber-300'
                       : isArgentina
                         ? 'bg-sky-50 text-sky-800 border-sky-200'
-                        : isChile 
+                        : isPanama
+                          ? 'bg-rose-50 text-[#DA121A] border-rose-200'
+                          : isChile 
                           ? 'bg-blue-50 text-[#0039A6] border-blue-200' 
                           : 'bg-emerald-50 text-[#006847] border-emerald-200'
                   }">
-                    ${isEcuador ? '🇪🇨 Ecuador (SRI)' : isArgentina ? '🇦🇷 Argentina (AFIP / ARCA)' : isChile ? '🇨🇱 Chile (SII)' : '🇲🇽 Mexico (SAT)'}
+                    ${isEcuador ? '🇪🇨 Ecuador (SRI)' : isArgentina ? '🇦🇷 Argentina (AFIP / ARCA)' : isPanama ? '🇵🇦 Panama (DGI / HKA · v20.1+)' : isChile ? '🇨🇱 Chile (SII)' : '🇲🇽 Mexico (SAT)'}
                   </span>
 
                   <span class="${item.isMiniCard ? 'text-[9.5px] px-1.5 py-0.5' : 'text-[10px] px-2 py-0.5'} font-semibold rounded border ${categoryTagStyle}">
@@ -14099,6 +14574,8 @@
       hidePopover(document.getElementById("mxCartaPorteExportTransferPopover"));
       hidePopover(document.getElementById("argTestConnectionsPopover"));
       hidePopover(document.getElementById("argGenerateRequestPopover"));
+      hidePopover(document.getElementById("ecuadorAccountingFieldsPopover"));
+      hidePopover(document.getElementById("ecuadorDemoSentPopover"));
       hidePopover(document.getElementById("chileDte52Step3Popover"));
       hidePopover(document.getElementById("chileDte52Step4Popover"));
       hidePopover(document.getElementById("chileDte52DocPopover"));
@@ -15422,19 +15899,25 @@
 
     // ── Ecuador POS Configuration & SRI Payment Method Helper Functions ──
     function toggleEcuadorPosConfig() {
+      const mainCard = document.getElementById("ecuadorAccountingConfigCard");
+      const posCard = document.getElementById("ecuadorPosConfigCard");
       const drawer = document.getElementById("ecuadorPosDrawer");
-      const chevron = document.getElementById("ecuadorPosChevron");
-      const text = document.getElementById("ecuadorPosToggleText");
+      const chev = document.getElementById("ecuadorPosChevron");
+      const txt = document.getElementById("ecuadorPosToggleText");
+      const backBtn = document.getElementById("ecuadorPosBackBtn");
+      const prompt = document.getElementById("ecConfigChooserPrompt");
       if (!drawer) return;
-      const isOpen = drawer.classList.contains("open");
-      if (isOpen) {
-        drawer.classList.remove("open");
-        if (chevron) chevron.classList.remove("open");
-        if (text) text.textContent = "Expand";
-      } else {
+      const isNowOpen = !drawer.classList.contains("open");
+      if (isNowOpen) {
         drawer.classList.add("open");
-        if (chevron) chevron.classList.add("open");
-        if (text) text.textContent = "Collapse";
+        if (chev) chev.classList.add("open");
+        if (txt) txt.textContent = hubLang === "es" ? "Contraer" : "Collapse";
+        if (posCard) posCard.classList.add("lg:col-span-2");
+        if (mainCard) mainCard.classList.add("hidden");
+        if (backBtn) backBtn.classList.remove("hidden");
+        if (prompt) prompt.classList.add("hidden");
+      } else {
+        resetEcuadorConfigChoice();
       }
     }
 
@@ -17558,6 +18041,17 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       if (txt) txt.textContent = isNowOpen ? "Collapse" : "Expand";
     }
 
+    function togglePanamaConfig() {
+      const drawer = document.getElementById("panamaDrawer");
+      const chev = document.getElementById("panamaChevron");
+      const txt = document.getElementById("panamaToggleText");
+      if (!drawer) return;
+      const isNowOpen = !drawer.classList.contains("open");
+      drawer.classList.toggle("open", isNowOpen);
+      if (chev) chev.classList.toggle("open", isNowOpen);
+      if (txt) txt.textContent = isNowOpen ? "Collapse" : "Expand";
+    }
+
     function toggleArgentinaCertConfig() {
       const drawer = document.getElementById("argentinaCertDrawer");
       const chev = document.getElementById("argentinaCertChevron");
@@ -18231,7 +18725,7 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       uruguay:   { name: "Uruguay", flag: "🇺🇾", pill: "bg-blue-50 text-[#0038A8] border-blue-200" },
       guatemala: { name: "Guatemala", flag: "🇬🇹", pill: "bg-amber-50 text-amber-800 border-amber-200" },
       dominican: { name: "Dominican Republic", flag: "🇩🇴", pill: "bg-amber-50 text-amber-800 border-amber-200" },
-      panama:    { name: "Panama", flag: "🇵🇦", pill: "bg-amber-50 text-amber-800 border-amber-200" }
+      panama:    { name: "Panama", flag: "🇵🇦", pill: "bg-rose-50 text-[#DA121A] border-rose-200" }
     };
 
     let currentDashboardMatches = [];
@@ -18302,7 +18796,8 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
           "mx-flow-factoring-factoraje": "factoraje factoring third party financial entity select invoices distribute",
           "ec-config-pos-sri": "ecuador pos point of sale sri payment method test",
           "ar-invoice-considerations": "argentina basic invoice considerations tax negative lines positive total cancel credit note journal locked validated",
-          "mx-invoice-considerations": "mexico basic invoice considerations negative lines not allowed no fue posible distribuir algunas lineas negativas discount credit note"
+          "mx-invoice-considerations": "mexico basic invoice considerations negative lines not allowed no fue posible distribuir algunas lineas negativas discount credit note",
+          "pa-invoice-considerations": "panama basic invoice considerations l10n_pa v20.1 dgi hka the factory sfep pac ruc dv cedula persona natural contribuyente cufe itbms cafe json xml 7 days cancellation 15 1000 characters cannot be undone credit note payment method sales and purchase fiscal billing point 3 digits resequence duplicate dev mode developer mode"
         };
         const rawPool = [
           meta.name,
@@ -18360,7 +18855,8 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
         { country: "argentina", data: typeof PILLARS_DATA_ARGENTINA !== "undefined" ? PILLARS_DATA_ARGENTINA : {} },
         { country: "colombia", data: typeof PILLARS_DATA_COLOMBIA !== "undefined" ? PILLARS_DATA_COLOMBIA : {} },
         { country: "brazil", data: typeof PILLARS_DATA_BRAZIL !== "undefined" ? PILLARS_DATA_BRAZIL : {} },
-        { country: "uruguay", data: typeof PILLARS_DATA_URUGUAY !== "undefined" ? PILLARS_DATA_URUGUAY : {} }
+        { country: "uruguay", data: typeof PILLARS_DATA_URUGUAY !== "undefined" ? PILLARS_DATA_URUGUAY : {} },
+        { country: "panama", data: typeof PILLARS_DATA_PANAMA !== "undefined" ? PILLARS_DATA_PANAMA : {} }
       ];
       pillarSets.forEach(group => {
         const cName = (DASH_COUNTRY_META[group.country] || {}).name || group.country;
@@ -18423,7 +18919,7 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
           badgeLabel: "⚙️ Ecuador Config",
           badgeCls: "bg-amber-50 text-amber-800 border-amber-300",
           title: "Ecuador Basic Configuration: SRI Certificates, POS & Environments",
-          snippet: "Company RUC, SRI electronic signature (.p12), SRI Test vs Production mode, and POS SRI payment methods."
+          snippet: "Mandatory Accounting fields (Regime / Régimen, Special Taxpayer Number, Forced to Keep Accounting Books), Company RUC, SRI signature (.p12), and POS SRI payment methods."
         },
         {
           country: "brazil",
@@ -18450,7 +18946,16 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
           badgeLabel: "⚙️ Uruguay Config",
           badgeCls: "bg-blue-50 text-[#0038A8] border-blue-200",
           title: "Uruguay Basic Configuration: Modules & Testing vs Production",
-          snippet: "Install l10n_uy and l10n_uy_edi (Uruware), and configure Testing vs Production under Uruguayan Localization."
+          snippet: "Install l10n_uy and l10n_uy_edi, configure Testing vs Production, request first-time Uruware account (1–2 days), and upload data in the UCFE portal (24h update)."
+        },
+        {
+          country: "panama",
+          elId: "configContentPanama",
+          sub: "panama_config",
+          badgeLabel: "⚙️ Panama Config",
+          badgeCls: "bg-rose-50 text-[#DA121A] border-rose-200",
+          title: "Panama Basic Configuration: HKA Setup, Environments & Fiscal Prerequisites (v20.1+)",
+          snippet: "Register with The Factory HKA (24–48h, per-transaction fee, no cert provided), Company RUC/Branch 0s, Contact RUC/DV/Cédula & Payment Method, Demo vs Test, and 3-digit Fiscal Billing Point."
         }
       ];
       configEntries.forEach(cfg => {
@@ -18488,7 +18993,7 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       }
 
       // 5. All Country Cards & Coming Soon Countries
-      const activeCountries = new Set(["mexico", "chile", "ecuador", "argentina", "colombia", "brazil", "uruguay"]);
+      const activeCountries = new Set(["mexico", "chile", "ecuador", "argentina", "colombia", "brazil", "uruguay", "panama"]);
       Object.entries(DASH_COUNTRY_META).forEach(([cKey, meta]) => {
         const cardEl = document.getElementById(`dashboardCard-${cKey}`);
         const cardText = cardEl ? cardEl.textContent : "";
@@ -19017,6 +19522,9 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
         } else if (act.sub === "uruguay_config") {
           const uyDrawer = document.getElementById("uruguayDrawer");
           if (uyDrawer && !uyDrawer.classList.contains("open")) toggleUruguayConfig();
+        } else if (act.sub === "panama_config") {
+          const paDrawer = document.getElementById("panamaDrawer");
+          if (paDrawer && !paDrawer.classList.contains("open")) togglePanamaConfig();
         } else if (act.sub === "arg_service" && act.key) {
           const arBody = document.getElementById("argServicesSectionBody");
           if (arBody && arBody.classList.contains("hidden")) toggleArgentinaServicesSection();
@@ -19321,7 +19829,7 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
         return {
           html: `
             <p class="font-bold text-[#4A2C43] mb-1">🌍 Active Countries &amp; Basic Configurations</p>
-            <p class="text-[11px]">The hub has <strong>7 active hubs</strong> (🇲🇽 Mexico, 🇨🇱 Chile, 🇪🇨 Ecuador, 🇦🇷 Argentina, 🇨🇴 Colombia, 🇧🇷 Brazil, 🇺🇾 Uruguay) and <strong>4 Coming Soon</strong> previews (🇵🇪 Peru, 🇬🇹 Guatemala, 🇩🇴 Dominican Republic, 🇵🇦 Panama).</p>
+            <p class="text-[11px]">The hub has <strong>8 active hubs</strong> (🇲🇽 Mexico, 🇨🇱 Chile, 🇪🇨 Ecuador, 🇦🇷 Argentina, 🇨🇴 Colombia, 🇧🇷 Brazil, 🇺🇾 Uruguay, 🇵🇦 Panama) and <strong>3 Coming Soon</strong> previews (🇵🇪 Peru, 🇬🇹 Guatemala, 🇩🇴 Dominican Republic).</p>
             <p class="text-[11px] mt-1">At the top of each active hub, expand <strong>Basic Configuration</strong> for certificates, journals, test modes, and prerequisites before testing flows.</p>
           `,
           actions: [
@@ -19455,7 +19963,7 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       if (confirm("Reset to the official Odoo LATAM dataset?")) {
         localStorage.removeItem("odoo_mexico_hub_data");
         localStorage.removeItem("odoo_latam_hub_data");
-        state.items = [...MEXICO_OFFICIAL_DATA, ...CHILE_OFFICIAL_DATA, ...ECUADOR_OFFICIAL_DATA, ...ARGENTINA_OFFICIAL_DATA];
+        state.items = [...MEXICO_OFFICIAL_DATA, ...CHILE_OFFICIAL_DATA, ...ECUADOR_OFFICIAL_DATA, ...ARGENTINA_OFFICIAL_DATA, ...PANAMA_OFFICIAL_DATA];
         renderFilters();
         renderCards();
       }
@@ -19988,6 +20496,375 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
     });
 
     init();
+
+    // ────────────────────────────────────────────────
+    // ECUADOR ACCOUNTING MANDATORY FIELDS TOGGLE & POPOVER
+    // ────────────────────────────────────────────────
+    function resetEcuadorConfigChoice() {
+      const mainCard = document.getElementById("ecuadorAccountingConfigCard");
+      const posCard = document.getElementById("ecuadorPosConfigCard");
+      const mainDrawer = document.getElementById("ecuadorAccountingDrawer");
+      const posDrawer = document.getElementById("ecuadorPosDrawer");
+      const mainChev = document.getElementById("ecuadorAccountingChevron");
+      const posChev = document.getElementById("ecuadorPosChevron");
+      const mainTxt = document.getElementById("ecuadorAccountingToggleText");
+      const posTxt = document.getElementById("ecuadorPosToggleText");
+      const mainBack = document.getElementById("ecuadorAccountingBackBtn");
+      const posBack = document.getElementById("ecuadorPosBackBtn");
+      const prompt = document.getElementById("ecConfigChooserPrompt");
+      if (mainCard) { mainCard.classList.remove("hidden", "lg:col-span-2"); }
+      if (posCard) { posCard.classList.remove("hidden", "lg:col-span-2"); }
+      if (mainDrawer) mainDrawer.classList.remove("open");
+      if (posDrawer) posDrawer.classList.remove("open");
+      if (mainChev) mainChev.classList.remove("open");
+      if (posChev) posChev.classList.remove("open");
+      if (mainTxt) mainTxt.textContent = hubLang === "es" ? "Expandir" : "Expand";
+      if (posTxt) posTxt.textContent = hubLang === "es" ? "Expandir" : "Expand";
+      if (mainBack) mainBack.classList.add("hidden");
+      if (posBack) posBack.classList.add("hidden");
+      if (prompt) prompt.classList.remove("hidden");
+    }
+
+    function toggleEcuadorAccountingConfig() {
+      const mainCard = document.getElementById("ecuadorAccountingConfigCard");
+      const posCard = document.getElementById("ecuadorPosConfigCard");
+      const drawer = document.getElementById("ecuadorAccountingDrawer");
+      const chev = document.getElementById("ecuadorAccountingChevron");
+      const txt = document.getElementById("ecuadorAccountingToggleText");
+      const backBtn = document.getElementById("ecuadorAccountingBackBtn");
+      const prompt = document.getElementById("ecConfigChooserPrompt");
+      if (!drawer) return;
+      const isNowOpen = !drawer.classList.contains("open");
+      if (isNowOpen) {
+        drawer.classList.add("open");
+        if (chev) chev.classList.add("open");
+        if (txt) txt.textContent = hubLang === "es" ? "Contraer" : "Collapse";
+        if (mainCard) mainCard.classList.add("lg:col-span-2");
+        if (posCard) posCard.classList.add("hidden");
+        if (backBtn) backBtn.classList.remove("hidden");
+        if (prompt) prompt.classList.add("hidden");
+      } else {
+        resetEcuadorConfigChoice();
+      }
+    }
+
+    function showEcuadorAccountingFieldsScreenshot(targetEl) {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf = null; }
+      hideAllChileStepScreenshots();
+      hideAllStepScreenshots("ecuadorAccountingFieldsPopover");
+      const popover = document.getElementById("ecuadorAccountingFieldsPopover");
+      if (!popover || !targetEl) return;
+      currentHoverStep = "ecuadorAccountingFields";
+      positionMxPosPopover(popover, targetEl);
+    }
+
+    function showEcuadorDemoSentScreenshot(targetEl) {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf = null; }
+      hideAllChileStepScreenshots();
+      hideAllStepScreenshots("ecuadorDemoSentPopover");
+      const popover = document.getElementById("ecuadorDemoSentPopover");
+      if (!popover || !targetEl) return;
+      currentHoverStep = "ecuadorDemoSent";
+      positionMxPosPopover(popover, targetEl);
+    }
+
+    function hideEcuadorDemoSentScreenshot() {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      stepHoverTimeout = setTimeout(() => {
+        const popover = document.getElementById("ecuadorDemoSentPopover");
+        if (popover) {
+          popover.style.display = "none";
+          popover.classList.remove("opacity-100", "scale-100");
+          popover.classList.add("opacity-0", "scale-95", "hidden");
+        }
+        if (currentHoverStep === "ecuadorDemoSent") currentHoverStep = null;
+      }, 70);
+    }
+
+    function hideEcuadorAccountingFieldsScreenshot() {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      stepHoverTimeout = setTimeout(() => {
+        const popover = document.getElementById("ecuadorAccountingFieldsPopover");
+        if (popover) {
+          popover.style.display = "none";
+          popover.classList.remove("opacity-100", "scale-100");
+          popover.classList.add("opacity-0", "scale-95", "hidden");
+        }
+        if (currentHoverStep === "ecuadorAccountingFields") currentHoverStep = null;
+      }, 70);
+    }
+
+    // ────────────────────────────────────────────────
+    // GLOBAL HUB EN / ES LANGUAGE TOGGLE
+    // ────────────────────────────────────────────────
+    let hubLang = (function() {
+      try { return localStorage.getItem("odoo_latam_hub_lang") === "es" ? "es" : "en"; }
+      catch (e) { return "en"; }
+    })();
+    const hubOriginalTextMap = new WeakMap();
+    let isApplyingHubLang = false;
+    let hubLangObserver = null;
+    let hubLangDebounce = null;
+
+    // Curated exact & common UI translations (EN -> ES). Technical codes remain untouched.
+    const HUB_ES_MAP = [
+      ["Active Knowledge Hubs (8)", "Hubs de Conocimiento Activos (8)"],
+      ["Upcoming LATAM Localizations · Coming Soon (3)", "Próximas Localizaciones LATAM · Próximamente (3)"],
+      ["7 Active Hubs", "7 Hubs Activos"],
+      ["4 Coming Soon", "4 Próximamente"],
+      ["Interactive Hub & Flows", "Hub Interactivo y Flujos"],
+      ["Roadmap & In Development", "Hoja de Ruta y en Desarrollo"],
+      ["View Invoices & Characteristics", "Ver Facturas y Características"],
+      ["View Invoices", "Ver Facturas"],
+      ["Invoices Sent To", "Facturas Enviadas A"],
+      ["Key Characteristics:", "Características Clave:"],
+      ["Open Hub", "Abrir Hub"],
+      ["Return to Main Dashboard", "Volver al Panel Principal"],
+      ["Dashboard", "Panel"],
+      ["Add Card", "Agregar Tarjeta"],
+      ["Export", "Exportar"],
+      ["Coming Soon", "Próximamente"],
+      ["All Topics", "Todos los Temas"],
+      ["Standard Flows", "Flujos Estándar"],
+      ["Invoice Considerations", "Consideraciones de Factura"],
+      ["Tax Agency & Errors", "Autoridad Fiscal y Errores"],
+      ["Certificates & Sequencing", "Certificados y Secuencias"],
+      ["Ready to search", "Listo para buscar"],
+      ["Expand All", "Expandir Todo"],
+      ["Collapse All", "Contraer Todo"],
+      ["Expand", "Expandir"],
+      ["Collapse", "Contraer"],
+      ["Open Card →", "Abrir Tarjeta →"],
+      ["Open Forum", "Abrir Foro"],
+      ["Official Documentation ↗", "Documentación Oficial ↗"],
+      ["Official Docs ↗", "Docs Oficiales ↗"],
+      ["Official Docs", "Docs Oficiales"],
+      ["Odoo Forum Discussions ↗", "Discusiones del Foro Odoo ↗"],
+      ["Odoo Forum ↗", "Foro Odoo ↗"],
+      ["Odoo Forum:", "Foro Odoo:"],
+      ["Try asking:", "Prueba preguntar:"],
+      ["Clear ✕", "Limpiar ✕"],
+      ["Ask ↵", "Preguntar ↵"],
+      ["Reset", "Reiniciar"],
+      ["Back to Search ✕", "Volver a Buscar ✕"],
+      ["Close ✕", "Cerrar ✕"],
+      ["Undo ↩", "Deshacer ↩"],
+      ["View info", "Ver info"],
+      ["Hide info", "Ocultar info"],
+      ["Basic Configuration", "Configuración Básica"],
+      ["Invoicing & Payroll setup checklists", "Listas de configuración de Facturación y Nómina"],
+      ["Unique Characteristics of Mexico E-Invoicing:", "Características Únicas de Facturación Electrónica en México:"],
+      ["Unique Characteristics of Chile E-Invoicing:", "Características Únicas de Facturación Electrónica en Chile:"],
+      ["Unique Characteristics of Ecuador E-Invoicing:", "Características Únicas de Facturación Electrónica en Ecuador:"],
+      ["Unique Characteristics of Argentina E-Invoicing:", "Características Únicas de Facturación Electrónica en Argentina:"],
+      ["Unique Characteristics of Colombia E-Invoicing:", "Características Únicas de Facturación Electrónica en Colombia:"],
+      ["Unique Characteristics of Brazil E-Invoicing:", "Características Únicas de Facturación Electrónica en Brasil:"],
+      ["Unique Characteristics of Uruguay E-Invoicing:", "Características Únicas de Facturación Electrónica en Uruguay:"],
+      ["Unique Characteristics of Panama E-Invoicing:", "Características Únicas de Facturación Electrónica en Panamá:"],
+      ["Mexico Knowledge Hub", "Hub de Conocimiento de México"],
+      ["Chile Knowledge Hub", "Hub de Conocimiento de Chile"],
+      ["Ecuador Knowledge Hub", "Hub de Conocimiento de Ecuador"],
+      ["Argentina Knowledge Hub", "Hub de Conocimiento de Argentina"],
+      ["Colombia Knowledge Hub", "Hub de Conocimiento de Colombia"],
+      ["Brazil Knowledge Hub", "Hub de Conocimiento de Brasil"],
+      ["Uruguay Knowledge Hub", "Hub de Conocimiento de Uruguay"],
+      ["Panama Knowledge Hub", "Hub de Conocimiento de Panamá"],
+      ["Select which configuration steps you want to view:", "Selecciona los pasos de configuración que deseas ver:"],
+      ["Main Configuration", "Configuración Principal"],
+      ["POS Configuration", "Configuración POS"],
+      ["Main Configuration & Point of Sale (POS) setup checklists", "Listas de Configuración Principal y Punto de Venta (POS)"],
+      ["Regime, Special Taxpayer Number & Accounting Books", "Régimen, Contribuyente Especial y Libros Contables"],
+      ["Point of Sale & mandatory SRI payment methods", "Punto de Venta y métodos de pago SRI obligatorios"],
+      ["← Back", "← Volver"],
+      ["Accounting Configuration: Mandatory SRI Fields", "Configuración Contable: Campos Obligatorios SRI"],
+      ["Mandatory Electronic Invoicing Fields", "Campos Obligatorios de Facturación Electrónica"],
+      ["Fill in Required SRI Fields under Electronic Invoicing", "Completar los Campos Obligatorios SRI en Facturación Electrónica"],
+      ["Preview Screenshot 📸", "Vista Previa 📸"],
+      ["For Testing:", "Para Pruebas:"],
+      ["leave these fields blank", "dejar estos campos en blanco"],
+      ["Preview Sent Invoice 📸", "Ver Factura Enviada 📸"],
+      ["Ecuador — DEMO Invoice Sent Successfully (Blank Config Fields)", "Ecuador — Factura DEMO Enviada con Éxito (Campos en Blanco)"],
+      ["✓ Regime", "✓ Régimen"],
+      ["✓ Special Taxpayer Number", "✓ Número de Contribuyente Especial"],
+      ["✓ Forced to Keep Accounting Books", "✓ Obligado a Llevar Libros de Contabilidad"],
+      ["Point of Sale (POS) & SRI Payment Methods", "Punto de Venta (POS) y Métodos de Pago SRI"],
+      ["Point of Sale Testing Checklist & SRI Setup", "Lista de Pruebas POS y Configuración SRI"],
+      ["How to Get & Upload Your AFIP / ARCA Certificate", "Cómo Obtener y Subir tu Certificado AFIP / ARCA"],
+      ["Certificate Setup Checklist (Odoo ‣ AFIP Portal ‣ Odoo)", "Lista de Configuración de Certificado (Odoo ‣ Portal AFIP ‣ Odoo)"],
+      ["Test Connections & Active Services", "Probar Conexiones y Servicios Activos"],
+      ["Modules & Testing vs Production", "Módulos y Entorno de Pruebas vs Producción"],
+      ["Modules & Environment Setup Checklist", "Lista de Módulos y Entornos"],
+      ["Before Odoo Setup", "Antes de Configurar Odoo"],
+      ["Client's First Time Connecting? Request Uruware Account & UCFE Portal", "¿Primera vez del cliente? Solicitar Cuenta Uruware y Portal UCFE"],
+      ["Basic Invoice Considerations (AFIP / ARCA)", "Consideraciones Básicas de Factura (AFIP / ARCA)"],
+      ["Basic Invoice Considerations (SAT)", "Consideraciones Básicas de Factura (SAT)"],
+      ["Basic Invoice Considerations (DGI / HKA)", "Consideraciones Básicas de Factura (DGI / HKA)"],
+      ["Non-Flow Box", "Referencia (No Flujo)"],
+      ["What it is:", "Qué es:"],
+      ["Why this matters:", "Por qué importa:"],
+      ["Where it is configured:", "Dónde se configura:"],
+      ["Overview:", "Resumen:"],
+      ["Definition:", "Definición:"],
+      ["No cards match your search", "Ninguna tarjeta coincide con tu búsqueda"],
+      ["View Step-by-Step Guide", "Ver Guía Paso a Paso"],
+      ["No matching cards or definitions found across the LATAM Hub.", "No se encontraron tarjetas ni definiciones en el Hub LATAM."],
+      ["What are CAFs?", "¿Qué son los CAF?"],
+      ["What is Acuse de Recibo?", "¿Qué es el Acuse de Recibo?"],
+      ["What is TED barcode?", "¿Qué es el código TED?"],
+      ["What is a PAC?", "¿Qué es un PAC?"],
+      ["Carta Porte flow", "Flujo Carta Porte"],
+      ["DTE 52 delivery guide", "Guía de despacho DTE 52"],
+      ["In Odoo", "En Odoo"],
+      ["AFIP Portal", "Portal AFIP"],
+      ["Per Company:", "Por Empresa:"],
+      ["Online vs Electronic", "Online vs Electrónica"],
+      ["Online vs Electronic Invoicing", "Facturación Online vs Electrónica"],
+      ["Uruware & DGI", "Uruware y DGI"],
+      ["CFE Types", "Tipos de CFE"],
+      ["CAE Ranges", "Rangos CAE"],
+      ["Adendas vs Leyendas", "Adendas vs Leyendas"],
+      ["Ecuador — Mandatory Accounting Settings Fields", "Ecuador — Campos Obligatorios de Contabilidad"],
+      ["Basic Configuration: Point of Sale (POS) & SRI", "Configuración Básica: Punto de Venta (POS) y SRI"],
+      ["Basic Configuration: Certificates & Web Services", "Configuración Básica: Certificados y Servicios Web"],
+      ["Basic Configuration: Modules & Environments", "Configuración Básica: Módulos y Entornos"],
+      ["Basic Configuration: HKA & Fiscal Setup", "Configuración Básica: HKA y Ajustes Fiscales"],
+      ["HKA Setup, Environments & Fiscal Prerequisites", "Configuración HKA, Entornos y Prerrequisitos Fiscales"],
+      ["EDI Document Types", "Tipos de Documentos EDI"],
+      ["E-Invoicing Flow", "Flujo de Facturación Electrónica"],
+      ["7-Day Cancellation", "Cancelación (7 Días)"],
+      ["Basic Configuration: Electronic Invoicing", "Configuración Básica: Facturación Electrónica"],
+      ["Avalara Ticket Creation", "Creación de Ticket Avalara"],
+      ["Hi! I'm Capi, your LATAM Hub Guide 👋", "¡Hola! Soy Capi, tu Guía del Hub LATAM 👋"],
+      ["💬 Capi says · Ask a question in the search bar above!", "💬 Capi dice · ¡Haz una pregunta en la barra de búsqueda!"],
+      ["Odoo LATAM Knowledge Hub", "Hub de Conocimiento Odoo LATAM"],
+      ["Browse All Mexico Cards", "Ver Todas las Tarjetas de México"],
+      ["Browse Chile Cards", "Ver Tarjetas de Chile"],
+      ["Browse Ecuador POS Card", "Ver Tarjeta POS de Ecuador"],
+      ["Browse Argentina Cards", "Ver Tarjetas de Argentina"],
+      ["Browse Panama Cards", "Ver Tarjetas de Panamá"],
+      ["Standard Flow", "Flujo Estándar"],
+      ["Mexico", "México"],
+      ["Brazil", "Brasil"],
+      ["Dominican Republic", "República Dominicana"],
+      ["Panama", "Panamá"],
+      ["Peru", "Perú"]
+    ];
+    const HUB_ES_EXACT = new Map(HUB_ES_MAP);
+
+    function translateTextValueToEs(orig) {
+      const trimmed = orig.trim();
+      if (!trimmed) return orig;
+      if (HUB_ES_EXACT.has(trimmed)) {
+        return orig.replace(trimmed, HUB_ES_EXACT.get(trimmed));
+      }
+      // Dynamic count / partial UI strings
+      if (/^Showing (\d+) cards?$/.test(trimmed)) {
+        return orig.replace(trimmed, trimmed.replace(/^Showing (\d+) (card|cards)$/, (_, n, w) => `Mostrando ${n} ${w === "card" ? "tarjeta" : "tarjetas"}`));
+      }
+      if (/^(\d+) matches? across LATAM Hub/.test(trimmed)) {
+        return orig.replace(trimmed, trimmed.replace(/^(\d+) (match|matches) across LATAM Hub/, (_, n, w) => `${n} ${w === "match" ? "resultado" : "resultados"} en el Hub LATAM`));
+      }
+      if (/^Browse All Mexico Cards \((\d+)\)$/.test(trimmed)) {
+        return orig.replace(trimmed, trimmed.replace("Browse All Mexico Cards", "Ver Todas las Tarjetas de México"));
+      }
+      if (/^Browse Chile Cards \((\d+)\)$/.test(trimmed)) {
+        return orig.replace(trimmed, trimmed.replace("Browse Chile Cards", "Ver Tarjetas de Chile"));
+      }
+      if (/^Browse Argentina Cards \((\d+)\)$/.test(trimmed)) {
+        return orig.replace(trimmed, trimmed.replace("Browse Argentina Cards", "Ver Tarjetas de Argentina"));
+      }
+      if (/^Browse Ecuador POS Card \((\d+)\)$/.test(trimmed)) {
+        return orig.replace(trimmed, trimmed.replace("Browse Ecuador POS Card", "Ver Tarjeta POS de Ecuador"));
+      }
+      if (/^📌 (\d+) Rules?$/.test(trimmed)) {
+        return orig.replace(trimmed, trimmed.replace(/^📌 (\d+) (Rule|Rules)$/, (_, n, w) => `📌 ${n} ${w === "Rule" ? "Regla" : "Reglas"}`));
+      }
+      return orig;
+    }
+
+    function applyHubLanguageToNode(root) {
+      if (!root) return;
+      isApplyingHubLang = true;
+      try {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+          acceptNode(node) {
+            const parent = node.parentElement;
+            if (!parent) return NodeFilter.FILTER_REJECT;
+            const tag = parent.tagName;
+            if (tag === "SCRIPT" || tag === "STYLE" || tag === "CODE" || tag === "TEXTAREA" || tag === "INPUT") {
+              return NodeFilter.FILTER_REJECT;
+            }
+            if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+            return NodeFilter.FILTER_ACCEPT;
+          }
+        });
+        let node;
+        while ((node = walker.nextNode())) {
+          if (!hubOriginalTextMap.has(node)) {
+            hubOriginalTextMap.set(node, node.nodeValue);
+          }
+          const orig = hubOriginalTextMap.get(node);
+          const target = hubLang === "es" ? translateTextValueToEs(orig) : orig;
+          if (node.nodeValue !== target) node.nodeValue = target;
+        }
+        // Translate search input placeholders cleanly
+        const dashInp = document.getElementById("dashboardSearchInput");
+        if (dashInp) {
+          if (!dashInp.dataset.enPlaceholder) dashInp.dataset.enPlaceholder = dashInp.placeholder;
+          dashInp.placeholder = hubLang === "es"
+            ? "Busca cualquier palabra en todos los hubs (ej. Carta Porte, DTE 52, Acuse de Recibo, CFDI40171, Régimen)..."
+            : dashInp.dataset.enPlaceholder;
+        }
+        const cInp = document.getElementById("searchInput");
+        if (cInp) {
+          if (!cInp.dataset.enPlaceholder) cInp.dataset.enPlaceholder = cInp.placeholder;
+          cInp.placeholder = hubLang === "es"
+            ? "Buscar tarjetas, flujos o errores..."
+            : cInp.dataset.enPlaceholder;
+        }
+      } finally {
+        isApplyingHubLang = false;
+      }
+    }
+
+    function setHubLang(lang) {
+      hubLang = lang === "es" ? "es" : "en";
+      try { localStorage.setItem("odoo_latam_hub_lang", hubLang); } catch (e) {}
+      document.documentElement.lang = hubLang;
+
+      const enBtn = document.getElementById("hubLangBtn-en");
+      const esBtn = document.getElementById("hubLangBtn-es");
+      if (enBtn && esBtn) {
+        const activeCls = "px-2 py-1 rounded-md text-[10.5px] font-bold transition-all cursor-pointer bg-white text-[#714B67] shadow-2xs";
+        const inactiveCls = "px-2 py-1 rounded-md text-[10.5px] font-semibold transition-all cursor-pointer text-white/85 hover:text-white";
+        enBtn.className = hubLang === "en" ? activeCls : inactiveCls;
+        esBtn.className = hubLang === "es" ? activeCls : inactiveCls;
+      }
+
+      // Sync Mexico SAT & PAC Errors language toggle seamlessly
+      if (typeof setMxErrorLang === "function") {
+        setMxErrorLang(hubLang);
+      }
+
+      applyHubLanguageToNode(document.body);
+    }
+
+    function initHubLangObserver() {
+      if (hubLangObserver || typeof MutationObserver === "undefined") return;
+      hubLangObserver = new MutationObserver(() => {
+        if (isApplyingHubLang || hubLang !== "es") return;
+        if (hubLangDebounce) clearTimeout(hubLangDebounce);
+        hubLangDebounce = setTimeout(() => applyHubLanguageToNode(document.body), 40);
+      });
+      hubLangObserver.observe(document.body, { childList: true, subtree: true });
+      if (hubLang === "es") setHubLang("es");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      setTimeout(initHubLangObserver, 80);
+    });
   </script>
 </body>
 </html>
