@@ -62,13 +62,88 @@
       transform: translateY(0);
     }
 
+    .card-drawer {
+      min-width: 0;
+      max-width: 100%;
+    }
+
     .card-drawer-inner {
       overflow: hidden;
       min-height: 0;
+      min-width: 0;
+      max-width: 100%;
     }
 
     .card-drawer.open > .card-drawer-inner {
       overflow: visible;
+    }
+
+    /* Dashboard country cards: hard border containment so badges/text never overflow */
+    [id^="dashboardCard-"] {
+      overflow: hidden;
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    [id^="dashboardCard-"] .card-drawer.open > .card-drawer-inner {
+      overflow: hidden;
+      min-width: 0;
+    }
+    [id^="dashboardCard-"] .flex > span.truncate,
+    [id^="dashboardCard-"] .flex > div.min-w-0 {
+      min-width: 0;
+      flex: 1 1 0%;
+    }
+    [id^="dashboardCard-"] span,
+    [id^="dashboardCard-"] h2,
+    [id^="dashboardCard-"] h3 {
+      max-width: 100%;
+      overflow-wrap: break-word;
+    }
+    /* Sleek vertical-rectangle card proportions across Main Dashboard (zero overflow) */
+    [id^="dashboardCard-"] {
+      width: 168px !important;
+      min-height: 212px !important;
+      padding: 0.65rem 0.6rem !important;
+      flex: 0 0 168px;
+    }
+    @media (max-width: 420px) {
+      [id^="dashboardCard-"] {
+        width: calc(50% - 0.375rem) !important;
+        flex: 0 0 calc(50% - 0.375rem);
+      }
+    }
+    [id^="dashboardCard-"] h2 {
+      font-size: 0.975rem !important;
+      line-height: 1.2 !important;
+    }
+    [id^="dashboardCard-"] .flex.flex-col.items-center.text-center {
+      padding-top: 0.5rem !important;
+      padding-bottom: 0.5rem !important;
+      gap: 0.45rem !important;
+    }
+    [id^="dashboardCard-"] .flex.flex-col.items-center.text-center > * + * {
+      margin-top: 0 !important;
+    }
+    [id^="dashboardCard-"] .w-14 {
+      width: 3.1rem !important;
+      height: 2.1rem !important;
+    }
+    [id^="dashboardCard-"] > div:first-child {
+      gap: 0.25rem;
+    }
+    [id^="dashboardCard-"] > div:first-child > span {
+      font-size: 8px !important;
+      padding: 0.125rem 0.375rem !important;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: calc(100% - 26px);
+    }
+    [id^="dashboardCard-"] [id^="dashboardPrompt-"] {
+      font-size: 9.5px !important;
+      line-height: 1.2 !important;
+      text-align: center;
     }
 
     #payrollConfigCard:has(.card-drawer.open),
@@ -178,6 +253,14 @@
     }
     .lumi-float { animation: lumiFloat 3s ease-in-out infinite; }
     .lumi-pop-in { animation: lumiPopIn 0.2s ease-out forwards; }
+    @keyframes capiSnackFloat {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.75); }
+      18% { opacity: 1; transform: translate(-50%, -6px) scale(1.08); }
+      100% { opacity: 0; transform: translate(-50%, -34px) scale(0.95); }
+    }
+    .capi-snack-float {
+      animation: capiSnackFloat 1.35s ease-out forwards;
+    }
   </style>
 </head>
 <body class="bg-[#F8F9FA] text-[#212529] antialiased min-h-screen flex flex-col selection:bg-[#714B67] selection:text-white">
@@ -320,6 +403,27 @@
               <path d="M11.2 10.4 c2.4 -1.4 5.2 -1.2 7.6 0.8" stroke="#FFFFFF" stroke-width="0.8" fill="none"/>
             </svg>
             <span>Brazil</span>
+          </button>
+
+          <!-- Uruguay Tab -->
+          <button
+            id="country-tab-uruguay"
+            type="button"
+            onclick="setCountry('uruguay')"
+            class="px-2.5 py-1 rounded-md text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all flex items-center gap-1.5 cursor-pointer"
+            title="Switch to Uruguay (DGI, Uruware & CFE)"
+          >
+            <svg class="w-3.5 h-2.5 rounded-[1px] shadow-2xs shrink-0 overflow-hidden" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Uruguay">
+              <rect width="30" height="20" fill="#FFFFFF"/>
+              <rect y="2.22" width="30" height="2.22" fill="#0038A8"/>
+              <rect y="6.67" width="30" height="2.22" fill="#0038A8"/>
+              <rect y="11.11" width="30" height="2.22" fill="#0038A8"/>
+              <rect y="15.56" width="30" height="2.22" fill="#0038A8"/>
+              <rect width="11" height="9" fill="#FFFFFF"/>
+              <circle cx="5.5" cy="4.5" r="2.3" fill="#FCD116"/>
+              <circle cx="5.5" cy="4.5" r="1.1" fill="#843511"/>
+            </svg>
+            <span>Uruguay</span>
           </button>
 
         </div>
@@ -487,15 +591,16 @@
               id="dashboardGuideToggleBtn"
               type="button"
               onclick="toggleLatamGuide()"
+              onmouseenter="startCapiSnackTimer()"
+              onmouseleave="cancelCapiSnackTimer()"
               class="relative p-0 bg-transparent border-0 shadow-none cursor-pointer shrink-0 flex items-center justify-center group focus:outline-none select-none"
-              title="Click Capi to open Hub Guide instructions (click again to close)"
               aria-pressed="false"
               aria-label="Open Hub Guide with Capi"
             >
-              <div class="relative w-16 h-16 flex items-center justify-center">
+              <div id="capiSnackStage" class="relative w-16 h-16 flex items-center justify-center overflow-visible">
                 <img
                   id="dashboardCapiImg"
-                  src="assets/odoo_latam_capy_guide.gif"
+                  src="assets/odoo_latam_capy_guide.gif?v=4"
                   alt="Capi Hub Companion"
                   class="w-16 h-16 object-contain drop-shadow-xs group-hover:scale-105 transition-transform shrink-0"
                 />
@@ -598,12 +703,12 @@
           <div class="flex items-center gap-3 font-semibold">
             <div class="flex items-center gap-1.5 text-emerald-700">
               <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              <span>6 Active Hubs</span>
+              <span>7 Active Hubs</span>
             </div>
             <span class="text-gray-300">·</span>
             <div class="flex items-center gap-1.5 text-amber-700">
               <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-              <span>5 Coming Soon</span>
+              <span>4 Coming Soon</span>
             </div>
           </div>
         </div>
@@ -615,14 +720,14 @@
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <h2 class="text-xs font-bold uppercase tracking-wider text-[#714B67]">
-              Active Knowledge Hubs (6)
+              Active Knowledge Hubs (7)
             </h2>
           </div>
           <span class="text-[11px] text-[#6C757D]">Interactive Hub &amp; Flows</span>
         </div>
 
         <!-- Active Country Cards Grid -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 max-w-5xl mx-auto items-start">
+        <div class="flex flex-wrap justify-center gap-3 max-w-[740px] mx-auto items-start">
 
           <!-- 🇲🇽 Mexico Card -->
           <div
@@ -1293,6 +1398,92 @@
             </div>
           </div>
 
+          <!-- 🇺🇾 Uruguay Card (Active Dashboard Block) -->
+          <div
+            id="dashboardCard-uruguay"
+            role="button"
+            tabindex="0"
+            onclick="handleDashboardCountryClick('uruguay', event)"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleDashboardCountryClick('uruguay', event);}"
+            class="group relative bg-white border border-[#E2E8F0] hover:border-[#0038A8] rounded-2xl p-2.5 sm:p-3 shadow-2xs hover:shadow-md transition-all duration-300 cursor-pointer select-none flex flex-col justify-between min-h-[195px] sm:min-h-[205px] min-w-0"
+          >
+            <div class="flex items-center justify-between">
+              <span class="text-[8.5px] font-bold uppercase tracking-wider bg-blue-50 text-[#0038A8] px-2 py-0.5 rounded-full border border-blue-200">
+                DGI · URUWARE
+              </span>
+              <button
+                id="dashboardChevron-uruguay"
+                type="button"
+                onclick="toggleDashboardCountryCollapse('uruguay', event)"
+                class="p-1 rounded-md text-[#6C757D] hover:text-[#0038A8] hover:bg-gray-100 transition-all cursor-pointer"
+                title="Toggle details"
+              >
+                <svg class="w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="flex flex-col items-center text-center py-2 sm:py-2.5 space-y-2">
+              <div class="w-14 h-9.5 sm:w-16 sm:h-10.5 rounded-lg overflow-hidden border border-black/10 shadow-2xs shrink-0 flex items-center justify-center bg-white transition-transform duration-300 group-hover:scale-105">
+                <svg class="w-full h-full object-cover" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Uruguay">
+                  <rect width="30" height="20" fill="#FFFFFF"/>
+                  <rect y="2.22" width="30" height="2.22" fill="#0038A8"/>
+                  <rect y="6.67" width="30" height="2.22" fill="#0038A8"/>
+                  <rect y="11.11" width="30" height="2.22" fill="#0038A8"/>
+                  <rect y="15.56" width="30" height="2.22" fill="#0038A8"/>
+                  <rect width="11" height="9" fill="#FFFFFF"/>
+                  <circle cx="5.5" cy="4.5" r="2.3" fill="#FCD116"/>
+                  <circle cx="5.5" cy="4.5" r="1.1" fill="#843511"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-lg sm:text-xl font-bold text-[#212529] group-hover:text-[#0038A8] transition-colors leading-tight">
+                  Uruguay
+                </h2>
+                <span class="text-[11px] text-[#6C757D] font-medium block mt-0.5">l10n_uy_edi · DGI CFE</span>
+              </div>
+            </div>
+
+            <div id="dashboardPrompt-uruguay" class="pt-2 border-t border-[#F1F3F5] flex items-center justify-center gap-1 text-[11px] text-[#0038A8] font-semibold transition-colors">
+              <span>View Invoices &amp; Characteristics</span>
+              <svg class="w-3 h-3 text-[#0038A8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+            </div>
+
+            <div id="dashboardDrawer-uruguay" class="card-drawer">
+              <div class="card-drawer-inner">
+                <div class="pt-2.5 border-t border-[#F1F3F5] space-y-2.5">
+                  <div class="px-2 py-2 rounded-xl bg-blue-50 border border-blue-200/90 text-center space-y-1">
+                    <div class="text-[8.5px] font-bold uppercase tracking-wider text-[#0038A8] flex items-center justify-center gap-1">
+                      <span>📨</span>
+                      <span>Invoices Sent To</span>
+                    </div>
+                    <div class="inline-flex flex-wrap items-center justify-center gap-1 text-[10.5px] font-bold text-[#002875] bg-white px-2 py-0.5 rounded-md border border-blue-300 shadow-2xs w-full text-center leading-tight">
+                      <span>DGI</span>
+                      <span class="text-[8.5px] text-[#0038A8]/80 font-semibold">(via Uruware)</span>
+                    </div>
+                  </div>
+                  <div class="space-y-1 text-left">
+                    <span class="text-[8.5px] font-bold uppercase tracking-wider text-[#6C757D] block">Key Characteristics:</span>
+                    <div class="flex flex-col gap-1">
+                      <span class="w-full text-[8.5px] font-bold bg-[#0038A8]/10 text-[#0038A8] border border-[#0038A8]/25 px-2 py-0.5 rounded shadow-2xs flex items-center gap-1.5"><span>🏛️</span><span class="truncate">Uruware &amp; DGI</span></span>
+                      <span class="w-full text-[8.5px] font-medium bg-[#F8F9FA] text-[#334155] border border-[#E2E8F0] px-2 py-0.5 rounded flex items-center gap-1.5"><span>📄</span><span class="truncate">CFE Types (e-Factura/Ticket)</span></span>
+                      <span class="w-full text-[8.5px] font-medium bg-[#F8F9FA] text-[#334155] border border-[#E2E8F0] px-2 py-0.5 rounded flex items-center gap-1.5"><span>🔑</span><span class="truncate">CAE Authorization</span></span>
+                      <span class="w-full text-[8.5px] font-medium bg-[#F8F9FA] text-[#334155] border border-[#E2E8F0] px-2 py-0.5 rounded flex items-center gap-1.5"><span>📝</span><span class="truncate">Adendas vs Leyendas</span></span>
+                      <span class="w-full text-[8.5px] font-medium bg-[#F8F9FA] text-[#334155] border border-[#E2E8F0] px-2 py-0.5 rounded flex items-center gap-1.5"><span>🏪</span><span class="truncate">WS / Branch / Terminal</span></span>
+                    </div>
+                  </div>
+                  <div class="pt-2 border-t border-[#F1F3F5]">
+                    <span class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0038A8] group-hover:bg-[#002875] text-white text-[11px] font-bold shadow-2xs group-hover:shadow transition-all">
+                      <span>Open Hub</span>
+                      <svg class="w-2.5 h-2.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
 
@@ -1302,7 +1493,7 @@
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-amber-400"></span>
             <h2 class="text-xs font-bold uppercase tracking-wider text-[#475569]">
-              Upcoming LATAM Localizations · Coming Soon (5)
+              Upcoming LATAM Localizations · Coming Soon (4)
             </h2>
           </div>
           <span class="text-[10px] font-semibold text-[#6C757D] bg-gray-100 px-2 py-0.5 rounded-full border border-gray-200">
@@ -1311,7 +1502,7 @@
         </div>
 
         <!-- 5 Coming Soon Cards in Responsive Grid (Form-Fitted & Perfectly Contained) -->
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 max-w-5xl mx-auto items-stretch">
+        <div class="flex flex-wrap justify-center gap-3 max-w-[740px] mx-auto items-stretch">
 
           <!-- 🇵🇪 Peru Card -->
           <div
@@ -1382,86 +1573,6 @@
                     </div>
                     <div class="inline-flex flex-wrap items-center justify-center gap-1 text-[10.5px] font-bold text-amber-950 bg-white px-2 py-0.5 rounded-md border border-amber-300 shadow-2xs w-full text-center leading-tight">
                       <span>SUNAT</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- 🇺🇾 Uruguay Card -->
-          <div
-            id="dashboardCard-uruguay"
-            role="button"
-            tabindex="0"
-            onclick="handleComingSoonClick('Uruguay', 'DGI', 'uruguay', event)"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleComingSoonClick('Uruguay', 'DGI', 'uruguay', event);}"
-            class="group relative bg-white border border-[#E2E8F0] hover:border-amber-400 rounded-2xl p-3 sm:p-3.5 shadow-2xs hover:shadow-md transition-all duration-300 cursor-pointer select-none flex flex-col justify-between min-h-[210px] sm:min-h-[220px] w-full min-w-0"
-            title="Uruguay Localization - Coming Soon"
-          >
-            <!-- Top Row: Authority Badge & Coming Soon Pill & Toggle -->
-            <div class="flex items-center justify-between">
-              <span class="text-[9px] font-bold uppercase tracking-wider bg-slate-100 text-[#475569] px-2 py-0.5 rounded-full border border-slate-200">
-                DGI
-              </span>
-              <div class="flex items-center gap-1">
-                <span class="text-[9px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full border border-amber-200/80 flex items-center gap-1">
-                  <span>⏳</span>
-                  <span>Coming Soon</span>
-                </span>
-                <button
-                  id="dashboardChevron-uruguay"
-                  type="button"
-                  onclick="toggleDashboardCountryCollapse('uruguay', event)"
-                  class="p-1 rounded-md text-[#6C757D] hover:text-amber-700 hover:bg-amber-50 transition-all cursor-pointer"
-                  title="Toggle details"
-                >
-                  <svg class="w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            <!-- Centered Hero: Flag + Country Name + Subtitle -->
-            <div class="flex flex-col items-center text-center py-2 sm:py-2.5 space-y-1.5">
-              <div class="w-14 h-9.5 sm:w-16 sm:h-10.5 rounded-lg overflow-hidden border border-black/10 shadow-2xs shrink-0 flex items-center justify-center bg-white transition-transform duration-300 group-hover:scale-105">
-                <svg class="w-full h-full object-cover" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Uruguay">
-                  <rect width="30" height="20" fill="#FFFFFF"/>
-                  <rect y="2.22" width="30" height="2.22" fill="#0038A8"/>
-                  <rect y="6.67" width="30" height="2.22" fill="#0038A8"/>
-                  <rect y="11.11" width="30" height="2.22" fill="#0038A8"/>
-                  <rect y="15.56" width="30" height="2.22" fill="#0038A8"/>
-                  <rect width="11" height="9" fill="#FFFFFF"/>
-                  <circle cx="5.5" cy="4.5" r="2.3" fill="#FCD116"/>
-                  <circle cx="5.5" cy="4.5" r="1.1" fill="#843511"/>
-                </svg>
-              </div>
-              <div class="w-full">
-                <h3 class="text-base sm:text-lg font-bold text-[#212529] group-hover:text-amber-800 transition-colors leading-tight min-h-[44px] flex items-center justify-center">
-                  Uruguay
-                </h3>
-                <span class="text-[10px] sm:text-[11px] text-[#6C757D] font-medium block mt-0.5 truncate">l10n_uy · DGI CFE Localizations</span>
-              </div>
-            </div>
-
-            <!-- Collapsed State Prompt -->
-            <div id="dashboardPrompt-uruguay" class="pt-2 border-t border-[#F1F3F5] flex items-center justify-center gap-1 text-[10px] sm:text-[11px] text-[#6C757D] group-hover:text-amber-700 font-semibold transition-colors">
-              <span>View Invoices</span>
-              <svg class="w-3 h-3 text-[#6C757D] group-hover:text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
-            </div>
-
-            <!-- Collapsible Drawer (Invoices Sent To Highlight) -->
-            <div id="dashboardDrawer-uruguay" class="card-drawer">
-              <div class="card-drawer-inner">
-                <div class="pt-2.5 border-t border-[#F1F3F5]">
-                  <div class="px-2 py-2 rounded-xl bg-amber-500/10 border border-amber-500/25 text-center space-y-1 w-full max-w-full box-border">
-                    <div class="text-[8.5px] font-bold uppercase tracking-wider text-amber-800 flex items-center justify-center gap-1">
-                      <span>📨</span>
-                      <span>Invoices Sent To</span>
-                    </div>
-                    <div class="inline-flex flex-wrap items-center justify-center gap-1 text-[10.5px] font-bold text-amber-950 bg-white px-2 py-0.5 rounded-md border border-amber-300 shadow-2xs w-full text-center leading-tight">
-                      <span>DGI</span>
                     </div>
                   </div>
                 </div>
@@ -2804,157 +2915,321 @@
 
             </div>
 
-            <!-- Argentina Configuration Content (Certificates Test Connections + Cute Web Service Buttons) -->
-            <div id="configContentArgentina" class="max-w-3xl mx-auto pt-3 hidden space-y-3" onmouseleave="hideArgentinaTestConnectionsScreenshot()">
+            <!-- Argentina Configuration Content (Matches Chile & Ecuador Hub Style) -->
+            <div id="configContentArgentina" class="max-w-3xl mx-auto pt-3 hidden space-y-3" onmouseleave="hideArgentinaTestConnectionsScreenshot(); hideArgentinaGenerateRequestScreenshot();">
 
-              <!-- Step 1: Configuration ‣ Test Connections (Hover Screenshot) -->
-              <div class="p-3 rounded-xl bg-sky-50/80 border-2 border-sky-200 flex items-start sm:items-center justify-between gap-3 flex-wrap sm:flex-nowrap shadow-2xs">
-                <div class="flex items-start gap-2.5 flex-1 min-w-0">
-                  <span class="w-6 h-6 rounded-full bg-sky-600 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">🔑</span>
-                  <div class="text-xs text-[#0C4A6E] leading-relaxed">
-                    <span class="font-bold text-[#0369A1]">Configuration ‣ Certificates &amp; Test Connections:</span>
-                    After uploading your <strong>certificate</strong> and <strong>private key</strong> in Accounting Configuration, click
-                    <span
-                      class="underline decoration-dotted decoration-[#008481] text-[#008481] font-bold cursor-help hover:text-[#004D4B] inline-flex items-center gap-0.5"
-                      onmouseenter="showArgentinaTestConnectionsScreenshot(this)"
-                      onmouseleave="hideArgentinaTestConnectionsScreenshot()"
-                      title="Hover to preview Odoo Warning dialog from Test Connections"
-                    >Test Connections 📸</span>
-                    to verify which ARCA/AFIP services are configured correctly (<code class="font-mono text-[10.5px] bg-white px-1 py-0.5 rounded border border-sky-200 text-sky-900">Connection is available</code>).
+              <!-- Card 1: How to Get & Upload Your AFIP / ARCA Certificate -->
+              <div id="argentinaCertConfigCard" class="border-2 border-sky-600/30 rounded-xl bg-[#F0F7FC] overflow-hidden flex flex-col transition-all shadow-2xs">
+                <!-- Header (Clickable Toggle) -->
+                <div
+                  id="argentinaCertConfigHeader"
+                  onclick="toggleArgentinaCertConfig()"
+                  class="p-3.5 flex items-center justify-between gap-2 cursor-pointer bg-sky-50 hover:bg-sky-100/70 transition-colors select-none border-b border-sky-600/15"
+                  title="Click to expand/collapse AFIP / ARCA Certificate Setup"
+                >
+                  <div class="flex items-center gap-2.5">
+                    <span class="p-2 rounded-xl bg-sky-600 text-white shadow-2xs shrink-0">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+                      </svg>
+                    </span>
+                    <div>
+                      <h3 class="text-xs sm:text-sm font-bold text-[#0369A1]">How to Get &amp; Upload Your AFIP / ARCA Certificate</h3>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-1.5 text-[11px] font-semibold text-white bg-sky-600 hover:bg-sky-700 px-2.5 py-1 rounded-lg transition-colors shadow-2xs shrink-0">
+                    <span id="argentinaCertToggleText">Expand</span>
+                    <svg id="argentinaCertChevron" class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                    </svg>
                   </div>
                 </div>
+
+                <!-- Expandable Drawer (Collapsed by default, matching Chile & Ecuador) -->
+                <div id="argentinaCertDrawer" class="card-drawer">
+                  <div class="card-drawer-inner">
+                    <div class="p-4 space-y-3 bg-white/60">
+                      <!-- Slim Per-Company Prerequisite Note -->
+                      <div class="px-3 py-2 rounded-lg bg-[#FFFBEB] border border-[#FDE68A] border-l-4 border-l-[#D98324] flex items-center gap-2 text-[11.5px] text-[#78350F]">
+                        <span class="shrink-0">ℹ️</span>
+                        <span><strong>Per Company:</strong> Complete these steps for <strong>every company</strong> configured in Odoo.</span>
+                      </div>
+
+                      <!-- Checklist Heading (Exact hub style) -->
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-[#0369A1] flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                        <span>Certificate Setup Checklist (Odoo ‣ AFIP Portal ‣ Odoo)</span>
+                      </div>
+
+                      <ul class="space-y-2">
+                        <!-- Step 1: In Odoo -->
+                        <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-lg border border-sky-200/80 shadow-2xs">
+                          <span class="flex items-center justify-center w-5 h-5 rounded-full bg-sky-600 text-white text-[10px] font-bold shrink-0 mt-0.5">1</span>
+                          <div class="text-xs text-[#343A40] leading-snug flex-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                              <span class="font-semibold text-[#212529]">Set Company CUIT &amp; City</span>
+                              <span class="text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-[#F4EFF2] text-[#714B67] border border-[#714B67]/20">In Odoo</span>
+                            </div>
+                            <span class="block text-[11px] text-[#6C757D] mt-0.5">Open the company record and set the <strong>CUIT</strong> and <strong>city</strong>.</span>
+                          </div>
+                        </li>
+
+                        <!-- Step 2: In Odoo (Hover Screenshot: Generate Request) -->
+                        <li
+                          class="flex items-start gap-2.5 bg-white hover:bg-[#F0FDFB]/50 p-2.5 rounded-lg border border-sky-200/80 hover:border-[#008481] shadow-2xs transition-colors cursor-help"
+                          onmouseenter="showArgentinaGenerateRequestScreenshot(this)"
+                          onmouseleave="hideArgentinaGenerateRequestScreenshot()"
+                          title="Hover to preview 'Generate Request' in Odoo Settings"
+                        >
+                          <span class="flex items-center justify-center w-5 h-5 rounded-full bg-sky-600 text-white text-[10px] font-bold shrink-0 mt-0.5">2</span>
+                          <div class="text-xs text-[#343A40] leading-snug flex-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                              <span class="font-semibold text-[#212529]">Request a .csr File</span>
+                              <span class="text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-[#F4EFF2] text-[#714B67] border border-[#714B67]/20">In Odoo</span>
+                            </div>
+                            <span class="block text-[11px] text-[#6C757D] mt-0.5">
+                              Go to <em>Configuration ‣ Accounting ‣ AFIP Certificates</em> and click
+                              <span class="underline decoration-dotted decoration-[#008481] text-[#008481] font-bold">Generate Request 📸</span>.
+                            </span>
+                          </div>
+                        </li>
+
+                        <!-- Step 3: In AFIP Portal -->
+                        <li class="flex items-start gap-2.5 bg-sky-50/70 p-2.5 rounded-lg border border-sky-300 shadow-2xs">
+                          <span class="flex items-center justify-center w-5 h-5 rounded-full bg-[#0369A1] text-white text-[10px] font-bold shrink-0 mt-0.5">3</span>
+                          <div class="text-xs text-[#343A40] leading-snug flex-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                              <span class="font-semibold text-[#0C4A6E]">Upload .csr &amp; Download Certificate</span>
+                              <span class="text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-white text-[#0369A1] border border-sky-300">AFIP Portal</span>
+                            </div>
+                            <span class="block text-[11px] text-[#475569] mt-0.5">
+                              Follow the steps in the
+                              <a href="https://drive.google.com/file/d/17OKX2lNWd1bjUt3NxfqcCKBkBh-Xlpo-/view" target="_blank" rel="noopener noreferrer" class="underline font-bold text-[#0369A1] hover:text-[#0C4A6E]">linked guide ↗</a>
+                              to upload your <code>.csr</code> file in the AFIP portal and download the generated certificate.
+                            </span>
+                          </div>
+                        </li>
+
+                        <!-- Step 4: In Odoo -->
+                        <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-lg border border-sky-200/80 shadow-2xs">
+                          <span class="flex items-center justify-center w-5 h-5 rounded-full bg-sky-600 text-white text-[10px] font-bold shrink-0 mt-0.5">4</span>
+                          <div class="text-xs text-[#343A40] leading-snug flex-1">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                              <span class="font-semibold text-[#212529]">Upload Certificate in Odoo</span>
+                              <span class="text-[9.5px] font-bold px-1.5 py-0.5 rounded bg-[#F4EFF2] text-[#714B67] border border-[#714B67]/20">In Odoo</span>
+                            </div>
+                            <span class="block text-[11px] text-[#6C757D] mt-0.5">Upload the generated certificate under <em>Configuration ‣ Accounting ‣ AFIP Certificate</em>.</span>
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 2: Test Connections & Active Services (Matches Hub Accordion Style) -->
+              <div class="border-2 border-sky-600/25 rounded-xl bg-[#F0F7FC]/70 overflow-hidden flex flex-col transition-all shadow-2xs">
                 <button
                   type="button"
-                  onmouseenter="showArgentinaTestConnectionsScreenshot(this)"
-                  onmouseleave="hideArgentinaTestConnectionsScreenshot()"
-                  onclick="event.stopPropagation()"
-                  class="inline-flex items-center gap-1 text-[10.5px] font-bold px-2.5 py-1.5 rounded-lg bg-[#008481] hover:bg-[#006866] text-white cursor-help shrink-0 shadow-2xs transition-colors"
-                  title="Hover to preview Test Connections warning screenshot"
+                  onclick="toggleArgentinaServicesSection()"
+                  class="w-full p-3.5 bg-sky-50/70 hover:bg-sky-100/70 flex items-center justify-between gap-2 text-left transition-colors cursor-pointer"
                 >
-                  <span>📸 Preview Test</span>
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="p-2 rounded-xl bg-[#008481] text-white shadow-2xs shrink-0">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </span>
+                    <div class="min-w-0">
+                      <span class="block text-xs sm:text-sm font-bold text-[#0C4A6E] truncate">Test Connections &amp; Active Services</span>
+                      <span class="block text-[10.5px] text-[#475569] truncate">The certificate type determines which ARCA / AFIP services are active</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 text-[11px] font-semibold text-white bg-[#008481] hover:bg-[#006866] px-2.5 py-1 rounded-lg transition-colors shrink-0">
+                    <span id="argServicesSectionToggleText">Expand</span>
+                    <svg id="argServicesSectionChevron" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                  </div>
                 </button>
-              </div>
 
-              <!-- Step 2: 4 Cute Web Service Buttons -->
-              <div class="space-y-2">
-                <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-sky-800 px-0.5">
-                  <span class="flex items-center gap-1.5">
-                    <span>⚡</span>
-                    <span>AFIP / ARCA Services (Click a button to inspect):</span>
-                  </span>
-                  <span class="text-[10px] font-normal normal-case text-[#64748B]">4 Web Services</span>
-                </div>
+                <div id="argServicesSectionBody" class="hidden p-4 border-t border-sky-200/70 bg-white/60 space-y-2.5">
+                  <div class="px-3 py-2 rounded-lg bg-sky-50/80 border border-sky-200 flex items-center justify-between gap-2 flex-wrap">
+                    <p class="text-[11px] text-[#0C4A6E] leading-snug">
+                      The <strong>certificate type</strong> determines which services are active when clicking
+                      <span class="underline decoration-dotted decoration-[#008481] text-[#008481] font-bold cursor-help" onmouseenter="showArgentinaTestConnectionsScreenshot(this)" onmouseleave="hideArgentinaTestConnectionsScreenshot()" title="Hover to preview Test Connections warning screenshot">Test Connections 📸</span>.
+                    </p>
+                    <button type="button" onmouseenter="showArgentinaTestConnectionsScreenshot(this)" onmouseleave="hideArgentinaTestConnectionsScreenshot()" onclick="event.stopPropagation()" class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-1 rounded-md bg-[#008481] hover:bg-[#006866] text-white cursor-help shrink-0 transition-colors">
+                      <span>📸 Preview Test</span>
+                    </button>
+                  </div>
 
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  <!-- Cute Button 1: wsfe -->
-                  <button
-                    type="button"
-                    data-ar-svc="wsfe"
-                    onclick="toggleArgentinaService('wsfe', this)"
-                    class="ar-svc-btn group/ar1 px-3 py-2.5 rounded-2xl bg-sky-50 hover:bg-sky-100/80 border-2 border-sky-200 hover:border-sky-400 flex items-center justify-between gap-2 cursor-pointer select-none shadow-2xs hover:shadow-sm transition-all duration-150 text-left"
-                  >
-                    <div class="flex items-center gap-2 min-w-0">
-                      <span class="w-8 h-8 rounded-xl bg-white border border-sky-200 text-base flex items-center justify-center shrink-0 shadow-2xs group-hover/ar1:scale-105 transition-transform">🧾</span>
-                      <div class="min-w-0">
-                        <span class="block font-mono text-xs font-extrabold text-sky-900 leading-tight">wsfe</span>
-                        <span class="block text-[10px] font-semibold text-sky-700 truncate">Main Invoicing</span>
+                  <!-- AFIP Portal Services & Punto de Venta Setup Note -->
+                  <div class="rounded-lg bg-white border border-sky-200 p-3 space-y-2 text-[11px] shadow-2xs">
+                    <div class="flex items-start gap-2 text-[#78350F] bg-[#FFFBEB] border border-[#FDE68A] border-l-4 border-l-[#D98324] rounded-md px-2.5 py-1.5">
+                      <span class="shrink-0">⚠️</span>
+                      <span>
+                        <strong>Add Services in AFIP Portal:</strong> Clients <strong>must add each service</strong> they wish to use in their AFIP portal
+                        (<a href="https://drive.google.com/file/d/17OKX2lNWd1bjUt3NxfqcCKBkBh-Xlpo-/view" target="_blank" rel="noopener noreferrer" class="underline font-bold text-[#92400E] hover:text-[#451A03]">refer to document ↗</a> for details).
+                      </span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <div class="rounded-md bg-sky-50/70 border border-sky-200 px-2.5 py-2 text-[#0C4A6E] leading-snug">
+                        <strong class="block text-[#0369A1] mb-0.5">If previously using Online Invoicing:</strong>
+                        Create a new Electronic Invoicing <strong>Punto de Venta</strong> in the AFIP portal, then link it to Odoo.
+                      </div>
+                      <div class="rounded-md bg-teal-50/60 border border-teal-200 px-2.5 py-2 text-[#004D4B] leading-snug">
+                        <strong class="block text-[#008481] mb-0.5">If already using Electronic Invoicing:</strong>
+                        Reuse your existing Punto de Venta or create a new one (<strong>new one recommended</strong>).
+                        <a href="https://drive.google.com/file/d/17OKX2lNWd1bjUt3NxfqcCKBkBh-Xlpo-/view" target="_blank" rel="noopener noreferrer" class="underline font-bold text-[#008481] hover:text-[#004D4B]">Step-by-step guide ↗</a>
                       </div>
                     </div>
-                    <svg class="w-3.5 h-3.5 chevron-icon text-sky-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
-                  </button>
+                  </div>
 
-                  <!-- Cute Button 2: wsfex -->
-                  <button
-                    type="button"
-                    data-ar-svc="wsfex"
-                    onclick="toggleArgentinaService('wsfex', this)"
-                    class="ar-svc-btn group/ar2 px-3 py-2.5 rounded-2xl bg-teal-50 hover:bg-teal-100/80 border-2 border-teal-200 hover:border-[#00A09D] flex items-center justify-between gap-2 cursor-pointer select-none shadow-2xs hover:shadow-sm transition-all duration-150 text-left"
-                  >
-                    <div class="flex items-center gap-2 min-w-0">
-                      <span class="w-8 h-8 rounded-xl bg-white border border-teal-200 text-base flex items-center justify-center shrink-0 shadow-2xs group-hover/ar2:scale-105 transition-transform">🌎</span>
-                      <div class="min-w-0">
-                        <span class="block font-mono text-xs font-extrabold text-[#004D4B] leading-tight">wsfex</span>
-                        <span class="block text-[10px] font-semibold text-[#008481] truncate">Exports</span>
-                      </div>
-                    </div>
-                    <svg class="w-3.5 h-3.5 chevron-icon text-[#008481] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
-                  </button>
-
-                  <!-- Cute Button 3: wsbfe -->
-                  <button
-                    type="button"
-                    data-ar-svc="wsbfe"
-                    onclick="toggleArgentinaService('wsbfe', this)"
-                    class="ar-svc-btn group/ar3 px-3 py-2.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100/80 border-2 border-indigo-200 hover:border-indigo-400 flex items-center justify-between gap-2 cursor-pointer select-none shadow-2xs hover:shadow-sm transition-all duration-150 text-left"
-                  >
-                    <div class="flex items-center gap-2 min-w-0">
-                      <span class="w-8 h-8 rounded-xl bg-white border border-indigo-200 text-base flex items-center justify-center shrink-0 shadow-2xs group-hover/ar3:scale-105 transition-transform">🏭</span>
-                      <div class="min-w-0">
-                        <span class="block font-mono text-xs font-extrabold text-indigo-950 leading-tight">wsbfe</span>
-                        <span class="block text-[10px] font-semibold text-indigo-700 truncate">Fiscal Bonds</span>
-                      </div>
-                    </div>
-                    <svg class="w-3.5 h-3.5 chevron-icon text-indigo-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
-                  </button>
-
-                  <!-- Cute Button 4: wscdc -->
-                  <button
-                    type="button"
-                    data-ar-svc="wscdc"
-                    onclick="toggleArgentinaService('wscdc', this)"
-                    class="ar-svc-btn group/ar4 px-3 py-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100/80 border-2 border-amber-200 hover:border-amber-400 flex items-center justify-between gap-2 cursor-pointer select-none shadow-2xs hover:shadow-sm transition-all duration-150 text-left"
-                  >
-                    <div class="flex items-center gap-2 min-w-0">
-                      <span class="w-8 h-8 rounded-xl bg-white border border-amber-200 text-base flex items-center justify-center shrink-0 shadow-2xs group-hover/ar4:scale-105 transition-transform">🔍</span>
-                      <div class="min-w-0">
-                        <span class="block font-mono text-xs font-extrabold text-amber-950 leading-tight">wscdc</span>
-                        <span class="block text-[10px] font-semibold text-amber-800 truncate">Vendor Check</span>
-                      </div>
-                    </div>
-                    <svg class="w-3.5 h-3.5 chevron-icon text-amber-800 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
-                  </button>
-                </div>
-
-                <!-- Smooth Expandable Detail Drawer for Selected Service -->
-                <div id="argServiceDrawer" class="card-drawer">
-                  <div class="card-drawer-inner">
-                    <div id="argServiceDetailCard" class="mt-2 rounded-2xl bg-sky-50/70 border-2 border-sky-200 p-3 flex items-start justify-between gap-3 shadow-2xs">
-                      <div class="flex items-start gap-2.5 min-w-0">
-                        <span id="argServiceIcon" class="w-9 h-9 rounded-xl bg-white border border-sky-200 text-lg flex items-center justify-center shrink-0 shadow-2xs">🧾</span>
-                        <div class="space-y-0.5 min-w-0">
-                          <div class="flex items-center gap-2 flex-wrap">
-                            <code id="argServiceCode" class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-sky-600 text-white">wsfe</code>
-                            <span id="argServiceTitle" class="text-xs font-bold text-[#0C4A6E]">Main Electronic Invoicing Service</span>
-                          </div>
-                          <p id="argServiceDesc" class="text-xs text-[#334155] leading-relaxed"></p>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <button type="button" data-ar-svc="wsfe" onclick="toggleArgentinaService('wsfe', this)" class="ar-svc-btn px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100/80 border border-sky-200 hover:border-sky-400 flex items-center justify-between gap-1.5 cursor-pointer select-none shadow-2xs transition-all text-left">
+                      <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="w-7 h-7 rounded-lg bg-white border border-sky-200 text-sm flex items-center justify-center shrink-0">🧾</span>
+                        <div class="min-w-0">
+                          <span class="block font-mono text-[11px] font-extrabold text-sky-900 leading-tight">wsfe</span>
+                          <span class="block text-[9.5px] font-semibold text-sky-700 truncate">Main Invoicing</span>
                         </div>
                       </div>
-                      <button type="button" onclick="closeArgentinaService()" class="text-[10.5px] font-semibold text-sky-800 hover:text-sky-950 bg-white border border-sky-200 px-2 py-0.5 rounded-md cursor-pointer shrink-0">Close ✕</button>
+                      <svg class="w-3 h-3 chevron-icon text-sky-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <button type="button" data-ar-svc="wsfex" onclick="toggleArgentinaService('wsfex', this)" class="ar-svc-btn px-3 py-2 rounded-xl bg-teal-50 hover:bg-teal-100/80 border border-teal-200 hover:border-[#00A09D] flex items-center justify-between gap-1.5 cursor-pointer select-none shadow-2xs transition-all text-left">
+                      <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="w-7 h-7 rounded-lg bg-white border border-teal-200 text-sm flex items-center justify-center shrink-0">🌎</span>
+                        <div class="min-w-0">
+                          <span class="block font-mono text-[11px] font-extrabold text-[#004D4B] leading-tight">wsfex</span>
+                          <span class="block text-[9.5px] font-semibold text-[#008481] truncate">Exports</span>
+                        </div>
+                      </div>
+                      <svg class="w-3 h-3 chevron-icon text-[#008481] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <button type="button" data-ar-svc="wsbfe" onclick="toggleArgentinaService('wsbfe', this)" class="ar-svc-btn px-3 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100/80 border border-indigo-200 hover:border-indigo-400 flex items-center justify-between gap-1.5 cursor-pointer select-none shadow-2xs transition-all text-left">
+                      <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="w-7 h-7 rounded-lg bg-white border border-indigo-200 text-sm flex items-center justify-center shrink-0">🏭</span>
+                        <div class="min-w-0">
+                          <span class="block font-mono text-[11px] font-extrabold text-indigo-950 leading-tight">wsbfe</span>
+                          <span class="block text-[9.5px] font-semibold text-indigo-700 truncate">Fiscal Bonds</span>
+                        </div>
+                      </div>
+                      <svg class="w-3 h-3 chevron-icon text-indigo-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                    <button type="button" data-ar-svc="wscdc" onclick="toggleArgentinaService('wscdc', this)" class="ar-svc-btn px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100/80 border border-amber-200 hover:border-amber-400 flex items-center justify-between gap-1.5 cursor-pointer select-none shadow-2xs transition-all text-left">
+                      <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="w-7 h-7 rounded-lg bg-white border border-amber-200 text-sm flex items-center justify-center shrink-0">🔍</span>
+                        <div class="min-w-0">
+                          <span class="block font-mono text-[11px] font-extrabold text-amber-950 leading-tight">wscdc</span>
+                          <span class="block text-[9.5px] font-semibold text-amber-800 truncate">Vendor Check</span>
+                        </div>
+                      </div>
+                      <svg class="w-3 h-3 chevron-icon text-amber-800 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+                    </button>
+                  </div>
+
+                  <div id="argServiceDrawer" class="card-drawer">
+                    <div class="card-drawer-inner">
+                      <div id="argServiceDetailCard" class="mt-1 rounded-xl bg-sky-50/70 border border-sky-200 p-3 flex items-start justify-between gap-3">
+                        <div class="flex items-start gap-2.5 min-w-0">
+                          <span id="argServiceIcon" class="w-8 h-8 rounded-lg bg-white border border-sky-200 text-base flex items-center justify-center shrink-0">🧾</span>
+                          <div class="space-y-0.5 min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                              <code id="argServiceCode" class="font-mono text-xs font-extrabold px-2 py-0.5 rounded-md bg-sky-600 text-white">wsfe</code>
+                              <span id="argServiceTitle" class="text-xs font-bold text-[#0C4A6E]">Main Electronic Invoicing Service</span>
+                            </div>
+                            <p id="argServiceDesc" class="text-xs text-[#334155] leading-relaxed"></p>
+                          </div>
+                        </div>
+                        <button type="button" onclick="closeArgentinaService()" class="text-[10px] font-semibold text-sky-800 hover:text-sky-950 bg-white border border-sky-200 px-2 py-0.5 rounded-md cursor-pointer shrink-0">Close ✕</button>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Shareable Client Guide Link -->
+              <!-- Odoo Community Forum Reference: Argentina Go-Live Checklist (v19) -->
               <div class="pt-0.5">
                 <a
-                  href="https://drive.google.com/file/d/17OKX2lNWd1bjUt3NxfqcCKBkBh-Xlpo-/view"
+                  href="https://www.odoo.com/ro_RO/forum/suport-1/l10n-ar-argentina-go-live-checklist-v19-301898"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white hover:bg-sky-50 border border-sky-200 text-sky-900 text-xs transition-colors group/ardoc shadow-2xs"
-                  title="Open shareable Google Drive client guide for Argentina localization"
+                  class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white hover:bg-teal-50/70 border border-teal-200 hover:border-[#00A09D] text-[#004D4B] text-xs transition-colors group/arforum shadow-2xs"
+                  title="Odoo Community Forum: l10n_ar Argentina Go-Live Checklist (v19)"
                 >
                   <div class="flex items-center gap-2 min-w-0">
-                    <span class="text-sm shrink-0">📄</span>
-                    <span class="truncate"><strong>Shareable Client Guide:</strong> We can share this document if clients need it.</span>
+                    <svg class="w-4 h-4 text-[#00A09D] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                    <span class="truncate"><strong>Odoo Forum:</strong> l10n_ar Argentina Go-Live Checklist (v19)</span>
                   </div>
-                  <span class="font-bold text-[11px] text-sky-700 group-hover/ardoc:text-sky-900 shrink-0 flex items-center gap-1">
-                    <span>Open Document</span>
-                    <span class="group-hover/ardoc:translate-x-0.5 transition-transform">↗</span>
+                  <span class="font-bold text-[11px] text-[#008481] group-hover/arforum:text-[#004D4B] shrink-0 flex items-center gap-1">
+                    <span>Open Forum</span>
+                    <span class="group-hover/arforum:translate-x-0.5 transition-transform">↗</span>
                   </span>
                 </a>
               </div>
+            </div>
 
+            <!-- Uruguay Configuration Content (Matches Chile, Ecuador & Argentina Hub Style) -->
+            <div id="configContentUruguay" class="max-w-3xl mx-auto pt-3 hidden space-y-3">
+              <div id="uruguayConfigCard" class="border-2 border-[#0038A8]/30 rounded-xl bg-[#F4F7FC] overflow-hidden flex flex-col transition-all shadow-2xs">
+                <div
+                  id="uruguayConfigHeader"
+                  onclick="toggleUruguayConfig()"
+                  class="p-3.5 flex items-center justify-between gap-2 cursor-pointer bg-blue-50 hover:bg-blue-100/70 transition-colors select-none border-b border-[#0038A8]/15"
+                  title="Click to expand/collapse Uruguay Modules & Environment Setup"
+                >
+                  <div class="flex items-center gap-2.5">
+                    <span class="p-2 rounded-xl bg-[#0038A8] text-white shadow-2xs shrink-0">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                      </svg>
+                    </span>
+                    <h3 class="text-xs sm:text-sm font-bold text-[#0038A8]">Modules &amp; Testing vs Production</h3>
+                  </div>
+                  <div class="flex items-center gap-1.5 text-[11px] font-semibold text-white bg-[#0038A8] hover:bg-[#002875] px-2.5 py-1 rounded-lg transition-colors shadow-2xs shrink-0">
+                    <span id="uruguayToggleText">Expand</span>
+                    <svg id="uruguayChevron" class="w-3.5 h-3.5 chevron-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                  </div>
+                </div>
+
+                <div id="uruguayDrawer" class="card-drawer">
+                  <div class="card-drawer-inner">
+                    <div class="p-4 space-y-3 bg-white/60">
+                      <div class="text-[11px] font-bold uppercase tracking-wider text-[#0038A8] flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-[#0038A8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                        <span>Modules &amp; Environment Setup Checklist</span>
+                      </div>
+                      <ul class="space-y-2">
+                        <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-lg border border-blue-200/80 shadow-2xs">
+                          <span class="flex items-center justify-center w-5 h-5 rounded-full bg-[#0038A8] text-white text-[10px] font-bold shrink-0 mt-0.5">1</span>
+                          <div class="text-xs text-[#343A40] leading-snug">
+                            <span class="font-semibold text-[#212529]">Base Localization Module (<code class="font-mono text-[10.5px] bg-blue-50 text-[#0038A8] px-1 py-0.5 rounded font-bold">l10n_uy</code>)</span>
+                            <span class="block text-[11px] text-[#6C757D] mt-0.5">Installs automatically when Uruguay is selected — loads chart of accounts, IVA rates, and document types.</span>
+                          </div>
+                        </li>
+                        <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-lg border border-blue-200/80 shadow-2xs">
+                          <span class="flex items-center justify-center w-5 h-5 rounded-full bg-[#0038A8] text-white text-[10px] font-bold shrink-0 mt-0.5">2</span>
+                          <div class="text-xs text-[#343A40] leading-snug">
+                            <span class="font-semibold text-[#212529]">Electronic Invoicing Module (<code class="font-mono text-[10.5px] bg-blue-50 text-[#0038A8] px-1 py-0.5 rounded font-bold">l10n_uy_edi</code>)</span>
+                            <span class="block text-[11px] text-[#6C757D] mt-0.5">Must be <strong>installed manually</strong> from Apps to enable electronic invoicing (CFEs) via <strong>Uruware</strong>.</span>
+                          </div>
+                        </li>
+                        <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-lg border border-blue-200/80 shadow-2xs">
+                          <span class="flex items-center justify-center w-5 h-5 rounded-full bg-[#0038A8] text-white text-[10px] font-bold shrink-0 mt-0.5">3</span>
+                          <div class="text-xs text-[#343A40] leading-snug">
+                            <span class="font-semibold text-[#212529]">Choose Testing vs Production Environment</span>
+                            <span class="block text-[11px] text-[#6C757D] mt-0.5">Go to <em>Accounting ‣ Configuration ‣ Settings ‣ Uruguayan Localization</em> and select <strong>Testing</strong> or <strong>Production</strong>.</span>
+                          </div>
+                        </li>
+                      </ul>
+                      <div class="px-3 py-2 rounded-lg bg-[#FFFBEB] border border-[#FDE68A] border-l-4 border-l-[#D98324] flex items-center gap-2 text-[11.5px] text-[#78350F]">
+                        <span class="shrink-0">⚠️</span>
+                        <span>Never leave a live production database set to <strong>Testing</strong> mode.</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -3197,6 +3472,7 @@
         <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
       </div>
       <h3 class="text-base font-bold text-[#212529]">No cards match your search</h3>
+      <p id="emptyStateEasterEgg" class="text-xs font-semibold text-[#008481] mt-1.5 max-w-md mx-auto"></p>
       <p class="text-xs text-[#6C757D] mt-1 max-w-md mx-auto">
         Try searching by topic (<strong class="text-[#714B67]">PPD</strong>, <strong class="text-[#714B67]">REP 2.0</strong>, <strong class="text-[#714B67]">Update payments</strong>, <strong class="text-[#714B67]">without reconciliation</strong>, <strong class="text-[#714B67]">with reconciliation</strong>), or clear your search input.
       </p>
@@ -4621,6 +4897,27 @@
   </div>
 
   <!-- 📸 Argentina Test Connections Dialog Hover Popover (Hover-Only, Zero-Clipping) 📸 -->
+  <div
+    id="argGenerateRequestPopover"
+    data-popover-width="640"
+    class="fixed z-[95] pointer-events-none transition-all duration-200 opacity-0 scale-95 shadow-2xl rounded-2xl border-2 border-[#008481] bg-white p-3 hidden max-w-[660px]"
+    style="filter: drop-shadow(0 20px 25px rgba(0, 132, 129, 0.25));"
+  >
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-teal-100">
+      <div class="flex items-center gap-2">
+        <span class="text-base">📸</span>
+        <div>
+          <span class="font-bold text-xs text-[#004D4B] block leading-tight">Step 2 — Click &ldquo;Generate Request&rdquo; (.csr file)</span>
+          <span class="text-[10px] text-[#008481] block">Accounting ‣ Configuration ‣ Settings ‣ Argentinean Localization ‣ ARCA Web Services</span>
+        </div>
+      </div>
+      <span class="bg-sky-50 text-sky-800 text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-sky-200 shrink-0 whitespace-nowrap">AFIP / ARCA</span>
+    </div>
+    <div class="relative rounded-xl overflow-hidden border border-teal-100 bg-white shadow-inner">
+      <img src="assets/odoo_argentina_generate_request.jpg" alt="Highlighted Generate Request button in Odoo Argentina Settings" class="w-full h-auto block" />
+    </div>
+  </div>
+
   <div
     id="argTestConnectionsPopover"
     data-popover-width="640"
@@ -7337,6 +7634,14 @@
         what: "<span class=\"block\">A mandatory <strong>2D QR code</strong> printed on every electronic invoice PDF.</span><span class=\"block mt-1.5\">Encodes the invoice's fiscal details and links directly to AFIP/ARCA's verification page.</span>",
         whyLabel: "How verification works in Argentina:",
         why: "<span class=\"block\">• Customers and auditors can scan the QR code with any phone to confirm the invoice is genuine.</span><span class=\"block mt-1.5\">• Odoo generates and embeds the AFIP QR code automatically once the CAE is granted.</span>"
+      },
+      online_vs_electronic: {
+        icon: "⚖️",
+        title: "Online vs Electronic Invoicing",
+        badge: "AFIP Portal vs Web Service",
+        what: "<span class=\"block\">• <strong>Online Invoicing:</strong> Create and download invoice PDFs manually in AFIP's website.</span><span class=\"block mt-1.5\">• <strong>Electronic Invoicing:</strong> Odoo connects to AFIP via web service, receives a <strong>CAE</strong>, and generates the PDF automatically.</span>",
+        whyLabel: "Why this matters:",
+        why: "<span class=\"block\">• The <mark class=\"bg-[#FDE68A] text-[#78350F] font-bold px-1 py-0.5 rounded\">Online Invoicing service is what clients likely used BEFORE they joined Odoo</mark>, unless their previous system also supported Electronic Invoicing.</span>"
       }
     };
 
@@ -7426,6 +7731,49 @@
       }
     };
 
+    const PILLARS_DATA_URUGUAY = {
+      uruware_dgi: {
+        icon: "🏛️",
+        title: "Uruware & DGI Provider",
+        badge: "Certified EDI Bridge",
+        what: "<span class=\"block\">Odoo integrates with <strong>Uruware</strong> to send and validate electronic invoices with Uruguay's tax authority, the <strong>DGI</strong> (<em>Dirección General Impositiva</em>).</span><span class=\"block mt-1.5\">Uruware signs the XML, communicates with DGI, and returns the legal folio and PDF.</span>",
+        whyLabel: "How filing works in Uruguay:",
+        why: "<span class=\"block\">• You must create or link a <strong>Uruware account</strong> in Odoo under <em>Uruguayan Localization</em>.</span><span class=\"block mt-1.5\">• Your company must be registered as an electronic issuer with the DGI before sending documents.</span>"
+      },
+      cfe_types: {
+        icon: "📄",
+        title: "CFE Types (e-Factura, e-Ticket & Export)",
+        badge: "Comprobantes Fiscales",
+        what: "<span class=\"block\">Electronic Tax Receipts (<strong>CFE</strong>) supported in Odoo (<code>l10n_uy_edi</code>):</span><span class=\"block mt-1.5\">• <strong>e-Factura:</strong> B2B invoices (with RUT)</span><span class=\"block mt-0.5\">• <strong>e-Ticket:</strong> Final consumer sales</span><span class=\"block mt-0.5\">• <strong>Export e-Factura:</strong> International exports</span>",
+        whyLabel: "Credit &amp; Debit Notes:",
+        why: "<span class=\"block\">• Each CFE type also has its own electronic Credit Note and Debit Note in Odoo.</span><span class=\"block mt-1.5\">• Always pick the right document type based on whether the buyer has a RUT or is a final consumer.</span>"
+      },
+      uy_cae: {
+        icon: "🔑",
+        title: "CAE (Folio Authorization Ranges)",
+        badge: "Sequence Auth",
+        what: "<span class=\"block\">The <strong>CAE</strong> (<em>Constancia de Autorización de Emisión</em>) grants pre-approved series, numbering ranges, and expiration dates from the DGI.</span>",
+        whyLabel: "Where it is configured:",
+        why: "<span class=\"block\">• Request the CAE on the DGI website and load it directly into your <strong>Uruware</strong> account.</span><span class=\"block mt-1.5\">• Uruware assigns the next valid sequential number automatically when Odoo sends a CFE.</span>"
+      },
+      uy_adendas_leyendas: {
+        icon: "📝",
+        title: "Adendas vs Leyendas",
+        badge: "PDF vs XML Notes",
+        what: "<span class=\"block\">Two distinct note types configured in Odoo under <em>Accounting ‣ Configuration ‣ DGI ‣ Adendas &amp; Mandatory Leyendas</em>:</span><span class=\"block mt-1.5\">• <strong>Adendas:</strong> Optional commercial notes printed on the PDF only (<strong>not</strong> sent in the XML).</span><span class=\"block mt-0.5\">• <strong>Leyendas:</strong> Mandatory legal/regulatory texts (<strong>sent inside the XML</strong>).</span>",
+        whyLabel: "Configuration tip:",
+        why: "<span class=\"block\">• Check the <strong>Is Leyenda</strong> box only for mandatory DGI texts that must travel in the XML; leave it unchecked for bank details or order notes.</span>"
+      },
+      uy_codes: {
+        icon: "🏪",
+        title: "WS Password, Branch & Terminal Codes",
+        badge: "Uruware Mapping",
+        what: "<span class=\"block\">Three Uruware/DGI identifiers must be mapped inside Odoo before issuing CFEs:</span><span class=\"block mt-1.5\">• <strong>WS Password:</strong> Company → <em>Validators &amp; Additional Info</em></span><span class=\"block mt-0.5\">• <strong>Commerce Code:</strong> <em>Settings ‣ Branches</em></span><span class=\"block mt-0.5\">• <strong>Terminal Code:</strong> <em>Settings ‣ Issuing Points</em></span>",
+        whyLabel: "Why all three matter:",
+        why: "<span class=\"block\">• Missing or mismatched codes between Odoo and Uruware will block CFE submission and sequence assignment.</span>"
+      }
+    };
+
     let activePillarId = null;
 
     function togglePillarBanner(id) {
@@ -7452,7 +7800,9 @@
             ? "bg-white hover:bg-emerald-50 text-[#334155] hover:text-emerald-800 border-[#D1D5DB] hover:border-emerald-300 shadow-2xs"
             : (state.country === 'brazil'
               ? "bg-white hover:bg-green-50 text-[#334155] hover:text-green-800 border-[#D1D5DB] hover:border-green-300 shadow-2xs"
-              : "bg-white hover:bg-[#EEF2FF] text-[#334155] hover:text-[#4338CA] border-[#D1D5DB] hover:border-[#4338CA]/40 shadow-2xs")));
+              : (state.country === 'uruguay'
+                ? "bg-white hover:bg-blue-50 text-[#334155] hover:text-[#0038A8] border-[#D1D5DB] hover:border-blue-300 shadow-2xs"
+                : "bg-white hover:bg-[#EEF2FF] text-[#334155] hover:text-[#4338CA] border-[#D1D5DB] hover:border-[#4338CA]/40 shadow-2xs"))));
       document.querySelectorAll(".pillar-banner-btn").forEach(btn => {
         btn.className = `pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${defaultClass}`;
       });
@@ -7460,7 +7810,7 @@
 
     function selectPillar(id, openDrawer = true) {
       activePillarId = openDrawer ? id : null;
-      const data = PILLARS_DATA[id] || PILLARS_DATA_CHILE[id] || PILLARS_DATA_ECUADOR[id] || PILLARS_DATA_ARGENTINA[id] || PILLARS_DATA_COLOMBIA[id] || PILLARS_DATA_BRAZIL[id];
+      const data = PILLARS_DATA[id] || PILLARS_DATA_CHILE[id] || PILLARS_DATA_ECUADOR[id] || PILLARS_DATA_ARGENTINA[id] || PILLARS_DATA_COLOMBIA[id] || PILLARS_DATA_BRAZIL[id] || PILLARS_DATA_URUGUAY[id];
       if (!data) return;
 
       const iconEl = document.getElementById("pillarSideIcon");
@@ -7506,7 +7856,9 @@
                 ? "bg-emerald-600 text-white border-emerald-600 shadow-xs"
                 : (state.country === 'brazil'
                   ? "bg-green-700 text-white border-green-700 shadow-xs"
-                  : "bg-[#4338CA] text-white border-[#4338CA] shadow-xs"))));
+                  : (state.country === 'uruguay'
+                    ? "bg-[#0038A8] text-white border-[#0038A8] shadow-xs"
+                    : "bg-[#4338CA] text-white border-[#4338CA] shadow-xs")))));
         const defaultClass = state.country === 'ecuador'
           ? "bg-white hover:bg-amber-50 text-[#334155] hover:text-amber-800 border-[#D1D5DB] hover:border-amber-300 shadow-2xs"
           : (state.country === 'argentina'
@@ -7515,7 +7867,9 @@
               ? "bg-white hover:bg-emerald-50 text-[#334155] hover:text-emerald-800 border-[#D1D5DB] hover:border-emerald-300 shadow-2xs"
               : (state.country === 'brazil'
                 ? "bg-white hover:bg-green-50 text-[#334155] hover:text-green-800 border-[#D1D5DB] hover:border-green-300 shadow-2xs"
-                : "bg-white hover:bg-[#EEF2FF] text-[#334155] hover:text-[#4338CA] border-[#D1D5DB] hover:border-[#4338CA]/40 shadow-2xs")));
+                : (state.country === 'uruguay'
+                  ? "bg-white hover:bg-blue-50 text-[#334155] hover:text-[#0038A8] border-[#D1D5DB] hover:border-blue-300 shadow-2xs"
+                  : "bg-white hover:bg-[#EEF2FF] text-[#334155] hover:text-[#4338CA] border-[#D1D5DB] hover:border-[#4338CA]/40 shadow-2xs"))));
         btn.className = "pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer " + (isSelected
           ? activeClass
           : defaultClass
@@ -7607,6 +7961,10 @@
             <span>📱</span>
             <span>QR Fiscal Barcode</span>
           </button>
+          <button id="pillar-btn-online_vs_electronic" type="button" onclick="togglePillarBanner('online_vs_electronic')" class="pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer bg-white hover:bg-sky-50 text-[#334155] hover:text-sky-800 border-[#D1D5DB] hover:border-sky-300 shadow-2xs">
+            <span>⚖️</span>
+            <span>Online vs Electronic</span>
+          </button>
         `;
       } else if (state.country === "colombia") {
         container.innerHTML = `
@@ -7652,6 +8010,29 @@
           <button id="pillar-btn-cnpj_api_id" type="button" onclick="togglePillarBanner('cnpj_api_id')" class="pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer bg-white hover:bg-green-50 text-[#334155] hover:text-green-800 border-[#D1D5DB] hover:border-green-300 shadow-2xs">
             <span>🔢</span>
             <span>CNPJ &amp; ID da API</span>
+          </button>
+        `;
+      } else if (state.country === "uruguay") {
+        container.innerHTML = `
+          <button id="pillar-btn-uruware_dgi" type="button" onclick="togglePillarBanner('uruware_dgi')" class="pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer bg-white hover:bg-blue-50 text-[#334155] hover:text-[#0038A8] border-[#D1D5DB] hover:border-blue-300 shadow-2xs">
+            <span>🏛️</span>
+            <span>Uruware &amp; DGI</span>
+          </button>
+          <button id="pillar-btn-cfe_types" type="button" onclick="togglePillarBanner('cfe_types')" class="pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer bg-white hover:bg-blue-50 text-[#334155] hover:text-[#0038A8] border-[#D1D5DB] hover:border-blue-300 shadow-2xs">
+            <span>📄</span>
+            <span>CFE Types</span>
+          </button>
+          <button id="pillar-btn-uy_cae" type="button" onclick="togglePillarBanner('uy_cae')" class="pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer bg-white hover:bg-blue-50 text-[#334155] hover:text-[#0038A8] border-[#D1D5DB] hover:border-blue-300 shadow-2xs">
+            <span>🔑</span>
+            <span>CAE Ranges</span>
+          </button>
+          <button id="pillar-btn-uy_adendas_leyendas" type="button" onclick="togglePillarBanner('uy_adendas_leyendas')" class="pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer bg-white hover:bg-blue-50 text-[#334155] hover:text-[#0038A8] border-[#D1D5DB] hover:border-blue-300 shadow-2xs">
+            <span>📝</span>
+            <span>Adendas vs Leyendas</span>
+          </button>
+          <button id="pillar-btn-uy_codes" type="button" onclick="togglePillarBanner('uy_codes')" class="pillar-banner-btn px-2.5 py-1 rounded-lg border text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer bg-white hover:bg-blue-50 text-[#334155] hover:text-[#0038A8] border-[#D1D5DB] hover:border-blue-300 shadow-2xs">
+            <span>🏪</span>
+            <span>WS / Branch / Terminal</span>
           </button>
         `;
       } else {
@@ -8989,7 +9370,9 @@
           card.classList.add("ring-emerald-500/30", "border-emerald-500");
         } else if (country === 'brazil') {
           card.classList.add("ring-green-600/30", "border-green-600");
-        } else if (['peru', 'uruguay', 'guatemala', 'dominican', 'panama'].includes(country)) {
+        } else if (country === 'uruguay') {
+          card.classList.add("ring-[#0038A8]/30", "border-[#0038A8]");
+        } else if (['peru', 'guatemala', 'dominican', 'panama'].includes(country)) {
           card.classList.add("ring-amber-400/30", "border-amber-400");
         }
       }
@@ -9103,6 +9486,7 @@
       const tabAr = document.getElementById("country-tab-argentina");
       const tabCo = document.getElementById("country-tab-colombia");
       const tabBr = document.getElementById("country-tab-brazil");
+      const tabUy = document.getElementById("country-tab-uruguay");
       const navSubtitle = document.getElementById("navSubtitle");
       const dashboardView = document.getElementById("dashboardView");
       const countryWorkspace = document.getElementById("countryWorkspaceView");
@@ -9143,6 +9527,11 @@
           ? "px-2.5 py-1 rounded-md text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer bg-white text-green-700 shadow-xs"
           : "px-2.5 py-1 rounded-md text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all flex items-center gap-1.5 cursor-pointer";
       }
+      if (tabUy) {
+        tabUy.className = c === 'uruguay'
+          ? "px-2.5 py-1 rounded-md text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer bg-white text-[#0038A8] shadow-xs"
+          : "px-2.5 py-1 rounded-md text-xs font-medium text-white/80 hover:text-white hover:bg-white/10 transition-all flex items-center gap-1.5 cursor-pointer";
+      }
 
       if (c === 'dashboard') {
         if (dashboardView) dashboardView.classList.remove("hidden");
@@ -9163,6 +9552,7 @@
         else if (c === 'argentina') navSubtitle.textContent = "AFIP / ARCA Direct Web Services · WSFEv1 · Electronic Invoicing";
         else if (c === 'colombia') navSubtitle.textContent = "DIAN Direct Web Services · UBL 2.1 · Electronic Invoicing & CUFE";
         else if (c === 'brazil') navSubtitle.textContent = "SEFAZ & Avalara · NF-e / NFC-e / NFS-e · Avalara Support Escalation";
+        else if (c === 'uruguay') navSubtitle.textContent = "DGI & Uruware · CFE (e-Factura / e-Ticket) · l10n_uy_edi";
         else navSubtitle.textContent = "LATAM Fiscal Localizations · Mexico, Chile, Ecuador, Argentina, Colombia & Brazil";
       }
 
@@ -9262,6 +9652,25 @@
             <span class="text-[10px] font-bold uppercase tracking-wider bg-green-50 text-green-700 px-2 py-0.5 rounded-full border border-green-200">SEFAZ &amp; Avalara</span>
             <a href="https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/brazil.html" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold text-green-700 hover:underline bg-green-50 px-2 py-0.5 rounded-md border border-green-200">Official Docs ↗</a>
           `;
+        } else if (c === 'uruguay') {
+          hubTitleBanner.innerHTML = `
+            <span class="flex h-2.5 w-2.5 rounded-full bg-[#0038A8]"></span>
+            <span class="inline-flex items-center justify-center shadow-xs rounded-[3px] overflow-hidden border border-black/10 shrink-0">
+              <svg class="w-5 h-3.5" viewBox="0 0 30 20" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flag of Uruguay">
+                <rect width="30" height="20" fill="#FFFFFF"/>
+                <rect y="2.22" width="30" height="2.22" fill="#0038A8"/>
+                <rect y="6.67" width="30" height="2.22" fill="#0038A8"/>
+                <rect y="11.11" width="30" height="2.22" fill="#0038A8"/>
+                <rect y="15.56" width="30" height="2.22" fill="#0038A8"/>
+                <rect width="11" height="9" fill="#FFFFFF"/>
+                <circle cx="5.5" cy="4.5" r="2.3" fill="#FCD116"/>
+                <circle cx="5.5" cy="4.5" r="1.1" fill="#843511"/>
+              </svg>
+            </span>
+            <span class="font-bold text-sm text-[#212529]">Uruguay Knowledge Hub</span>
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-blue-50 text-[#0038A8] px-2 py-0.5 rounded-full border border-blue-200">DGI &amp; Uruware (CFE)</span>
+            <a href="https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/uruguay.html" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold text-[#0038A8] hover:underline bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">Official Docs ↗</a>
+          `;
         } else {
           hubTitleBanner.innerHTML = `
             <span class="flex h-2.5 w-2.5 rounded-full bg-[#714B67]"></span>
@@ -9305,6 +9714,11 @@
             <svg class="w-3.5 h-3.5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span class="text-green-800">Unique Characteristics of Brazil E-Invoicing:</span>
           `;
+        } else if (c === 'uruguay') {
+          pillarTitle.innerHTML = `
+            <svg class="w-3.5 h-3.5 text-[#0038A8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span class="text-[#0038A8]">Unique Characteristics of Uruguay E-Invoicing:</span>
+          `;
         } else {
           pillarTitle.innerHTML = `
             <svg class="w-3.5 h-3.5 text-[#714B67]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -9327,6 +9741,7 @@
       const configEc = document.getElementById("configContentEcuador");
       const configBr = document.getElementById("configContentBrazil");
       const configAr = document.getElementById("configContentArgentina");
+      const configUy = document.getElementById("configContentUruguay");
       const configTitle = document.getElementById("configTitleText");
       const configBadge = document.getElementById("configCountryBadge");
       const configDesc = document.getElementById("configDescText");
@@ -9398,6 +9813,7 @@
           if (configEc) configEc.classList.add("hidden");
           if (configBr) configBr.classList.add("hidden");
           if (configAr) configAr.classList.add("hidden");
+          if (configUy) configUy.classList.add("hidden");
           if (configTitle) configTitle.textContent = "Basic Configuration: Electronic Invoicing";
           if (configBadge) {
             configBadge.textContent = "Chile (SII)";
@@ -9414,6 +9830,7 @@
           if (configEc) configEc.classList.remove("hidden");
           if (configBr) configBr.classList.add("hidden");
           if (configAr) configAr.classList.add("hidden");
+          if (configUy) configUy.classList.add("hidden");
           if (configTitle) configTitle.textContent = "Basic Configuration: Point of Sale (POS) & SRI";
           if (configBadge) {
             configBadge.textContent = "Ecuador (SRI)";
@@ -9430,6 +9847,7 @@
           if (configEc) configEc.classList.add("hidden");
           if (configBr) configBr.classList.remove("hidden");
           if (configAr) configAr.classList.add("hidden");
+          if (configUy) configUy.classList.add("hidden");
           if (configTitle) configTitle.textContent = "Avalara Ticket Creation";
           if (configBadge) {
             configBadge.textContent = "Brazil (Avalara / SEFAZ)";
@@ -9446,6 +9864,7 @@
           if (configEc) configEc.classList.add("hidden");
           if (configBr) configBr.classList.add("hidden");
           if (configAr) configAr.classList.remove("hidden");
+          if (configUy) configUy.classList.add("hidden");
           if (configTitle) configTitle.textContent = "Basic Configuration: Certificates & Web Services";
           if (configBadge) {
             configBadge.textContent = "Argentina (AFIP / ARCA)";
@@ -9456,12 +9875,30 @@
             configLink.href = "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/argentina.html";
             configLink.title = "Open official Odoo Argentina Fiscal Localization documentation";
           }
+        } else if (c === 'uruguay') {
+          if (configMx) configMx.classList.add("hidden");
+          if (configCl) configCl.classList.add("hidden");
+          if (configEc) configEc.classList.add("hidden");
+          if (configBr) configBr.classList.add("hidden");
+          if (configAr) configAr.classList.add("hidden");
+          if (configUy) configUy.classList.remove("hidden");
+          if (configTitle) configTitle.textContent = "Basic Configuration: Modules & Environments";
+          if (configBadge) {
+            configBadge.textContent = "Uruguay (DGI / Uruware)";
+            configBadge.className = "text-[10px] font-bold uppercase tracking-wider bg-blue-100 text-[#0038A8] border border-blue-200 px-2 py-0.5 rounded-full";
+          }
+          if (configDesc) { configDesc.className = "text-xs text-[#6C757D]"; configDesc.textContent = "Install l10n_uy & l10n_uy_edi and choose Testing vs Production under Uruguayan Localization."; }
+          if (configLink) {
+            configLink.href = "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/uruguay.html";
+            configLink.title = "Open official Odoo Uruguay Fiscal Localization documentation";
+          }
         } else {
           if (configMx) configMx.classList.remove("hidden");
           if (configCl) configCl.classList.add("hidden");
           if (configEc) configEc.classList.add("hidden");
           if (configBr) configBr.classList.add("hidden");
           if (configAr) configAr.classList.add("hidden");
+          if (configUy) configUy.classList.add("hidden");
           if (configTitle) configTitle.textContent = "Basic Configuration";
           if (configBadge) {
             configBadge.textContent = "Mexico (SAT)";
@@ -9766,6 +10203,30 @@
                 type="button"
                 onclick="setCountry('dashboard')"
                 class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white border border-sky-200 text-sky-700 hover:bg-sky-50 text-xs font-semibold shadow-2xs transition-all cursor-pointer"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                <span>Return to Main Dashboard</span>
+              </button>
+            </div>
+          `;
+        } else if (c === 'uruguay') {
+          searchPrompt.innerHTML = `
+            <div class="w-12 h-12 mx-auto rounded-xl bg-blue-50 text-[#0038A8] flex items-center justify-center border border-blue-200">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold text-[#212529]">Uruguay Knowledge Hub</h3>
+              <p class="text-xs text-[#6C757D] mt-1 max-w-md mx-auto">
+                Explore Uruware &amp; DGI integration, CFE document types (e-Factura / e-Ticket / Export), CAE ranges, Adendas vs Leyendas, and Odoo setup codes in the banner above.
+              </p>
+            </div>
+            <div class="flex items-center justify-center gap-2 pt-2 flex-wrap">
+              <button
+                type="button"
+                onclick="setCountry('dashboard')"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0038A8] hover:bg-[#002875] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
               >
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                 <span>Return to Main Dashboard</span>
@@ -12220,6 +12681,10 @@
 
       if (filtered.length === 0 && matchedMxErrors.length === 0) {
         container.innerHTML = "";
+        const eggEl = document.getElementById("emptyStateEasterEgg");
+        if (eggEl && typeof getPlayfulNoMatchLine === "function") {
+          eggEl.innerHTML = getPlayfulNoMatchLine(state.query);
+        }
         if (emptyState) emptyState.classList.remove("hidden");
         return;
       }
@@ -13633,6 +14098,7 @@
       hidePopover(document.getElementById("mxCartaPorteExportProductPopover"));
       hidePopover(document.getElementById("mxCartaPorteExportTransferPopover"));
       hidePopover(document.getElementById("argTestConnectionsPopover"));
+      hidePopover(document.getElementById("argGenerateRequestPopover"));
       hidePopover(document.getElementById("chileDte52Step3Popover"));
       hidePopover(document.getElementById("chileDte52Step4Popover"));
       hidePopover(document.getElementById("chileDte52DocPopover"));
@@ -17081,6 +17547,63 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       });
     }
 
+    function toggleUruguayConfig() {
+      const drawer = document.getElementById("uruguayDrawer");
+      const chev = document.getElementById("uruguayChevron");
+      const txt = document.getElementById("uruguayToggleText");
+      if (!drawer) return;
+      const isNowOpen = !drawer.classList.contains("open");
+      drawer.classList.toggle("open", isNowOpen);
+      if (chev) chev.classList.toggle("open", isNowOpen);
+      if (txt) txt.textContent = isNowOpen ? "Collapse" : "Expand";
+    }
+
+    function toggleArgentinaCertConfig() {
+      const drawer = document.getElementById("argentinaCertDrawer");
+      const chev = document.getElementById("argentinaCertChevron");
+      const txt = document.getElementById("argentinaCertToggleText");
+      if (!drawer) return;
+      const isNowOpen = !drawer.classList.contains("open");
+      drawer.classList.toggle("open", isNowOpen);
+      if (chev) chev.classList.toggle("open", isNowOpen);
+      if (txt) txt.textContent = isNowOpen ? "Collapse" : "Expand";
+    }
+
+    function toggleArgentinaServicesSection() {
+      const body = document.getElementById("argServicesSectionBody");
+      const chev = document.getElementById("argServicesSectionChevron");
+      const txt = document.getElementById("argServicesSectionToggleText");
+      if (!body) return;
+      const isHidden = body.classList.contains("hidden");
+      body.classList.toggle("hidden", !isHidden);
+      if (chev) chev.classList.toggle("rotate-180", isHidden);
+      if (txt) txt.textContent = isHidden ? "Collapse" : "Expand";
+    }
+
+    function showArgentinaGenerateRequestScreenshot(targetEl) {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf = null; }
+      hideAllChileStepScreenshots();
+      hideAllStepScreenshots("argGenerateRequestPopover");
+      const popover = document.getElementById("argGenerateRequestPopover");
+      if (!popover || !targetEl) return;
+      currentHoverStep = "argGenerateRequest";
+      positionMxPosPopover(popover, targetEl);
+    }
+
+    function hideArgentinaGenerateRequestScreenshot() {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      stepHoverTimeout = setTimeout(() => {
+        const popover = document.getElementById("argGenerateRequestPopover");
+        if (popover) {
+          popover.style.display = "none";
+          popover.classList.remove("opacity-100", "scale-100");
+          popover.classList.add("opacity-0", "scale-95", "hidden");
+        }
+        if (currentHoverStep === "argGenerateRequest") currentHoverStep = null;
+      }, 70);
+    }
+
     function showArgentinaTestConnectionsScreenshot(targetEl) {
       if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
       if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf = null; }
@@ -17705,7 +18228,7 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       colombia:  { name: "Colombia", flag: "🇨🇴", pill: "bg-emerald-50 text-emerald-800 border-emerald-200" },
       brazil:    { name: "Brazil", flag: "🇧🇷", pill: "bg-green-50 text-green-800 border-green-200" },
       peru:      { name: "Peru", flag: "🇵🇪", pill: "bg-amber-50 text-amber-800 border-amber-200" },
-      uruguay:   { name: "Uruguay", flag: "🇺🇾", pill: "bg-amber-50 text-amber-800 border-amber-200" },
+      uruguay:   { name: "Uruguay", flag: "🇺🇾", pill: "bg-blue-50 text-[#0038A8] border-blue-200" },
       guatemala: { name: "Guatemala", flag: "🇬🇹", pill: "bg-amber-50 text-amber-800 border-amber-200" },
       dominican: { name: "Dominican Republic", flag: "🇩🇴", pill: "bg-amber-50 text-amber-800 border-amber-200" },
       panama:    { name: "Panama", flag: "🇵🇦", pill: "bg-amber-50 text-amber-800 border-amber-200" }
@@ -17836,7 +18359,8 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
         { country: "ecuador", data: typeof PILLARS_DATA_ECUADOR !== "undefined" ? PILLARS_DATA_ECUADOR : {} },
         { country: "argentina", data: typeof PILLARS_DATA_ARGENTINA !== "undefined" ? PILLARS_DATA_ARGENTINA : {} },
         { country: "colombia", data: typeof PILLARS_DATA_COLOMBIA !== "undefined" ? PILLARS_DATA_COLOMBIA : {} },
-        { country: "brazil", data: typeof PILLARS_DATA_BRAZIL !== "undefined" ? PILLARS_DATA_BRAZIL : {} }
+        { country: "brazil", data: typeof PILLARS_DATA_BRAZIL !== "undefined" ? PILLARS_DATA_BRAZIL : {} },
+        { country: "uruguay", data: typeof PILLARS_DATA_URUGUAY !== "undefined" ? PILLARS_DATA_URUGUAY : {} }
       ];
       pillarSets.forEach(group => {
         const cName = (DASH_COUNTRY_META[group.country] || {}).name || group.country;
@@ -17918,6 +18442,15 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
           badgeCls: "bg-sky-50 text-sky-800 border-sky-200",
           title: "Argentina Basic Configuration: Certificates, Test Connections & AFIP/ARCA",
           snippet: "Certificate & private key upload, Test Connections preview, WSFE / WSFEX / WSBFE / WSCDC services, and client guide link."
+        },
+        {
+          country: "uruguay",
+          elId: "configContentUruguay",
+          sub: "uruguay_config",
+          badgeLabel: "⚙️ Uruguay Config",
+          badgeCls: "bg-blue-50 text-[#0038A8] border-blue-200",
+          title: "Uruguay Basic Configuration: Modules & Testing vs Production",
+          snippet: "Install l10n_uy and l10n_uy_edi (Uruware), and configure Testing vs Production under Uruguayan Localization."
         }
       ];
       configEntries.forEach(cfg => {
@@ -17955,7 +18488,7 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       }
 
       // 5. All Country Cards & Coming Soon Countries
-      const activeCountries = new Set(["mexico", "chile", "ecuador", "argentina", "colombia", "brazil"]);
+      const activeCountries = new Set(["mexico", "chile", "ecuador", "argentina", "colombia", "brazil", "uruguay"]);
       Object.entries(DASH_COUNTRY_META).forEach(([cKey, meta]) => {
         const cardEl = document.getElementById(`dashboardCard-${cKey}`);
         const cardText = cardEl ? cardEl.textContent : "";
@@ -18096,6 +18629,20 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       if (label) label.textContent = isNowOpen ? "Hide info" : "View info";
     }
 
+    let noMatchMsgIndex = -1;
+    function getPlayfulNoMatchLine(queryStr) {
+      const q = escapeDashHtml(String(queryStr || "").trim());
+      const lines = [
+        `Capi looked behind the lettuce and found nothing for <strong>"${q}"</strong>. 🥬`,
+        `No matches found — maybe the PAC rejected <strong>"${q}"</strong> too.`,
+        `Not even SAT, SII, or AFIP have a code for <strong>"${q}"</strong>!`,
+        `Zero results for <strong>"${q}"</strong>. Have you checked OdooBot's timezone? 🕒`,
+        `Capi even checked under the tangerine for <strong>"${q}"</strong> — nothing yet! 🍊`
+      ];
+      noMatchMsgIndex = (noMatchMsgIndex + 1) % lines.length;
+      return lines[noMatchMsgIndex];
+    }
+
     function handleDashboardSearch() {
       const input = document.getElementById("dashboardSearchInput");
       const clearBtn = document.getElementById("dashboardSearchClearBtn");
@@ -18169,7 +18716,8 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       if (currentDashboardMatches.length === 0) {
         resultsEl.innerHTML = `
           <div class="p-4 text-center text-xs text-[#6C757D] space-y-2">
-            <div>No matching cards or definitions found for <strong>"${escapeDashHtml(rawQuery)}"</strong> across the LATAM Hub.</div>
+            <div class="font-semibold text-[#008481]">${getPlayfulNoMatchLine(rawQuery)}</div>
+            <div class="text-[11px] text-[#6C757D]">No matching cards or definitions found across the LATAM Hub.</div>
             <div class="flex items-center justify-center gap-1.5 flex-wrap text-[10.5px]">
               <span>Try:</span>
               <button type="button" onclick="askDashboardQuestion('What are CAFs?')" class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 font-semibold cursor-pointer">What are CAFs?</button>
@@ -18466,7 +19014,12 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
         } else if (act.sub === "ecuador_pos") {
           const ecDrawer = document.getElementById("ecuadorPosDrawer");
           if (ecDrawer && !ecDrawer.classList.contains("open")) toggleEcuadorPosConfig();
+        } else if (act.sub === "uruguay_config") {
+          const uyDrawer = document.getElementById("uruguayDrawer");
+          if (uyDrawer && !uyDrawer.classList.contains("open")) toggleUruguayConfig();
         } else if (act.sub === "arg_service" && act.key) {
+          const arBody = document.getElementById("argServicesSectionBody");
+          if (arBody && arBody.classList.contains("hidden")) toggleArgentinaServicesSection();
           if (activeArgentinaService !== act.key) toggleArgentinaService(act.key, null);
         }
         flashScrollTarget(document.getElementById(act.elId) || document.getElementById("configPanelContainer"));
@@ -18478,6 +19031,43 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
     // ────────────────────────────────────────────────
     let latamGuideInitialized = false;
     let latamGuideMode = false;
+
+    let capiSnackTimer = null;
+    let capiSnackRepeatTimer = null;
+    let capiSnackCount = 0;
+
+    function spawnCapiSnackBubble() {
+      const stage = document.getElementById("capiSnackStage");
+      const img = document.getElementById("dashboardCapiImg");
+      if (!stage) return;
+      capiSnackCount += 1;
+      const snacks = ["+1 🥬 ✨", "+1 🥬", "+1 🍊 ✨", "nom nom ✨"];
+      const label = capiSnackCount === 1 ? "+1 🥬 ✨" : snacks[capiSnackCount % snacks.length];
+      const pop = document.createElement("span");
+      pop.className = "capi-snack-float pointer-events-none absolute -top-1 left-1/2 whitespace-nowrap text-[11px] font-extrabold text-[#008481] bg-white/95 border border-[#00A09D]/40 px-1.5 py-0.5 rounded-full shadow-sm z-30";
+      pop.setAttribute("aria-hidden", "true");
+      pop.textContent = label;
+      stage.appendChild(pop);
+      if (img) {
+        img.style.transition = "transform 160ms ease";
+        img.style.transform = "scale(1.1)";
+        setTimeout(() => { img.style.transform = ""; }, 170);
+      }
+      setTimeout(() => { pop.remove(); }, 1400);
+    }
+
+    function startCapiSnackTimer() {
+      cancelCapiSnackTimer();
+      capiSnackTimer = setTimeout(() => {
+        spawnCapiSnackBubble();
+        capiSnackRepeatTimer = setInterval(spawnCapiSnackBubble, 3200);
+      }, 2000);
+    }
+
+    function cancelCapiSnackTimer() {
+      if (capiSnackTimer) { clearTimeout(capiSnackTimer); capiSnackTimer = null; }
+      if (capiSnackRepeatTimer) { clearInterval(capiSnackRepeatTimer); capiSnackRepeatTimer = null; }
+    }
 
     function toggleLatamGuide(forceState) {
       const panel = document.getElementById("latamGuidePanel");
@@ -18731,7 +19321,7 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
         return {
           html: `
             <p class="font-bold text-[#4A2C43] mb-1">🌍 Active Countries &amp; Basic Configurations</p>
-            <p class="text-[11px]">The hub has <strong>6 active hubs</strong> (🇲🇽 Mexico, 🇨🇱 Chile, 🇪🇨 Ecuador, 🇦🇷 Argentina, 🇨🇴 Colombia, 🇧🇷 Brazil) and <strong>5 Coming Soon</strong> previews (🇵🇪 Peru, 🇺🇾 Uruguay, 🇬🇹 Guatemala, 🇩🇴 Dominican Republic, 🇵🇦 Panama).</p>
+            <p class="text-[11px]">The hub has <strong>7 active hubs</strong> (🇲🇽 Mexico, 🇨🇱 Chile, 🇪🇨 Ecuador, 🇦🇷 Argentina, 🇨🇴 Colombia, 🇧🇷 Brazil, 🇺🇾 Uruguay) and <strong>4 Coming Soon</strong> previews (🇵🇪 Peru, 🇬🇹 Guatemala, 🇩🇴 Dominican Republic, 🇵🇦 Panama).</p>
             <p class="text-[11px] mt-1">At the top of each active hub, expand <strong>Basic Configuration</strong> for certificates, journals, test modes, and prerequisites before testing flows.</p>
           `,
           actions: [
