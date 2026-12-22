@@ -3361,7 +3361,7 @@
             </div>
 
             <!-- Panama Configuration Content (Matches Chile, Ecuador, Argentina & Uruguay Hub Style) -->
-            <div id="configContentPanama" class="max-w-3xl mx-auto pt-3 hidden space-y-3" onmouseleave="hidePanamaBranchDvScreenshot(); hidePanamaFiscalBillingPointScreenshot(); hidePanamaDemoInvoiceScreenshot()">
+            <div id="configContentPanama" class="max-w-3xl mx-auto pt-3 hidden space-y-3" onmouseleave="hidePanamaBranchDvScreenshot(); hidePanamaFiscalBillingPointScreenshot(); hidePanamaDemoInvoiceScreenshot(); hidePanamaDocumentTypeScreenshot()">
               <div id="panamaConfigCard" class="border-2 border-[#072357]/30 rounded-xl bg-[#F4F6FA] overflow-hidden flex flex-col transition-all shadow-2xs">
                 <div
                   id="panamaConfigHeader"
@@ -3433,7 +3433,7 @@
                               </div>
                               <div class="p-2 rounded-md bg-blue-50/70 border border-blue-200 text-[11px]">
                                 <span class="font-bold text-[#072357]">Test Mode (Real HKA Connection)</span>
-                                <span class="block text-[#334155] mt-0.5">Uses credentials from HKA. HKA authorizes/rejects in real time. <strong>CAFE is only generated in Test or Production.</strong></span>
+                                <span class="block text-[#334155] mt-0.5">Uses credentials from HKA. HKA authorizes/rejects in real time. <strong>You can test the connection</strong> to see if it is working correctly. <strong>CAFE is only generated in Test or Production.</strong></span>
                               </div>
                             </div>
                           </div>
@@ -3448,8 +3448,8 @@
                         <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
                           <span class="flex items-center justify-center w-5 h-5 rounded-full bg-[#072357] text-white text-[10px] font-bold shrink-0 mt-0.5">5</span>
                           <div class="text-xs text-[#343A40] leading-snug">
-                            <span class="font-semibold text-[#212529]">Invoice Lines &amp; Troubleshooting Details</span>
-                            <span class="block text-[11px] text-[#6C757D] mt-0.5">Every invoice line <strong>must have a tax</strong>. Turn <strong>Developer Mode ON</strong> on the invoice to inspect extra information about whether it was authorized or rejected and <strong>why</strong>.</span>
+                            <span class="font-semibold text-[#212529]">Invoice Document Type, Tax &amp; Troubleshooting Details</span>
+                            <span class="block text-[11px] text-[#6C757D] mt-0.5">On the invoice, you must choose the <mark class="bg-[#008481]/15 text-[#004D4B] border-b-2 border-[#008481] font-bold px-1 py-0.5 rounded cursor-help transition-colors hover:bg-[#008481]/25" onmouseenter="showPanamaDocumentTypeScreenshot(this)" onmouseleave="hidePanamaDocumentTypeScreenshot()">Type of document</mark> (<em>Document Type</em>). Every invoice line <strong>must have a tax</strong>. Turn <strong>Developer Mode ON</strong> on the invoice to inspect extra information about whether it was authorized or rejected and <strong>why</strong>.</span>
                           </div>
                         </li>
                       </ul>
@@ -5233,6 +5233,28 @@
     </div>
     <div class="relative rounded-xl overflow-hidden border border-teal-100 bg-white shadow-inner">
       <img src="assets/odoo_panama_demo_invoice.jpg" alt="Example Panama DEMO invoice in Odoo without CAFE" class="w-full h-auto block" />
+    </div>
+  </div>
+
+  <!-- 📸 Panama Invoice Document Type Hover Popover (Hover-Only, Zero-Clipping) 📸 -->
+  <div
+    id="panamaDocumentTypePopover"
+    data-popover-width="680"
+    class="fixed z-[95] pointer-events-none transition-all duration-200 opacity-0 scale-95 shadow-2xl rounded-2xl border-2 border-[#008481] bg-white p-3 hidden max-w-[700px]"
+    style="filter: drop-shadow(0 20px 25px rgba(0, 132, 129, 0.25));"
+  >
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-teal-100">
+      <div class="flex items-center gap-2">
+        <span class="text-base">📸</span>
+        <div>
+          <span class="font-bold text-xs text-[#004D4B] block leading-tight">Panama — Document Type Field (Customer Invoice)</span>
+          <span class="text-[10px] text-[#008481] block">Accounting ‣ Customers ‣ Invoices ‣ Document Type (e.g. (01) Internal Operation Electronic Invoice)</span>
+        </div>
+      </div>
+      <span class="bg-rose-50 text-[#DA121A] text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-rose-200 shrink-0 whitespace-nowrap">PA · l10n_pa</span>
+    </div>
+    <div class="relative rounded-xl overflow-hidden border border-teal-100 bg-white shadow-inner">
+      <img src="assets/odoo_panama_document_type.png" alt="Highlighted Document Type field in Odoo Panama customer invoice" class="w-full h-auto block" />
     </div>
   </div>
 
@@ -8136,7 +8158,7 @@
         badge: "Key Terms",
         what: "<span class=\"block\">• <strong>CUFE</strong> (<em>Código Único de la Factura</em>): Unique electronic invoice ID returned by HKA.</span><span class=\"block mt-1\">• <strong>ITBMS</strong> (<em>Impuesto de Transferencia de Bienes Muebles y Servicios</em>): Panama's VAT/sales tax.</span><span class=\"block mt-1\">• <strong>CAFE</strong> (<em>Comprobante Auxiliar de Factura Electrónica</em>): Printable visual representation of the e-invoice — <mark class=\"bg-[#FDE68A] text-[#78350F] font-bold px-1 py-0.5 rounded\">only generated in Test or Production</mark>.</span>",
         whyLabel: "Testing tip:",
-        why: "<span class=\"block\">• Demo mode simulates flows internally and does <strong>not</strong> generate a CAFE. Use <strong>Test mode</strong> with HKA credentials to receive a real authorization and CAFE.</span>"
+        why: "<span class=\"block\">• Demo mode simulates flows internally and does <strong>not</strong> generate a CAFE. Use <strong>Test mode</strong> with HKA credentials to <strong>test the connection</strong> (verify it works correctly) and receive a real authorization and CAFE.</span>"
       },
       pa_doc_types: {
         icon: "📄",
@@ -8985,6 +9007,132 @@
         docsUrl: "https://www.odoo.com/documentation/19.0/applications/finance/fiscal_localizations/argentina.html"
       }
     ];
+
+    // ────────────────────────────────────────────────
+    // BRAZIL KNOWLEDGE PAGE IDs (Searchable, NOT Pinned)
+    // Styled like Mexico Common SAT & PAC Errors cards.
+    // ────────────────────────────────────────────────
+    const BRAZIL_KNOWLEDGE_PAGES = [
+      {
+        id: "br-kp-84611",
+        pageId: "84611",
+        badge: "Avalara API",
+        title: "Retrieve Avalara API Credentials",
+        description: "This is the page to help us retrieve Avalara API credentials.",
+        keywords: [
+          "84611", "avalara", "api", "credential", "credentials", "credencial", "credenciais",
+          "knowledge", "knowledge page", "page id", "page", "id", "retrieve", "key", "token", "brazil", "brasil"
+        ]
+      }
+    ];
+    const brKpExpandedIds = new Set(["br-kp-84611"]);
+
+    function getMatchingBrKnowledgePages(rawQuery) {
+      const q = String(rawQuery || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      if (!q) return [];
+      const tokens = q.split(/\s+/).filter(Boolean);
+      return BRAZIL_KNOWLEDGE_PAGES.filter(item => {
+        const pool = [item.pageId, item.badge, item.title, item.description, ...(item.keywords || [])]
+          .join(" ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        return tokens.every(tok => pool.includes(tok));
+      });
+    }
+
+    function toggleBrKpCard(id) {
+      if (brKpExpandedIds.has(id)) brKpExpandedIds.delete(id);
+      else brKpExpandedIds.add(id);
+      renderCards();
+    }
+
+    function copyBrKnowledgePageId(pageId, btnEl) {
+      const done = () => {
+        if (!btnEl) return;
+        const prev = btnEl.textContent;
+        btnEl.textContent = "Copied ✓";
+        setTimeout(() => { btnEl.textContent = prev; }, 1400);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(pageId).then(done).catch(() => done());
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = pageId;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        done();
+      }
+    }
+
+    function renderBrKnowledgePagesInSearch(matches, allowDismiss = false) {
+      const itemsHtml = matches.map(item => {
+        const isExpanded = brKpExpandedIds.has(item.id);
+        return `
+          <div id="br-kp-card-${item.id}" class="rounded-xl bg-[#FFFDF8] border ${isExpanded ? "border-amber-400 shadow-xs" : "border-amber-200 hover:border-amber-400"} overflow-hidden transition-all">
+            <div
+              role="button"
+              tabindex="0"
+              onclick="toggleBrKpCard('${item.id}')"
+              onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleBrKpCard('${item.id}');}"
+              class="px-3.5 py-2.5 flex items-center justify-between gap-2.5 cursor-pointer select-none hover:bg-amber-50/70 transition-colors"
+              title="Click to expand/collapse Knowledge Page details"
+            >
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="font-mono text-xs font-extrabold px-2 py-0.5 rounded bg-amber-100 text-[#78350F] border border-amber-300">ID ${item.pageId}</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-orange-50 text-orange-800 border border-orange-200">${item.badge}</span>
+                </div>
+                <div class="text-xs font-bold text-[#212529] leading-snug">${item.title}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); copyBrKnowledgePageId('${item.pageId}', this);"
+                  class="px-2 py-1 rounded-md text-[10.5px] font-bold bg-white hover:bg-amber-100 text-[#78350F] border border-amber-300 transition-colors cursor-pointer"
+                  title="Copy Knowledge Page ID"
+                >Copy ID</button>
+                <svg class="w-3.5 h-3.5 text-[#78350F] chevron-icon ${isExpanded ? "open" : ""}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/>
+                </svg>
+              </div>
+            </div>
+            <div class="card-drawer ${isExpanded ? "open" : ""}">
+              <div class="card-drawer-inner">
+                <div class="px-3.5 pb-3 pt-2 border-t border-amber-200/70 bg-white space-y-1.5 text-xs">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-amber-800">What this page is for:</div>
+                  <p class="text-[#334155] leading-relaxed">${item.description}</p>
+                  <div class="text-[10.5px] font-mono text-[#6C757D]">Knowledge Page ID: <strong class="text-[#78350F]">${item.pageId}</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div id="brKnowledgePagesBlock" class="relative bg-white border-2 border-amber-300/80 rounded-2xl p-4 sm:p-5 shadow-2xs space-y-3">
+          ${allowDismiss ? `
+            <button
+              type="button"
+              onclick="dismissCardFromView('__br_kp_block__', event)"
+              class="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-white hover:bg-red-50 text-[#6C757D] hover:text-red-600 border border-[#CBD5E1] hover:border-red-300 shadow-xs flex items-center justify-center text-[11px] font-bold transition-all cursor-pointer z-10"
+              title="Remove Knowledge Page IDs block from current search view"
+              aria-label="Remove Knowledge Page IDs block from view"
+            >✕</button>
+          ` : ""}
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-[#78350F] border border-amber-300">📚 Brazil Knowledge Page IDs</span>
+              <span class="text-xs font-semibold text-[#6C757D]">Avalara API credentials reference list</span>
+            </div>
+            <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-green-50 text-green-800 border border-green-200">🇧🇷 Brazil · Searchable</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            ${itemsHtml}
+          </div>
+        </div>
+      `;
+    }
 
     // ────────────────────────────────────────────────
     // MEXICO COMMON SAT & PAC ERRORS (EN / ES)
@@ -10434,7 +10582,7 @@
         } else if (c === 'colombia') {
           sInput.placeholder = "Colombia Knowledge Hub active (Inspect characteristics banner above)...";
         } else if (c === 'brazil') {
-          sInput.placeholder = "Brazil Knowledge Hub active (Open Avalara Ticket Guide above or inspect traits)...";
+          sInput.placeholder = "Search Brazil Knowledge Page IDs (e.g. '84611', 'Avalara API credentials')...";
         } else if (c === 'panama') {
           sInput.placeholder = "Search Panama rules (e.g. 'HKA', 'CUFE', '7 days', 'cédula', 'ITBMS')...";
         } else {
@@ -10551,6 +10699,9 @@
             </button>
             <button type="button" onclick="togglePillarBanner('cnpj_api_id')" class="px-2 py-0.5 rounded-lg bg-[#F8F9FA] hover:bg-green-50 text-slate-700 border border-[#D8DADD] text-[11px] transition-colors cursor-pointer">
               🔢 CNPJ &amp; ID da API
+            </button>
+            <button type="button" onclick="setSearch('knowledge')" class="px-2 py-0.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-[#78350F] border border-amber-300 text-[11px] font-semibold transition-colors cursor-pointer">
+              📚 Knowledge Page IDs
             </button>
           `;
         } else {
@@ -13156,17 +13307,28 @@
         : [];
       const mxErrorsHidden = Boolean(state.query) && state.dismissedIds.has("__mx_errors_block__");
       const matchedMxErrors = mxErrorsHidden ? [] : rawMatchedMxErrors;
-      const totalHiddenCount = hiddenCount + ((mxErrorsHidden && rawMatchedMxErrors.length > 0) ? 1 : 0);
+      const rawMatchedBrKp = (state.country === 'brazil' && state.query)
+        ? getMatchingBrKnowledgePages(state.query)
+        : [];
+      const brKpHidden = Boolean(state.query) && state.dismissedIds.has("__br_kp_block__");
+      const matchedBrKp = brKpHidden ? [] : rawMatchedBrKp;
+      const totalHiddenCount = hiddenCount + ((mxErrorsHidden && rawMatchedMxErrors.length > 0) ? 1 : 0) + ((brKpHidden && rawMatchedBrKp.length > 0) ? 1 : 0);
       const showMxErrBlockX = matchedMxErrors.length > 0 && filtered.length > 0;
+      const showBrKpBlockX = matchedBrKp.length > 0 && filtered.length > 0;
 
       const flowNoun = filtered.length === 1 ? "card" : "cards";
       const errNoun = matchedMxErrors.length === 1 ? "SAT error" : "SAT errors";
+      const brKpNoun = matchedBrKp.length === 1 ? "Knowledge Page ID" : "Knowledge Page IDs";
       if (cardCountEl) {
         let countText = "";
         if (filtered.length > 0 && matchedMxErrors.length > 0) {
           countText = `Showing ${filtered.length} ${flowNoun} · ${matchedMxErrors.length} ${errNoun}`;
         } else if (matchedMxErrors.length > 0) {
           countText = `Showing ${matchedMxErrors.length} ${errNoun}`;
+        } else if (filtered.length > 0 && matchedBrKp.length > 0) {
+          countText = `Showing ${filtered.length} ${flowNoun} · ${matchedBrKp.length} ${brKpNoun}`;
+        } else if (matchedBrKp.length > 0) {
+          countText = `Showing ${matchedBrKp.length} ${brKpNoun}`;
         } else {
           countText = `Showing ${filtered.length} ${flowNoun}`;
         }
@@ -13185,7 +13347,7 @@
 
       updateExpandAllBtn();
 
-      if (filtered.length === 0 && matchedMxErrors.length === 0) {
+      if (filtered.length === 0 && matchedMxErrors.length === 0 && matchedBrKp.length === 0) {
         container.innerHTML = "";
         const eggEl = document.getElementById("emptyStateEasterEgg");
         if (eggEl && typeof getPlayfulNoMatchLine === "function") {
@@ -13198,6 +13360,9 @@
 
       const mxErrorsSearchHtml = matchedMxErrors.length > 0
         ? renderMxErrorsInMainSearch(matchedMxErrors, showMxErrBlockX)
+        : "";
+      const brKpSearchHtml = matchedBrKp.length > 0
+        ? renderBrKnowledgePagesInSearch(matchedBrKp, showBrKpBlockX)
         : "";
 
       const hasMainCartaPorte = filtered.some(i => i.id === 'mx-flow-carta-porte');
@@ -13781,7 +13946,7 @@
         `;
       }).join("");
 
-      container.innerHTML = mxErrorsSearchHtml + flowCardsHtml;
+      container.innerHTML = mxErrorsSearchHtml + brKpSearchHtml + flowCardsHtml;
     }
 
     // ────────────────────────────────────────────────
@@ -14552,6 +14717,8 @@
     let stepHoverTimeout = null;
     let activeRaf = null;
     let currentHoverStep = null;
+    let _activeScreenshotTrigger = null;
+    let _activeScreenshotPopover = null;
 
     function hideAllStepScreenshots(exceptId = null) {
       if (stepHoverTimeout) {
@@ -14562,7 +14729,24 @@
         cancelAnimationFrame(activeRaf);
         activeRaf = null;
       }
-      currentHoverStep = null;
+      if (typeof chileActiveRaf !== "undefined" && chileActiveRaf) {
+        cancelAnimationFrame(chileActiveRaf);
+        chileActiveRaf = null;
+      }
+      if (typeof cafErrorActiveRaf !== "undefined" && cafErrorActiveRaf) {
+        cancelAnimationFrame(cafErrorActiveRaf);
+        cafErrorActiveRaf = null;
+      }
+      if (typeof chileStepHoverTimeout !== "undefined" && chileStepHoverTimeout) {
+        clearTimeout(chileStepHoverTimeout);
+        chileStepHoverTimeout = null;
+      }
+      if (!exceptId) {
+        currentHoverStep = null;
+        if (typeof currentChileHoverStep !== "undefined") currentChileHoverStep = null;
+        _activeScreenshotTrigger = null;
+        _activeScreenshotPopover = null;
+      }
       const hidePopover = (popover) => {
         if (popover && (!exceptId || popover.id !== exceptId)) {
           popover.style.display = "none";
@@ -14570,6 +14754,8 @@
           popover.classList.add("opacity-0", "scale-95", "hidden");
         }
       };
+      // Universal safety sweep: guarantees no hover screenshot popover is ever forgotten
+      document.querySelectorAll("div[id$=\"Popover\"]").forEach(hidePopover);
 
       [1, 2, 4, 5].forEach(num => hidePopover(document.getElementById(`step${num}ScreenshotPopover`)));
       hidePopover(document.getElementById("mexicoReconciledPaidScreenshotPopover"));
@@ -14610,6 +14796,7 @@
       hidePopover(document.getElementById("panamaBranchDvPopover"));
       hidePopover(document.getElementById("panamaFiscalBillingPointPopover"));
       hidePopover(document.getElementById("panamaDemoInvoicePopover"));
+      hidePopover(document.getElementById("panamaDocumentTypePopover"));
       hidePopover(document.getElementById("chileDte52Step3Popover"));
       hidePopover(document.getElementById("chileDte52Step4Popover"));
       hidePopover(document.getElementById("chileDte52DocPopover"));
@@ -14689,6 +14876,8 @@
       // Force layout reflow so opacity transition triggers cleanly
       void popover.offsetHeight;
 
+      _activeScreenshotTrigger = targetEl;
+      _activeScreenshotPopover = popover;
       activeRaf = requestAnimationFrame(() => {
         popover.classList.remove("opacity-0", "scale-95");
         popover.classList.add("opacity-100", "scale-100");
@@ -14766,6 +14955,8 @@
       popover.classList.remove("hidden");
       void popover.offsetHeight;
 
+      _activeScreenshotTrigger = targetEl;
+      _activeScreenshotPopover = popover;
       activeRaf = requestAnimationFrame(() => {
         popover.classList.remove("opacity-0", "scale-95");
         popover.classList.add("opacity-100", "scale-100");
@@ -14843,6 +15034,8 @@
       popover.style.left = `${Math.round(left)}px`;
       popover.style.top = `${Math.round(top)}px`;
 
+      _activeScreenshotTrigger = targetEl;
+      _activeScreenshotPopover = popover;
       void popover.offsetHeight;
       popover.classList.remove("hidden", "opacity-0", "scale-95");
       popover.classList.add("opacity-100", "scale-100");
@@ -15525,7 +15718,15 @@
         cancelAnimationFrame(chileActiveRaf);
         chileActiveRaf = null;
       }
+      if (typeof cafErrorActiveRaf !== "undefined" && cafErrorActiveRaf) {
+        cancelAnimationFrame(cafErrorActiveRaf);
+        cafErrorActiveRaf = null;
+      }
       currentChileHoverStep = null;
+      if (_activeScreenshotPopover && _activeScreenshotPopover.id && _activeScreenshotPopover.id.startsWith("chile")) {
+        _activeScreenshotTrigger = null;
+        _activeScreenshotPopover = null;
+      }
       [1, 2, 3, 4, 5].forEach(num => {
         const popover = document.getElementById(`chileStep${num}ScreenshotPopover`);
         if (popover) {
@@ -15652,6 +15853,8 @@
       popover.classList.remove("hidden");
       void popover.offsetHeight;
 
+      _activeScreenshotTrigger = targetEl;
+      _activeScreenshotPopover = popover;
       chileActiveRaf = requestAnimationFrame(() => {
         popover.classList.remove("opacity-0", "scale-95");
         popover.classList.add("opacity-100", "scale-100");
@@ -15741,6 +15944,8 @@
       popover.classList.remove("hidden");
       void popover.offsetHeight;
 
+      _activeScreenshotTrigger = targetEl;
+      _activeScreenshotPopover = popover;
       cafErrorActiveRaf = requestAnimationFrame(() => {
         popover.classList.remove("opacity-0", "scale-95");
         popover.classList.add("opacity-100", "scale-100");
@@ -18880,6 +19085,22 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
         });
       });
 
+      // 2b. Brazil Knowledge Page IDs (Avalara API Credentials reference list)
+      (typeof BRAZIL_KNOWLEDGE_PAGES !== "undefined" ? BRAZIL_KNOWLEDGE_PAGES : []).forEach(kp => {
+        const rawPool = ["brazil brasil avalara api credentials knowledge page id", kp.pageId, kp.badge, kp.title, kp.description, ...(kp.keywords || [])].join(" ");
+        catalog.push({
+          kind: "error",
+          country: "brazil",
+          badgeLabel: "📚 Knowledge Page ID",
+          badgeCls: "bg-amber-50 text-[#78350F] border-amber-300",
+          title: `ID ${kp.pageId} — ${kp.title}`,
+          snippet: kp.description,
+          titleNorm: normalizeDashSearchText(`${kp.pageId} ${kp.title} knowledge page id`),
+          searchNorm: normalizeDashSearchText(rawPool),
+          action: { type: "br_kp", country: "brazil", id: kp.id, pageId: kp.pageId }
+        });
+      });
+
       // 3. Unique Characteristics across all 6 active hubs (with full inline expandable HTML)
       const pillarSets = [
         { country: "mexico", data: typeof PILLARS_DATA !== "undefined" ? PILLARS_DATA : {} },
@@ -19656,6 +19877,13 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
         mxErrorState.expandedIds.add(act.id);
         renderMxCommonErrors();
         flashScrollTarget(document.getElementById(`mx-err-card-panel-${act.id}`) || document.getElementById("mxErrorsPanelContainer"));
+        return;
+      }
+
+      if (act.type === "br_kp") {
+        brKpExpandedIds.add(act.id);
+        setSearch(act.pageId);
+        flashScrollTarget(document.getElementById(`br-kp-card-${act.id}`) || document.getElementById("brKnowledgePagesBlock"));
         return;
       }
 
@@ -20784,7 +21012,7 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
           popover.classList.remove("opacity-100", "scale-100");
           popover.classList.add("opacity-0", "scale-95", "hidden");
         }
-        if (currentHoverStep === "panamaBranchDv") currentHoverStep = null;
+        if (currentHoverStep === "panamaBranchDv") { currentHoverStep = null; _activeScreenshotTrigger = null; _activeScreenshotPopover = null; }
       }, 70);
     }
 
@@ -20808,7 +21036,7 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
           popover.classList.remove("opacity-100", "scale-100");
           popover.classList.add("opacity-0", "scale-95", "hidden");
         }
-        if (currentHoverStep === "panamaFiscalBillingPoint") currentHoverStep = null;
+        if (currentHoverStep === "panamaFiscalBillingPoint") { currentHoverStep = null; _activeScreenshotTrigger = null; _activeScreenshotPopover = null; }
       }, 70);
     }
 
@@ -20832,7 +21060,31 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
           popover.classList.remove("opacity-100", "scale-100");
           popover.classList.add("opacity-0", "scale-95", "hidden");
         }
-        if (currentHoverStep === "panamaDemoInvoice") currentHoverStep = null;
+        if (currentHoverStep === "panamaDemoInvoice") { currentHoverStep = null; _activeScreenshotTrigger = null; _activeScreenshotPopover = null; }
+      }, 70);
+    }
+
+    function showPanamaDocumentTypeScreenshot(targetEl) {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf = null; }
+      hideAllChileStepScreenshots();
+      hideAllStepScreenshots("panamaDocumentTypePopover");
+      const popover = document.getElementById("panamaDocumentTypePopover");
+      if (!popover || !targetEl) return;
+      currentHoverStep = "panamaDocumentType";
+      positionMxPosPopover(popover, targetEl);
+    }
+
+    function hidePanamaDocumentTypeScreenshot() {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      stepHoverTimeout = setTimeout(() => {
+        const popover = document.getElementById("panamaDocumentTypePopover");
+        if (popover) {
+          popover.style.display = "none";
+          popover.classList.remove("opacity-100", "scale-100");
+          popover.classList.add("opacity-0", "scale-95", "hidden");
+        }
+        if (currentHoverStep === "panamaDocumentType") { currentHoverStep = null; _activeScreenshotTrigger = null; _activeScreenshotPopover = null; }
       }, 70);
     }
 
@@ -20968,6 +21220,7 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       ["Panama — Branch Code (PA) & DV Fields", "Panamá — Campos Código de Sucursal (PA) y DV"],
       ["Panama — Fiscal Billing Point (Sales Journal)", "Panamá — Punto de Facturación Fiscal (Diario de Ventas)"],
       ["Panama — Example DEMO Invoice (No CAFE Generated)", "Panamá — Ejemplo de Factura DEMO (Sin CAFE Generado)"],
+      ["Panama — Document Type Field (Customer Invoice)", "Panamá — Campo Tipo de Documento (Factura de Cliente)"],
       ["Only from v20.1+", "Solo desde v20.1+"],
       ["💡 Simple Definition", "💡 Definición Simple"],
       ["Generated from matching cards, configs & unique characteristics below.", "Generado a partir de las tarjetas, configuraciones y características únicas coincidentes."],
@@ -20982,6 +21235,10 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       ["7-Day Cancellation", "Cancelación (7 Días)"],
       ["Basic Configuration: Electronic Invoicing", "Configuración Básica: Facturación Electrónica"],
       ["Avalara Ticket Creation", "Creación de Ticket Avalara"],
+      ["📚 Brazil Knowledge Page IDs", "📚 IDs de Páginas de Knowledge (Brasil)"],
+      ["Avalara API credentials reference list", "Lista de referencia de credenciales API de Avalara"],
+      ["Retrieve Avalara API Credentials", "Recuperar Credenciales API de Avalara"],
+      ["This is the page to help us retrieve Avalara API credentials.", "Esta es la página que nos ayuda a recuperar las credenciales API de Avalara."],
       ["Hi! I'm Capi, your LATAM Hub Guide 👋", "¡Hola! Soy Capi, tu Guía del Hub LATAM 👋"],
       ["💬 Capi says · Ask a question in the search bar above!", "💬 Capi dice · ¡Haz una pregunta en la barra de búsqueda!"],
       ["Odoo LATAM Knowledge Hub", "Hub de Conocimiento Odoo LATAM"],
@@ -21110,6 +21367,65 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
     document.addEventListener("DOMContentLoaded", () => {
       setTimeout(initHubLangObserver, 80);
     });
+
+    // ────────────────────────────────────────────────
+    // GLOBAL HOVER SCREENSHOT AUTO-DISMISS WATCHDOG
+    // Guarantees hover screenshot popovers never stay stuck on screen.
+    // ────────────────────────────────────────────────
+    (function initHoverScreenshotWatchdog() {
+      function hasAnyVisibleScreenshotPopover() {
+        if (_activeScreenshotPopover && !_activeScreenshotPopover.classList.contains("hidden") && _activeScreenshotPopover.style.display !== "none") {
+          return true;
+        }
+        const all = document.querySelectorAll("div[id$=\"Popover\"]");
+        for (let i = 0; i < all.length; i++) {
+          const el = all[i];
+          if (!el.classList.contains("hidden") && el.style.display !== "none" && !el.classList.contains("opacity-0")) {
+            return true;
+          }
+        }
+        return false;
+      }
+
+      function forceHideAllScreenshots() {
+        if (typeof hideAllStepScreenshots === "function") hideAllStepScreenshots();
+        if (typeof hideAllChileStepScreenshots === "function") hideAllChileStepScreenshots();
+      }
+
+      document.addEventListener("mousemove", (e) => {
+        if (!hasAnyVisibleScreenshotPopover()) return;
+        const trig = _activeScreenshotTrigger;
+        if (!trig || !trig.isConnected) {
+          forceHideAllScreenshots();
+          return;
+        }
+        if (trig.contains(e.target)) return;
+        const r = trig.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) {
+          forceHideAllScreenshots();
+          return;
+        }
+        const pad = 6;
+        const inside = (
+          e.clientX >= r.left - pad &&
+          e.clientX <= r.right + pad &&
+          e.clientY >= r.top - pad &&
+          e.clientY <= r.bottom + pad
+        );
+        if (!inside) {
+          forceHideAllScreenshots();
+        }
+      }, { passive: true });
+
+      document.addEventListener("mouseleave", forceHideAllScreenshots);
+      document.addEventListener("pointerdown", forceHideAllScreenshots, { passive: true });
+      window.addEventListener("scroll", forceHideAllScreenshots, { capture: true, passive: true });
+      window.addEventListener("resize", forceHideAllScreenshots, { passive: true });
+      window.addEventListener("blur", forceHideAllScreenshots);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") forceHideAllScreenshots();
+      });
+    })();
   </script>
 </body>
 </html>
