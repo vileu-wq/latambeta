@@ -272,12 +272,6 @@
       transition: max-width 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
     }
     #navCountriesTrack > button { white-space: nowrap; flex-shrink: 0; }
-    @keyframes cafeSteam {
-      0%, 100% { transform: translateY(0px); opacity: 0.75; }
-      50% { transform: translateY(-2px); opacity: 0.25; }
-    }
-    .cafe-steam-1 { animation: cafeSteam 1.8s ease-in-out infinite; }
-    .cafe-steam-2 { animation: cafeSteam 1.8s ease-in-out 0.6s infinite; }
   </style>
 </head>
 <body class="bg-[#F8F9FA] text-[#212529] antialiased min-h-screen flex flex-col selection:bg-[#714B67] selection:text-white">
@@ -3453,11 +3447,11 @@
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1.5">
                               <div class="p-2 rounded-md bg-slate-50 border border-slate-200 text-[11px]">
                                 <span class="font-bold text-[#334155]"><mark class="bg-[#008481]/15 text-[#004D4B] border-b-2 border-[#008481] font-bold px-1 py-0.5 rounded cursor-help transition-colors hover:bg-[#008481]/25" onmouseenter="showPanamaDemoInvoiceScreenshot(this)" onmouseleave="hidePanamaDemoInvoiceScreenshot()">Demo</mark> Mode</span>
-                                <span class="block text-[#6C757D] mt-0.5">Internal flow simulation &amp; tests only. Nothing is sent externally. <strong>No CAFE generated.</strong> <span class="inline-block align-middle mx-1" title="Decaf mode — no CAFE brewed here!"><svg class="w-8 h-8 inline-block -mt-0.5" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-label="Empty decaf cup - no CAFE"><g transform="rotate(-8 16.5 22)"><path d="M26 16h2.6a3.6 3.6 0 010 7.2H26" fill="none" stroke="#94A3B8" stroke-width="2.4" stroke-linecap="round"/><path d="M7 13.8h19v9.2a8.2 8.2 0 01-8.2 8.2h-2.6A8.2 8.2 0 017 23v-9.2z" fill="#F1F5F9" stroke="#64748B" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="16.5" cy="14.2" rx="9.2" ry="2.8" fill="#E2E8F0" stroke="#64748B" stroke-width="1.6"/><path d="M11.3 21.8q1.5-1.3 3 0" fill="none" stroke="#475569" stroke-width="1.7" stroke-linecap="round"/><path d="M18.7 21.8q1.5-1.3 3 0" fill="none" stroke="#475569" stroke-width="1.7" stroke-linecap="round"/><path d="M14.6 25.4q1.9-1.5 3.8 0" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round"/><path d="M23.8 20.6c0 0 1.8 2.4 1.8 3.6a1.8 1.8 0 01-3.6 0c0-1.2 1.8-3.6 1.8-3.6z" fill="#93C5FD" opacity="0.95"/></g></svg></span></span>
+                                <span class="block text-[#6C757D] mt-0.5">Internal flow simulation &amp; tests only. Nothing is sent externally. <strong>No CUFE generated.</strong></span>
                               </div>
                               <div class="p-2 rounded-md bg-blue-50/70 border border-blue-200 text-[11px]">
                                 <span class="font-bold text-[#072357]"><mark class="bg-[#008481]/15 text-[#004D4B] border-b-2 border-[#008481] font-bold px-1 py-0.5 rounded cursor-help transition-colors hover:bg-[#008481]/25" onmouseenter="showPanamaTestModeScreenshot(this)" onmouseleave="hidePanamaTestModeScreenshot()">Test Mode</mark> (Real HKA Connection)</span>
-                                <span class="block text-[#334155] mt-0.5">Uses credentials from HKA. HKA authorizes/rejects in real time. <strong>You can test the connection</strong> to see if it is working correctly. <strong>CAFE is only generated in Test or Production.</strong> <span class="inline-block align-middle mx-1" title="Freshly brewed by HKA — your CAFE is served!"><svg class="w-8 h-8 inline-block -mt-0.5" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg" aria-label="Cute steaming CAFE cup"><path class="cafe-steam-1" d="M13 10c0-2.2 2.4-2.2 2.4-4.4" fill="none" stroke="#C99268" stroke-width="1.9" stroke-linecap="round"/><path class="cafe-steam-2" d="M19.5 9.2c0-2.2 2.4-2.2 2.4-4.4" fill="none" stroke="#C99268" stroke-width="1.9" stroke-linecap="round"/><path d="M26 16h2.6a3.6 3.6 0 010 7.2H26" fill="none" stroke="#7A4B2A" stroke-width="2.4" stroke-linecap="round"/><path d="M7 13.8h19v9.2a8.2 8.2 0 01-8.2 8.2h-2.6A8.2 8.2 0 017 23v-9.2z" fill="#FFF8EE" stroke="#7A4B2A" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="16.5" cy="14.2" rx="9.2" ry="2.8" fill="#A96B3D" stroke="#7A4B2A" stroke-width="1.6"/><ellipse cx="16.5" cy="13.8" rx="5.8" ry="1.2" fill="#E0B084" opacity="0.8"/><circle cx="12.8" cy="21.8" r="1.5" fill="#4A2C1D"/><circle cx="20.2" cy="21.8" r="1.5" fill="#4A2C1D"/><circle cx="12.3" cy="21.3" r="0.55" fill="#FFFFFF"/><circle cx="19.7" cy="21.3" r="0.55" fill="#FFFFFF"/><ellipse cx="10.2" cy="23.8" rx="1.8" ry="1" fill="#F9A8D4" opacity="0.85"/><ellipse cx="22.8" cy="23.8" rx="1.8" ry="1" fill="#F9A8D4" opacity="0.85"/><path d="M14.6 24q1.9 1.8 3.8 0" fill="none" stroke="#4A2C1D" stroke-width="1.6" stroke-linecap="round"/></svg></span></span>
+                                <span class="block text-[#334155] mt-0.5">Uses credentials from HKA. HKA authorizes/rejects in real time. <strong>You can test the connection</strong> to see if it is working correctly. <strong>CUFE is only generated in Test or Production.</strong></span>
                               </div>
                             </div>
                           </div>
@@ -5249,14 +5243,14 @@
       <div class="flex items-center gap-2">
         <span class="text-base">📸</span>
         <div>
-          <span class="font-bold text-xs text-[#004D4B] block leading-tight">Panama — Example DEMO Invoice (No CAFE Generated)</span>
-          <span class="text-[10px] text-[#008481] block">Internal flow simulation · PA Status: Authorized · Standard PDF preview (no CAFE)</span>
+          <span class="font-bold text-xs text-[#004D4B] block leading-tight">Panama — Example DEMO Invoice (No CUFE Generated)</span>
+          <span class="text-[10px] text-[#008481] block">Internal flow simulation · PA Status: Authorized · Standard PDF preview (no CUFE)</span>
         </div>
       </div>
       <span class="bg-rose-50 text-[#DA121A] text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-rose-200 shrink-0 whitespace-nowrap">PA · DEMO</span>
     </div>
     <div class="relative rounded-xl overflow-hidden border border-teal-100 bg-white shadow-inner">
-      <img src="assets/odoo_panama_demo_invoice.jpg" alt="Example Panama DEMO invoice in Odoo without CAFE" class="w-full h-auto block" />
+      <img src="assets/odoo_panama_demo_invoice.jpg" alt="Example Panama DEMO invoice in Odoo without CUFE" class="w-full h-auto block" />
     </div>
   </div>
 
@@ -5308,6 +5302,28 @@
         <span class="text-[9.5px] font-bold uppercase tracking-wider text-[#008481] block px-1">Generated CAFE PDF (Combined)</span>
         <img src="assets/odoo_panama_test_cafe_pdf.png" alt="Stitched Panama CAFE PDF generated in test environment with QR and CUFE" class="max-h-[380px] w-auto h-auto mx-auto block rounded-lg object-contain" />
       </div>
+    </div>
+  </div>
+
+  <!-- 📸 Panama Retrieve DV from HKA Arrow Hover Popover (Hover-Only, Zero-Clipping) 📸 -->
+  <div
+    id="panamaDvArrowPopover"
+    data-popover-width="520"
+    class="fixed z-[95] pointer-events-none transition-all duration-200 opacity-0 scale-95 shadow-2xl rounded-2xl border-2 border-[#008481] bg-white p-3 hidden max-w-[540px]"
+    style="filter: drop-shadow(0 20px 25px rgba(0, 132, 129, 0.25));"
+  >
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-teal-100">
+      <div class="flex items-center gap-2">
+        <span class="text-base">📸</span>
+        <div>
+          <span class="font-bold text-xs text-[#004D4B] block leading-tight">Panama — Retrieve DV from HKA (Refresh Arrow ↻)</span>
+          <span class="text-[10px] text-[#008481] block">Contacts ‣ DV row ‣ Click the circular arrow (↻) on the right to fetch DV from HKA</span>
+        </div>
+      </div>
+      <span class="bg-rose-50 text-[#DA121A] text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-rose-200 shrink-0 whitespace-nowrap">PA · HKA</span>
+    </div>
+    <div class="relative rounded-xl overflow-hidden border border-teal-100 bg-white shadow-inner">
+      <img src="assets/odoo_panama_dv_refresh_arrow.png" alt="Highlighted refresh arrow next to DV field to retrieve DV from HKA" class="max-h-[420px] w-auto h-auto mx-auto block" />
     </div>
   </div>
 
@@ -8140,7 +8156,7 @@
         icon: "🪪",
         title: "RUC, DV & Cédula",
         badge: "Taxpayer IDs",
-        what: "<span class=\"block\"><strong>RUC</strong> and <mark class=\"bg-[#008481]/15 text-[#004D4B] border-b-2 border-[#008481] font-bold px-1 py-0.5 rounded cursor-help transition-colors hover:bg-[#008481]/25\" onmouseenter=\"showPanamaBranchDvScreenshot(this)\" onmouseleave=\"hidePanamaBranchDvScreenshot()\">DV</mark> (<em>Dígito Verificador</em>) uniquely identify the taxpayer before the <strong>DGI</strong>.</span><span class=\"block mt-1.5\">• Clients can connect directly with <strong>HKA</strong> to look up the code.</span>",
+        what: "<span class=\"block\"><strong>RUC</strong> and <mark class=\"bg-[#008481]/15 text-[#004D4B] border-b-2 border-[#008481] font-bold px-1 py-0.5 rounded cursor-help transition-colors hover:bg-[#008481]/25\" onmouseenter=\"showPanamaBranchDvScreenshot(this)\" onmouseleave=\"hidePanamaBranchDvScreenshot()\">DV</mark> (<em>Dígito Verificador</em>) uniquely identify the taxpayer before the <strong>DGI</strong>.</span><span class=\"block mt-1.5\">• Click the <mark class=\"bg-[#008481]/15 text-[#004D4B] border-b-2 border-[#008481] font-bold px-1 py-0.5 rounded cursor-help transition-colors hover:bg-[#008481]/25\" onmouseenter=\"showPanamaDvArrowScreenshot(this)\" onmouseleave=\"hidePanamaDvArrowScreenshot()\">refresh arrow (↻)</mark> next to <strong>DV</strong> on the contact to <mark class=\"bg-[#008481]/15 text-[#004D4B] border-b-2 border-[#008481] font-bold px-1 py-0.5 rounded cursor-help transition-colors hover:bg-[#008481]/25\" onmouseenter=\"showPanamaDvArrowScreenshot(this)\" onmouseleave=\"hidePanamaDvArrowScreenshot()\">retrieve the DV from HKA</mark>.</span>",
         whyLabel: "Persona Natural Contribuyente:",
         why: "<span class=\"block\">• Someone legally obligated to pay taxes or meet tax duties because of their income, assets, or economic activities.</span><span class=\"block mt-1.5\">• In Odoo, you must add their <strong>cédula</strong> using the <strong><code>+</code></strong> button on the contact.</span>"
       },
@@ -8148,9 +8164,9 @@
         icon: "🔑",
         title: "CUFE, ITBMS & CAFE",
         badge: "Key Terms",
-        what: "<span class=\"block\">• <strong>CUFE</strong> (<em>Código Único de la Factura</em>): Unique electronic invoice ID returned by HKA.</span><span class=\"block mt-1\">• <strong>ITBMS</strong> (<em>Impuesto de Transferencia de Bienes Muebles y Servicios</em>): Panama's VAT/sales tax.</span><span class=\"block mt-1\">• <strong>CAFE</strong> (<em>Comprobante Auxiliar de Factura Electrónica</em>): Printable visual representation of the e-invoice — <mark class=\"bg-[#FDE68A] text-[#78350F] font-bold px-1 py-0.5 rounded\">only generated in Test or Production</mark>.</span>",
+        what: "<span class=\"block\">• <strong>CUFE</strong> (<em>Código Único de la Factura</em>): Unique electronic invoice ID returned by HKA — <mark class=\"bg-[#FDE68A] text-[#78350F] font-bold px-1 py-0.5 rounded\">only generated in Test or Production</mark>.</span><span class=\"block mt-1\">• <strong>ITBMS</strong> (<em>Impuesto de Transferencia de Bienes Muebles y Servicios</em>): Panama's VAT/sales tax.</span><span class=\"block mt-1\">• <strong>CAFE</strong> (<em>Comprobante Auxiliar de Factura Electrónica</em>): Printable visual representation of the e-invoice.</span>",
         whyLabel: "Testing tip:",
-        why: "<span class=\"block\">• Demo mode simulates flows internally and does <strong>not</strong> generate a CAFE. Use <strong>Test mode</strong> with HKA credentials to <strong>test the connection</strong> (verify it works correctly) and receive a real authorization and CAFE.</span>"
+        why: "<span class=\"block\">• Demo mode simulates flows internally and does <strong>not</strong> generate a CUFE. Use <strong>Test mode</strong> with HKA credentials to <strong>test the connection</strong> (verify it works correctly) and receive a real authorization and CUFE.</span>"
       },
       pa_doc_types: {
         icon: "📄",
@@ -8164,7 +8180,7 @@
         icon: "🔄",
         title: "E-Invoicing Flow (via HKA)",
         badge: "JSON → XML",
-        what: "<span class=\"block\"><strong>1.</strong> Odoo creates the invoice + <strong>JSON</strong> and sends it to <strong>HKA</strong>.</span><span class=\"block mt-0.5\"><strong>2.</strong> HKA validates, authorizes its use, and sends it to <strong>DGI</strong>.</span><span class=\"block mt-0.5\"><strong>3.</strong> <strong>DGI</strong> receives the document.</span><span class=\"block mt-0.5\"><strong>4.</strong> HKA returns the <strong>CAFE</strong> and <strong>signed XML</strong>.</span><span class=\"block mt-0.5\"><strong>5.</strong> Odoo displays <strong>Authorized / Rejected</strong>, and you send the invoice to your client.</span>",
+        what: "<span class=\"block\"><strong>1.</strong> Odoo creates the invoice + <strong>JSON</strong> and sends it to <strong>HKA</strong>.</span><span class=\"block mt-0.5\"><strong>2.</strong> HKA validates, authorizes its use, and sends it to <strong>DGI</strong>.</span><span class=\"block mt-0.5\"><strong>3.</strong> <strong>DGI</strong> receives the document.</span><span class=\"block mt-0.5\"><strong>4.</strong> HKA returns the <strong>CUFE</strong> and <strong>signed XML</strong>.</span><span class=\"block mt-0.5\"><strong>5.</strong> Odoo displays <strong>Authorized / Rejected</strong>, and you send the invoice to your client.</span>",
         whyLabel: "Debugging tip:",
         why: "<span class=\"block\">• With <strong>Developer Mode ON</strong>, the invoice displays extra information about whether it was authorized or rejected and <strong>why</strong>.</span>"
       },
@@ -14838,6 +14854,7 @@
       hidePopover(document.getElementById("panamaDemoInvoicePopover"));
       hidePopover(document.getElementById("panamaDocumentTypePopover"));
       hidePopover(document.getElementById("panamaTestModePopover"));
+      hidePopover(document.getElementById("panamaDvArrowPopover"));
       hidePopover(document.getElementById("chileDte52Step3Popover"));
       hidePopover(document.getElementById("chileDte52Step4Popover"));
       hidePopover(document.getElementById("chileDte52DocPopover"));
@@ -21096,6 +21113,30 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       }, 70);
     }
 
+    function showPanamaDvArrowScreenshot(targetEl) {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf = null; }
+      hideAllChileStepScreenshots();
+      hideAllStepScreenshots("panamaDvArrowPopover");
+      const popover = document.getElementById("panamaDvArrowPopover");
+      if (!popover || !targetEl) return;
+      currentHoverStep = "panamaDvArrow";
+      positionMxPosPopover(popover, targetEl);
+    }
+
+    function hidePanamaDvArrowScreenshot() {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      stepHoverTimeout = setTimeout(() => {
+        const popover = document.getElementById("panamaDvArrowPopover");
+        if (popover) {
+          popover.style.display = "none";
+          popover.classList.remove("opacity-100", "scale-100");
+          popover.classList.add("opacity-0", "scale-95", "hidden");
+        }
+        if (currentHoverStep === "panamaDvArrow") { currentHoverStep = null; _activeScreenshotTrigger = null; _activeScreenshotPopover = null; }
+      }, 70);
+    }
+
     // ────────────────────────────────────────────────
     // GLOBAL HUB EN / ES LANGUAGE TOGGLE
     // ────────────────────────────────────────────────
@@ -21226,11 +21267,12 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       ["Ecuador — Mandatory Accounting Settings Fields", "Ecuador — Campos Obligatorios de Contabilidad"],
       ["Panama — Branch Code (PA) & DV Fields", "Panamá — Campos Código de Sucursal (PA) y DV"],
       ["Panama — Fiscal Billing Point (Sales Journal)", "Panamá — Punto de Facturación Fiscal (Diario de Ventas)"],
-      ["Panama — Example DEMO Invoice (No CAFE Generated)", "Panamá — Ejemplo de Factura DEMO (Sin CAFE Generado)"],
+      ["Panama — Example DEMO Invoice (No CUFE Generated)", "Panamá — Ejemplo de Factura DEMO (Sin CUFE Generado)"],
       ["Panama — Document Type Field (Customer Invoice)", "Panamá — Campo Tipo de Documento (Factura de Cliente)"],
       ["Panama — Test Mode Chatter Message & Stitched CAFE PDF", "Panamá — Mensaje de Chatter en Modo Prueba y PDF CAFE Completo"],
       ["Chatter Message & XML", "Mensaje de Chatter y XML"],
       ["Generated CAFE PDF (Combined)", "PDF CAFE Generado (Completo)"],
+      ["Panama — Retrieve DV from HKA (Refresh Arrow ↻)", "Panamá — Obtener DV desde HKA (Flecha de Actualización ↻)"],
       ["Only from v20.1+", "Solo desde v20.1+"],
       ["Countries", "Países"],
       ["All", "Todos"],
