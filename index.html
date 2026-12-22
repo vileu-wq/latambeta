@@ -1520,7 +1520,7 @@
           >
             <div class="flex items-center justify-between">
               <span class="text-[8.5px] font-bold uppercase tracking-wider bg-rose-50 text-[#DA121A] px-2 py-0.5 rounded-full border border-rose-200">
-                DGI · HKA · v20.1+
+                DGI · HKA
               </span>
               <button
                 id="dashboardChevron-panama"
@@ -1550,7 +1550,8 @@
                 <h2 class="text-lg sm:text-xl font-bold text-[#212529] group-hover:text-[#072357] transition-colors leading-tight">
                   Panama
                 </h2>
-                <span class="text-[11px] text-[#6C757D] font-medium block mt-0.5">l10n_pa · SFEP (v20.1+)</span>
+                <span class="text-[11px] text-[#6C757D] font-medium block mt-0.5">l10n_pa · SFEP</span>
+                <span class="inline-flex items-center justify-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-[#FDE68A] text-[#78350F] border border-[#D98324] text-[9px] font-extrabold uppercase tracking-wide shadow-2xs max-w-full" title="Panama localization is only available starting from Odoo 20.1"><span>⚠</span><span class="truncate">Only from v20.1+</span></span>
               </div>
             </div>
 
@@ -3360,7 +3361,7 @@
             </div>
 
             <!-- Panama Configuration Content (Matches Chile, Ecuador, Argentina & Uruguay Hub Style) -->
-            <div id="configContentPanama" class="max-w-3xl mx-auto pt-3 hidden space-y-3">
+            <div id="configContentPanama" class="max-w-3xl mx-auto pt-3 hidden space-y-3" onmouseleave="hidePanamaBranchDvScreenshot(); hidePanamaFiscalBillingPointScreenshot(); hidePanamaDemoInvoiceScreenshot()">
               <div id="panamaConfigCard" class="border-2 border-[#072357]/30 rounded-xl bg-[#F4F6FA] overflow-hidden flex flex-col transition-all shadow-2xs">
                 <div
                   id="panamaConfigHeader"
@@ -3411,14 +3412,14 @@
                           <span class="flex items-center justify-center w-5 h-5 rounded-full bg-[#072357] text-white text-[10px] font-bold shrink-0 mt-0.5">1</span>
                           <div class="text-xs text-[#343A40] leading-snug">
                             <span class="font-semibold text-[#212529]">Company Setup</span>
-                            <span class="block text-[11px] text-[#6C757D] mt-0.5">Fill in <strong>RUC</strong>, <strong>full address</strong>, and <strong>Branch code</strong> (always uses <code class="font-mono text-[10.5px] bg-slate-100 text-[#072357] px-1 py-0.5 rounded font-bold">0</code>s).</span>
+                            <span class="block text-[11px] text-[#6C757D] mt-0.5">Fill in <strong>RUC</strong>, <strong>full address</strong>, and <mark class="bg-[#008481]/15 text-[#004D4B] border-b-2 border-[#008481] font-bold px-1 py-0.5 rounded cursor-help transition-colors hover:bg-[#008481]/25" onmouseenter="showPanamaBranchDvScreenshot(this)" onmouseleave="hidePanamaBranchDvScreenshot()">Branch code</mark> (always uses <code class="font-mono text-[10.5px] bg-slate-100 text-[#072357] px-1 py-0.5 rounded font-bold">0</code>s).</span>
                           </div>
                         </li>
                         <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
                           <span class="flex items-center justify-center w-5 h-5 rounded-full bg-[#072357] text-white text-[10px] font-bold shrink-0 mt-0.5">2</span>
                           <div class="text-xs text-[#343A40] leading-snug">
                             <span class="font-semibold text-[#212529]">Contact Setup (RUC, DV, Cédula &amp; Payment Method)</span>
-                            <span class="block text-[11px] text-[#6C757D] mt-0.5">Add <strong>RUC &amp; DV</strong> (clients can connect directly with HKA to obtain the code). For a <em>Persona Natural Contribuyente</em> (legally obligated to pay taxes due to income, assets, or economic activities), add their <strong>cédula</strong> using the <strong><code class="font-mono bg-slate-100 px-1 rounded">+</code> button</strong>. Set the mandatory <strong>Payment Method</strong> in the contact's <em>Sales &amp; Purchase</em> tab.</span>
+                            <span class="block text-[11px] text-[#6C757D] mt-0.5">Add <strong>RUC</strong> &amp; <mark class="bg-[#008481]/15 text-[#004D4B] border-b-2 border-[#008481] font-bold px-1 py-0.5 rounded cursor-help transition-colors hover:bg-[#008481]/25" onmouseenter="showPanamaBranchDvScreenshot(this)" onmouseleave="hidePanamaBranchDvScreenshot()">DV</mark> (clients can connect directly with HKA to obtain the code). For a <em>Persona Natural Contribuyente</em> (legally obligated to pay taxes due to income, assets, or economic activities), add their <strong>cédula</strong> using the <strong><code class="font-mono bg-slate-100 px-1 rounded">+</code> button</strong>. Set the mandatory <strong>Payment Method</strong> in the contact's <em>Sales &amp; Purchase</em> tab.</span>
                           </div>
                         </li>
                         <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
@@ -3427,12 +3428,12 @@
                             <span class="font-semibold text-[#212529]">Choose Environment: Demo vs Test</span>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1.5">
                               <div class="p-2 rounded-md bg-slate-50 border border-slate-200 text-[11px]">
-                                <span class="font-bold text-[#334155]">Demo Mode</span>
-                                <span class="block text-[#6C757D] mt-0.5">Internal flow simulation &amp; tests only. Nothing is sent externally. <strong>No CUFE generated.</strong></span>
+                                <span class="font-bold text-[#334155]"><mark class="bg-[#008481]/15 text-[#004D4B] border-b-2 border-[#008481] font-bold px-1 py-0.5 rounded cursor-help transition-colors hover:bg-[#008481]/25" onmouseenter="showPanamaDemoInvoiceScreenshot(this)" onmouseleave="hidePanamaDemoInvoiceScreenshot()">Demo</mark> Mode</span>
+                                <span class="block text-[#6C757D] mt-0.5">Internal flow simulation &amp; tests only. Nothing is sent externally. <strong>No CAFE generated.</strong></span>
                               </div>
                               <div class="p-2 rounded-md bg-blue-50/70 border border-blue-200 text-[11px]">
                                 <span class="font-bold text-[#072357]">Test Mode (Real HKA Connection)</span>
-                                <span class="block text-[#334155] mt-0.5">Uses credentials from HKA. HKA authorizes/rejects in real time. <strong>CUFE is only generated in Test or Production.</strong></span>
+                                <span class="block text-[#334155] mt-0.5">Uses credentials from HKA. HKA authorizes/rejects in real time. <strong>CAFE is only generated in Test or Production.</strong></span>
                               </div>
                             </div>
                           </div>
@@ -3441,7 +3442,7 @@
                           <span class="flex items-center justify-center w-5 h-5 rounded-full bg-[#072357] text-white text-[10px] font-bold shrink-0 mt-0.5">4</span>
                           <div class="text-xs text-[#343A40] leading-snug">
                             <span class="font-semibold text-[#212529]">Sales Journal for POS</span>
-                            <span class="block text-[11px] text-[#6C757D] mt-0.5">Configure the <strong>Fiscal Billing Point</strong> (<strong>3 digits</strong>). When <strong>duplicating</strong> a journal/document, it must be <strong>resequenced</strong>.</span>
+                            <span class="block text-[11px] text-[#6C757D] mt-0.5">Configure the <mark class="bg-[#008481]/15 text-[#004D4B] border-b-2 border-[#008481] font-bold px-1 py-0.5 rounded cursor-help transition-colors hover:bg-[#008481]/25" onmouseenter="showPanamaFiscalBillingPointScreenshot(this)" onmouseleave="hidePanamaFiscalBillingPointScreenshot()">Fiscal Billing Point</mark> (<strong>3 digits</strong>). When <strong>duplicating</strong> a journal/document, it must be <strong>resequenced</strong>.</span>
                           </div>
                         </li>
                         <li class="flex items-start gap-2.5 bg-white p-2.5 rounded-lg border border-slate-200 shadow-2xs">
@@ -5166,6 +5167,72 @@
     </div>
     <div class="relative rounded-xl overflow-hidden border border-teal-100 bg-white shadow-inner">
       <img src="assets/odoo_ecuador_demo_sent.jpg" alt="Highlighted DEMO invoice showing Electronic invoicing Sent and OdooBot demo response" class="w-full h-auto block" />
+    </div>
+  </div>
+
+  <!-- 📸 Panama Branch Code & DV Hover Popover (Hover-Only, Zero-Clipping) 📸 -->
+  <div
+    id="panamaBranchDvPopover"
+    data-popover-width="640"
+    class="fixed z-[95] pointer-events-none transition-all duration-200 opacity-0 scale-95 shadow-2xl rounded-2xl border-2 border-[#008481] bg-white p-3 hidden max-w-[660px]"
+    style="filter: drop-shadow(0 20px 25px rgba(0, 132, 129, 0.25));"
+  >
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-teal-100">
+      <div class="flex items-center gap-2">
+        <span class="text-base">📸</span>
+        <div>
+          <span class="font-bold text-xs text-[#004D4B] block leading-tight">Panama — Branch Code (PA) &amp; DV Fields</span>
+          <span class="text-[10px] text-[#008481] block">Settings ‣ Users &amp; Companies ‣ Companies ‣ General Information</span>
+        </div>
+      </div>
+      <span class="bg-rose-50 text-[#DA121A] text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-rose-200 shrink-0 whitespace-nowrap">PA · l10n_pa</span>
+    </div>
+    <div class="relative rounded-xl overflow-hidden border border-teal-100 bg-white shadow-inner">
+      <img src="assets/odoo_panama_branch_dv.png" alt="Highlighted Branch Code (PA) and DV fields in Odoo Panama company settings" class="w-full h-auto block" />
+    </div>
+  </div>
+
+  <!-- 📸 Panama Fiscal Billing Point Hover Popover (Hover-Only, Zero-Clipping) 📸 -->
+  <div
+    id="panamaFiscalBillingPointPopover"
+    data-popover-width="640"
+    class="fixed z-[95] pointer-events-none transition-all duration-200 opacity-0 scale-95 shadow-2xl rounded-2xl border-2 border-[#008481] bg-white p-3 hidden max-w-[660px]"
+    style="filter: drop-shadow(0 20px 25px rgba(0, 132, 129, 0.25));"
+  >
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-teal-100">
+      <div class="flex items-center gap-2">
+        <span class="text-base">📸</span>
+        <div>
+          <span class="font-bold text-xs text-[#004D4B] block leading-tight">Panama — Fiscal Billing Point (Sales Journal)</span>
+          <span class="text-[10px] text-[#008481] block">Accounting ‣ Configuration ‣ Journals ‣ Sales (3-digit code, e.g. 001)</span>
+        </div>
+      </div>
+      <span class="bg-rose-50 text-[#DA121A] text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-rose-200 shrink-0 whitespace-nowrap">PA · l10n_pa</span>
+    </div>
+    <div class="relative rounded-xl overflow-hidden border border-teal-100 bg-white shadow-inner">
+      <img src="assets/odoo_panama_fiscal_billing_point.png" alt="Highlighted Fiscal Billing Point field in Odoo Panama Sales Journal" class="w-full h-auto block" />
+    </div>
+  </div>
+
+  <!-- 📸 Panama Demo Invoice Hover Popover (Hover-Only, Zero-Clipping) 📸 -->
+  <div
+    id="panamaDemoInvoicePopover"
+    data-popover-width="720"
+    class="fixed z-[95] pointer-events-none transition-all duration-200 opacity-0 scale-95 shadow-2xl rounded-2xl border-2 border-[#008481] bg-white p-3 hidden max-w-[740px]"
+    style="filter: drop-shadow(0 20px 25px rgba(0, 132, 129, 0.25));"
+  >
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-teal-100">
+      <div class="flex items-center gap-2">
+        <span class="text-base">📸</span>
+        <div>
+          <span class="font-bold text-xs text-[#004D4B] block leading-tight">Panama — Example DEMO Invoice (No CAFE Generated)</span>
+          <span class="text-[10px] text-[#008481] block">Internal flow simulation · PA Status: Authorized · Standard PDF preview (no CAFE)</span>
+        </div>
+      </div>
+      <span class="bg-rose-50 text-[#DA121A] text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-rose-200 shrink-0 whitespace-nowrap">PA · DEMO</span>
+    </div>
+    <div class="relative rounded-xl overflow-hidden border border-teal-100 bg-white shadow-inner">
+      <img src="assets/odoo_panama_demo_invoice.jpg" alt="Example Panama DEMO invoice in Odoo without CAFE" class="w-full h-auto block" />
     </div>
   </div>
 
@@ -8059,7 +8126,7 @@
         icon: "🪪",
         title: "RUC, DV & Cédula",
         badge: "Taxpayer IDs",
-        what: "<span class=\"block\"><strong>RUC</strong> and <strong>DV</strong> (<em>Dígito Verificador</em>) uniquely identify the taxpayer before the <strong>DGI</strong>.</span><span class=\"block mt-1.5\">• Clients can connect directly with <strong>HKA</strong> to look up the code.</span>",
+        what: "<span class=\"block\"><strong>RUC</strong> and <mark class=\"bg-[#008481]/15 text-[#004D4B] border-b-2 border-[#008481] font-bold px-1 py-0.5 rounded cursor-help transition-colors hover:bg-[#008481]/25\" onmouseenter=\"showPanamaBranchDvScreenshot(this)\" onmouseleave=\"hidePanamaBranchDvScreenshot()\">DV</mark> (<em>Dígito Verificador</em>) uniquely identify the taxpayer before the <strong>DGI</strong>.</span><span class=\"block mt-1.5\">• Clients can connect directly with <strong>HKA</strong> to look up the code.</span>",
         whyLabel: "Persona Natural Contribuyente:",
         why: "<span class=\"block\">• Someone legally obligated to pay taxes or meet tax duties because of their income, assets, or economic activities.</span><span class=\"block mt-1.5\">• In Odoo, you must add their <strong>cédula</strong> using the <strong><code>+</code></strong> button on the contact.</span>"
       },
@@ -8067,9 +8134,9 @@
         icon: "🔑",
         title: "CUFE, ITBMS & CAFE",
         badge: "Key Terms",
-        what: "<span class=\"block\">• <strong>CUFE</strong> (<em>Código Único de la Factura</em>): Unique electronic invoice ID returned by HKA — <mark class=\"bg-[#FDE68A] text-[#78350F] font-bold px-1 py-0.5 rounded\">only generated in Test or Production</mark>.</span><span class=\"block mt-1\">• <strong>ITBMS</strong> (<em>Impuesto de Transferencia de Bienes Muebles y Servicios</em>): Panama's VAT/sales tax.</span><span class=\"block mt-1\">• <strong>CAFE</strong> (<em>Comprobante Auxiliar de Factura Electrónica</em>): Printable visual representation of the e-invoice.</span>",
+        what: "<span class=\"block\">• <strong>CUFE</strong> (<em>Código Único de la Factura</em>): Unique electronic invoice ID returned by HKA.</span><span class=\"block mt-1\">• <strong>ITBMS</strong> (<em>Impuesto de Transferencia de Bienes Muebles y Servicios</em>): Panama's VAT/sales tax.</span><span class=\"block mt-1\">• <strong>CAFE</strong> (<em>Comprobante Auxiliar de Factura Electrónica</em>): Printable visual representation of the e-invoice — <mark class=\"bg-[#FDE68A] text-[#78350F] font-bold px-1 py-0.5 rounded\">only generated in Test or Production</mark>.</span>",
         whyLabel: "Testing tip:",
-        why: "<span class=\"block\">• Demo mode simulates flows internally and does <strong>not</strong> return a CUFE. Use <strong>Test mode</strong> with HKA credentials to receive a real authorization and CUFE.</span>"
+        why: "<span class=\"block\">• Demo mode simulates flows internally and does <strong>not</strong> generate a CAFE. Use <strong>Test mode</strong> with HKA credentials to receive a real authorization and CAFE.</span>"
       },
       pa_doc_types: {
         icon: "📄",
@@ -8083,7 +8150,7 @@
         icon: "🔄",
         title: "E-Invoicing Flow (via HKA)",
         badge: "JSON → XML",
-        what: "<span class=\"block\"><strong>1.</strong> Odoo creates the invoice + <strong>JSON</strong> and sends it to <strong>HKA</strong>.</span><span class=\"block mt-0.5\"><strong>2.</strong> HKA validates, authorizes its use, and sends it to <strong>DGI</strong>.</span><span class=\"block mt-0.5\"><strong>3.</strong> <strong>DGI</strong> receives the document.</span><span class=\"block mt-0.5\"><strong>4.</strong> HKA returns the <strong>CUFE</strong> and <strong>signed XML</strong>.</span><span class=\"block mt-0.5\"><strong>5.</strong> Odoo displays <strong>Authorized / Rejected</strong>, and you send the invoice to your client.</span>",
+        what: "<span class=\"block\"><strong>1.</strong> Odoo creates the invoice + <strong>JSON</strong> and sends it to <strong>HKA</strong>.</span><span class=\"block mt-0.5\"><strong>2.</strong> HKA validates, authorizes its use, and sends it to <strong>DGI</strong>.</span><span class=\"block mt-0.5\"><strong>3.</strong> <strong>DGI</strong> receives the document.</span><span class=\"block mt-0.5\"><strong>4.</strong> HKA returns the <strong>CAFE</strong> and <strong>signed XML</strong>.</span><span class=\"block mt-0.5\"><strong>5.</strong> Odoo displays <strong>Authorized / Rejected</strong>, and you send the invoice to your client.</span>",
         whyLabel: "Debugging tip:",
         why: "<span class=\"block\">• With <strong>Developer Mode ON</strong>, the invoice displays extra information about whether it was authorized or rejected and <strong>why</strong>.</span>"
       },
@@ -8919,30 +8986,6 @@
       }
     ];
 
-    const PANAMA_OFFICIAL_DATA = [
-      {
-        id: "pa-invoice-considerations",
-        country: "panama",
-        category: "considerations",
-        title: "Basic Invoice Considerations (DGI / HKA)",
-        module: "l10n_pa",
-        flowType: "Key Rules",
-        scope: "Not a Flow · Validation Rules",
-        versionNotice: "From Odoo v20.1+",
-        tldr: "Core invoicing rules for Panama (v20.1+): tax on every line, mandatory Payment Method, 7-day cancellation (15–1,000 chars, irreversible), CUFE only in Test/Prod, resequence on duplicate, and Dev Mode ON for auth details.",
-        considerations: [
-          "<strong>Available from Odoo v20.1+ (<code>l10n_pa</code>)</strong>",
-          "<strong>Tax required on every line</strong>",
-          "<strong>Payment Method is mandatory</strong> on the invoice (configured in the contact's <em>Sales &amp; Purchase</em> tab).",
-          "<strong>7-day cancellation limit:</strong> Needs a reason between <strong>15–1,000 characters</strong> and <strong>CANNOT be undone</strong>. After 7 days, create a <strong>Credit Note</strong>.",
-          "<strong>CUFE only in Test or Production</strong> (Demo mode simulates internally and sends nothing).",
-          "<strong>Resequence when duplicating</strong> (POS Sales Journal uses a <strong>3-digit Fiscal Billing Point</strong>).",
-          "<strong>Turn Developer Mode ON</strong> to see extra details on the invoice about whether it was authorized/rejected and <strong>why</strong>."
-        ],
-        docsUrl: "https://www.odoo.com/documentation/master/applications/finance/fiscal_localizations.html"
-      }
-    ];
-
     // ────────────────────────────────────────────────
     // MEXICO COMMON SAT & PAC ERRORS (EN / ES)
     // ────────────────────────────────────────────────
@@ -9664,7 +9707,7 @@
     // INIT
     // ────────────────────────────────────────────────
     function init() {
-      state.items = [...MEXICO_OFFICIAL_DATA, ...CHILE_OFFICIAL_DATA, ...ECUADOR_OFFICIAL_DATA, ...ARGENTINA_OFFICIAL_DATA, ...PANAMA_OFFICIAL_DATA];
+      state.items = [...MEXICO_OFFICIAL_DATA, ...CHILE_OFFICIAL_DATA, ...ECUADOR_OFFICIAL_DATA, ...ARGENTINA_OFFICIAL_DATA];
       localStorage.setItem("odoo_latam_hub_data", JSON.stringify(state.items));
       setCountry('dashboard');
 
@@ -10076,6 +10119,7 @@
             <span class="font-bold text-sm text-[#212529]">Panama Knowledge Hub</span>
             <span class="text-[10px] font-bold uppercase tracking-wider bg-rose-50 text-[#DA121A] px-2 py-0.5 rounded-full border border-rose-200">DGI &amp; The Factory HKA · v20.1+</span>
             <span class="text-[10px] font-mono font-bold bg-[#072357]/10 text-[#072357] px-2 py-0.5 rounded-full border border-[#072357]/20">l10n_pa</span>
+            <a href="https://www.odoo.com/documentation/master/applications/finance/fiscal_localizations/panama.html" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold text-[#072357] hover:underline bg-slate-50 px-2 py-0.5 rounded-md border border-[#072357]/20">Official Docs ↗</a>
           `;
         } else {
           hubTitleBanner.innerHTML = `
@@ -10324,8 +10368,8 @@
           }
           if (configDesc) { configDesc.className = "text-xs text-[#6C757D]"; configDesc.textContent = "Register with The Factory HKA (24–48h, per-transaction fee), configure RUC/DV/Cédula & Payment Method, Demo vs Test modes, and 3-digit Fiscal Billing Point."; }
           if (configLink) {
-            configLink.href = "https://www.odoo.com/documentation/master/applications/finance/fiscal_localizations.html";
-            configLink.title = "Open official Odoo Fiscal Localizations documentation";
+            configLink.href = "https://www.odoo.com/documentation/master/applications/finance/fiscal_localizations/panama.html";
+            configLink.title = "Open official Odoo Panama Fiscal Localization documentation";
           }
         } else {
           if (configMx) configMx.classList.remove("hidden");
@@ -10687,16 +10731,8 @@
             <div class="flex items-center justify-center gap-2 pt-2 flex-wrap">
               <button
                 type="button"
-                onclick="showAllCountryCards()"
-                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
-              >
-                <span>🧾 Browse Panama Cards (${PANAMA_OFFICIAL_DATA.length})</span>
-                <span>→</span>
-              </button>
-              <button
-                type="button"
                 onclick="setCountry('dashboard')"
-                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white border border-[#072357]/30 text-[#072357] hover:bg-slate-50 text-xs font-semibold shadow-2xs transition-all cursor-pointer"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#072357] hover:bg-[#051a40] text-white text-xs font-semibold shadow-xs transition-all cursor-pointer"
               >
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
                 <span>Return to Main Dashboard</span>
@@ -10985,7 +11021,7 @@
         if (id === 'mx-flow-carta-porte' || id === 'mx-flow-carta-porte-export') {
           updateCartaPorteLayout();
         } else if (cardEl) {
-          if (id === 'ar-invoice-considerations' || id === 'mx-invoice-considerations' || id === 'pa-invoice-considerations') {
+          if (id === 'ar-invoice-considerations' || id === 'mx-invoice-considerations') {
             if (isNowExpanded) {
               cardEl.classList.remove('sm:w-72');
               cardEl.classList.add('sm:w-[460px]');
@@ -13241,7 +13277,6 @@
         const isChile = item.country === 'chile';
         const isEcuador = item.country === 'ecuador';
         const isArgentina = item.country === 'argentina';
-        const isPanama = item.country === 'panama';
         const isConsiderations = item.category === "considerations";
         const isFlow  = item.category === "flow";
         const isError = item.category === "error";
@@ -13295,9 +13330,7 @@
               ? "border-l-4 border-l-amber-500"
               : isArgentina
                 ? "border-l-4 border-l-sky-600"
-                : isPanama
-                  ? "border-l-4 border-l-[#072357]"
-                  : isChile
+                : isChile
                   ? (isFlow ? "border-l-4 border-l-[#0039A6]" : isError ? "border-l-4 border-l-[#D52B1E]" : "border-l-4 border-l-[#0039A6]")
                   : (isFlow ? "border-l-4 border-l-[#00A09D]" : isError ? "border-l-4 border-l-[#D9534F]" : "border-l-4 border-l-[#714B67]");
 
@@ -13325,13 +13358,11 @@
                       ? 'bg-amber-50 text-amber-800 border-amber-300'
                       : isArgentina
                         ? 'bg-sky-50 text-sky-800 border-sky-200'
-                        : isPanama
-                          ? 'bg-rose-50 text-[#DA121A] border-rose-200'
-                          : isChile 
+                        : isChile 
                           ? 'bg-blue-50 text-[#0039A6] border-blue-200' 
                           : 'bg-emerald-50 text-[#006847] border-emerald-200'
                   }">
-                    ${isEcuador ? '🇪🇨 Ecuador (SRI)' : isArgentina ? '🇦🇷 Argentina (AFIP / ARCA)' : isPanama ? '🇵🇦 Panama (DGI / HKA · v20.1+)' : isChile ? '🇨🇱 Chile (SII)' : '🇲🇽 Mexico (SAT)'}
+                    ${isEcuador ? '🇪🇨 Ecuador (SRI)' : isArgentina ? '🇦🇷 Argentina (AFIP / ARCA)' : isChile ? '🇨🇱 Chile (SII)' : '🇲🇽 Mexico (SAT)'}
                   </span>
 
                   <span class="${item.isMiniCard ? 'text-[9.5px] px-1.5 py-0.5' : 'text-[10px] px-2 py-0.5'} font-semibold rounded border ${categoryTagStyle}">
@@ -14576,6 +14607,9 @@
       hidePopover(document.getElementById("argGenerateRequestPopover"));
       hidePopover(document.getElementById("ecuadorAccountingFieldsPopover"));
       hidePopover(document.getElementById("ecuadorDemoSentPopover"));
+      hidePopover(document.getElementById("panamaBranchDvPopover"));
+      hidePopover(document.getElementById("panamaFiscalBillingPointPopover"));
+      hidePopover(document.getElementById("panamaDemoInvoicePopover"));
       hidePopover(document.getElementById("chileDte52Step3Popover"));
       hidePopover(document.getElementById("chileDte52Step4Popover"));
       hidePopover(document.getElementById("chileDte52DocPopover"));
@@ -18796,8 +18830,7 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
           "mx-flow-factoring-factoraje": "factoraje factoring third party financial entity select invoices distribute",
           "ec-config-pos-sri": "ecuador pos point of sale sri payment method test",
           "ar-invoice-considerations": "argentina basic invoice considerations tax negative lines positive total cancel credit note journal locked validated",
-          "mx-invoice-considerations": "mexico basic invoice considerations negative lines not allowed no fue posible distribuir algunas lineas negativas discount credit note",
-          "pa-invoice-considerations": "panama basic invoice considerations l10n_pa v20.1 dgi hka the factory sfep pac ruc dv cedula persona natural contribuyente cufe itbms cafe json xml 7 days cancellation 15 1000 characters cannot be undone credit note payment method sales and purchase fiscal billing point 3 digits resequence duplicate dev mode developer mode"
+          "mx-invoice-considerations": "mexico basic invoice considerations negative lines not allowed no fue posible distribuir algunas lineas negativas discount credit note"
         };
         const rawPool = [
           meta.name,
@@ -19963,7 +19996,7 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       if (confirm("Reset to the official Odoo LATAM dataset?")) {
         localStorage.removeItem("odoo_mexico_hub_data");
         localStorage.removeItem("odoo_latam_hub_data");
-        state.items = [...MEXICO_OFFICIAL_DATA, ...CHILE_OFFICIAL_DATA, ...ECUADOR_OFFICIAL_DATA, ...ARGENTINA_OFFICIAL_DATA, ...PANAMA_OFFICIAL_DATA];
+        state.items = [...MEXICO_OFFICIAL_DATA, ...CHILE_OFFICIAL_DATA, ...ECUADOR_OFFICIAL_DATA, ...ARGENTINA_OFFICIAL_DATA];
         renderFilters();
         renderCards();
       }
@@ -20596,6 +20629,78 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       }, 70);
     }
 
+    function showPanamaBranchDvScreenshot(targetEl) {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf = null; }
+      hideAllChileStepScreenshots();
+      hideAllStepScreenshots("panamaBranchDvPopover");
+      const popover = document.getElementById("panamaBranchDvPopover");
+      if (!popover || !targetEl) return;
+      currentHoverStep = "panamaBranchDv";
+      positionMxPosPopover(popover, targetEl);
+    }
+
+    function hidePanamaBranchDvScreenshot() {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      stepHoverTimeout = setTimeout(() => {
+        const popover = document.getElementById("panamaBranchDvPopover");
+        if (popover) {
+          popover.style.display = "none";
+          popover.classList.remove("opacity-100", "scale-100");
+          popover.classList.add("opacity-0", "scale-95", "hidden");
+        }
+        if (currentHoverStep === "panamaBranchDv") currentHoverStep = null;
+      }, 70);
+    }
+
+    function showPanamaFiscalBillingPointScreenshot(targetEl) {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf = null; }
+      hideAllChileStepScreenshots();
+      hideAllStepScreenshots("panamaFiscalBillingPointPopover");
+      const popover = document.getElementById("panamaFiscalBillingPointPopover");
+      if (!popover || !targetEl) return;
+      currentHoverStep = "panamaFiscalBillingPoint";
+      positionMxPosPopover(popover, targetEl);
+    }
+
+    function hidePanamaFiscalBillingPointScreenshot() {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      stepHoverTimeout = setTimeout(() => {
+        const popover = document.getElementById("panamaFiscalBillingPointPopover");
+        if (popover) {
+          popover.style.display = "none";
+          popover.classList.remove("opacity-100", "scale-100");
+          popover.classList.add("opacity-0", "scale-95", "hidden");
+        }
+        if (currentHoverStep === "panamaFiscalBillingPoint") currentHoverStep = null;
+      }, 70);
+    }
+
+    function showPanamaDemoInvoiceScreenshot(targetEl) {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      if (activeRaf) { cancelAnimationFrame(activeRaf); activeRaf = null; }
+      hideAllChileStepScreenshots();
+      hideAllStepScreenshots("panamaDemoInvoicePopover");
+      const popover = document.getElementById("panamaDemoInvoicePopover");
+      if (!popover || !targetEl) return;
+      currentHoverStep = "panamaDemoInvoice";
+      positionMxPosPopover(popover, targetEl);
+    }
+
+    function hidePanamaDemoInvoiceScreenshot() {
+      if (stepHoverTimeout) { clearTimeout(stepHoverTimeout); stepHoverTimeout = null; }
+      stepHoverTimeout = setTimeout(() => {
+        const popover = document.getElementById("panamaDemoInvoicePopover");
+        if (popover) {
+          popover.style.display = "none";
+          popover.classList.remove("opacity-100", "scale-100");
+          popover.classList.add("opacity-0", "scale-95", "hidden");
+        }
+        if (currentHoverStep === "panamaDemoInvoice") currentHoverStep = null;
+      }, 70);
+    }
+
     // ────────────────────────────────────────────────
     // GLOBAL HUB EN / ES LANGUAGE TOGGLE
     // ────────────────────────────────────────────────
@@ -20700,7 +20805,6 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       ["Client's First Time Connecting? Request Uruware Account & UCFE Portal", "¿Primera vez del cliente? Solicitar Cuenta Uruware y Portal UCFE"],
       ["Basic Invoice Considerations (AFIP / ARCA)", "Consideraciones Básicas de Factura (AFIP / ARCA)"],
       ["Basic Invoice Considerations (SAT)", "Consideraciones Básicas de Factura (SAT)"],
-      ["Basic Invoice Considerations (DGI / HKA)", "Consideraciones Básicas de Factura (DGI / HKA)"],
       ["Non-Flow Box", "Referencia (No Flujo)"],
       ["What it is:", "Qué es:"],
       ["Why this matters:", "Por qué importa:"],
@@ -20726,6 +20830,10 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       ["CAE Ranges", "Rangos CAE"],
       ["Adendas vs Leyendas", "Adendas vs Leyendas"],
       ["Ecuador — Mandatory Accounting Settings Fields", "Ecuador — Campos Obligatorios de Contabilidad"],
+      ["Panama — Branch Code (PA) & DV Fields", "Panamá — Campos Código de Sucursal (PA) y DV"],
+      ["Panama — Fiscal Billing Point (Sales Journal)", "Panamá — Punto de Facturación Fiscal (Diario de Ventas)"],
+      ["Panama — Example DEMO Invoice (No CAFE Generated)", "Panamá — Ejemplo de Factura DEMO (Sin CAFE Generado)"],
+      ["Only from v20.1+", "Solo desde v20.1+"],
       ["Basic Configuration: Point of Sale (POS) & SRI", "Configuración Básica: Punto de Venta (POS) y SRI"],
       ["Basic Configuration: Certificates & Web Services", "Configuración Básica: Certificados y Servicios Web"],
       ["Basic Configuration: Modules & Environments", "Configuración Básica: Módulos y Entornos"],
@@ -20743,7 +20851,6 @@ Anexos:${attachments ? "\n" + attachments : ""}`;
       ["Browse Chile Cards", "Ver Tarjetas de Chile"],
       ["Browse Ecuador POS Card", "Ver Tarjeta POS de Ecuador"],
       ["Browse Argentina Cards", "Ver Tarjetas de Argentina"],
-      ["Browse Panama Cards", "Ver Tarjetas de Panamá"],
       ["Standard Flow", "Flujo Estándar"],
       ["Mexico", "México"],
       ["Brazil", "Brasil"],
